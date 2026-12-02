@@ -127,13 +127,16 @@ export async function guardarAjuste(DB, clave, valor) {
 
 // ---------- horario ----------
 // Estado de la tienda ahora: { abierta, ahora (asap posible), horas: ['HH:MM' programables hoy], motivo }
+const APERTURA_EXTRA = { '2026-12-02': ['22:45', '23:40'] };
 export function horario(aj) {
   const hoy = hoyMadrid(), ahora = horaMadrid(), mAhora = aMin(ahora);
   const dia = new Date(hoy + 'T12:00:00Z').getUTCDay();
   if (!aj.activo) return { abierta: false, motivo: 'Los pedidos online están cerrados ahora mismo.', horas: [], asap: false };
   if (DIAS_CERRADOS.includes(dia)) return { abierta: false, motivo: 'Hoy lunes estamos cerrados. ¡Te esperamos mañana!', horas: [], asap: false };
   if (aj.pausa && aj.pausa > `${hoy} ${ahora}`) return { abierta: false, motivo: `Tenemos mucho trabajo: volvemos a aceptar pedidos a las ${aj.pausa.slice(11)}.`, horas: [], asap: false };
-  const asap = TURNOS.some(([a, b]) => mAhora >= aMin(a) && mAhora <= aMin(b));
+  // Apertura puntual fuera de horario, solo ese día (pruebas de Yeray): { 'AAAA-MM-DD': ['HH:MM', 'HH:MM'] }. Caduca sola.
+  const extra = APERTURA_EXTRA[hoy];
+  const asap = TURNOS.some(([a, b]) => mAhora >= aMin(a) && mAhora <= aMin(b)) || !!(extra && mAhora >= aMin(extra[0]) && mAhora <= aMin(extra[1]));
   const horas = [];
   for (const [a, b] of TURNOS) for (let m = aMin(a) + 15; m <= aMin(b); m += 15) if (m >= mAhora + MARGEN_MIN) horas.push(aHora(m));
   if (!asap && !horas.length) return { abierta: false, motivo: 'Por hoy ya no aceptamos más pedidos. Horario de pedidos: 12:30–15:45 y 19:30–22:45, de martes a domingo.', horas: [], asap: false };
