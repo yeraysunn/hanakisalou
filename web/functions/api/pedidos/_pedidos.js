@@ -110,24 +110,58 @@ export function horario(aj) {
 
 // ---------- direcciones (CartoCiudad, callejero oficial del IGN; gratis) ----------
 const quitarTildes = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-export async function buscarDirecciones(q) {
-  const u = new URL('https://www.cartociudad.es/geocoder/api/geocoder/candidates');
-  u.searchParams.set('q', String(q).slice(0, 120) + ' salou'); u.searchParams.set('limit', '20');
+const limpiaCalle = (a) => String(a || '').replace(/,\s*Salou.*$/i, '').replace(/\s*\(Salou\)/i, '').replace(/\s*\((DE|DEL|DE LA|DE LOS|DE LAS|DELS|DE L')\)/i, '').trim();
+async function carto(ruta, params) {
+  const u = new URL('https://www.cartociudad.es/geocoder/api/geocoder/' + ruta);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   const r = await fetch(u, { signal: AbortSignal.timeout(8000), cf: { cacheTtl: 86400, cacheEverything: true } }).catch(() => null);
-  if (!r || !r.ok) throw new HttpError(502, 'Ahora no podemos comprobar direcciones. Llámanos al 613 261 135 para hacer el pedido.');
-  const lista = await r.json().catch(() => []);
+  return r && r.ok ? r.json().catch(() => null) : null;
+}
+const NUM_PORTAL = /(^|[\s,])(\d{1,4})(\s?[a-zA-Z])?(?=$|[\s,])/;
+export async function buscarDirecciones(q) {
+  q = String(q).slice(0, 120);
+  const lista = await carto('candidates', { q: q + ' salou', limit: '20' });
+  if (!lista) throw new HttpError(502, 'Ahora no podemos comprobar direcciones. Llámanos al 613 261 135 para hacer el pedido.');
   const out = [], vistos = new Set();
   for (const x of Array.isArray(lista) ? lista : []) {
     if (x.muniCode !== MUNICIPIO.codigo || !['portal', 'callejero'].includes(x.type)) continue;
-    const texto = String(x.address || '').replace(/,\s*Salou.*$/i, '').replace(/\s*\((DE|DEL|DE LA|DE LOS|DE LAS|DELS|DE L')\)/i, '').trim();
+    const texto = limpiaCalle(x.address);
     if (!texto || vistos.has(texto)) continue; vistos.add(texto);
     out.push(x.type === 'portal'
       ? { tipo: 'portal', texto, num: x.portalNumber, cp: x.postalCode, lat: x.lat, lng: x.lng }
       : { tipo: 'calle', texto });
   }
-  return out.slice(0, 8);
+  const res = out.slice(0, 8);
+  // El callejero oficial no tiene todos los portales de Salou (hay calles enteras sin números, como
+  // Torremolinos, en Capellans). Si el número que escribe el cliente no sale, se acepta igualmente
+  // siempre que la calle sea de Salou: el mapa marca la calle (aprox) y el cliente lo confirma.
+  const m = q.match(NUM_PORTAL), num = m ? parseInt(m[2], 10) : 0;
+  if (num && !res.some((x) => x.tipo === 'portal' && Number(x.num) === num)) {
+    const extra = await sinPortal(q, num, res).catch(() => null);
+    if (extra && !res.some((x) => x.texto === extra.texto)) { res.length = Math.min(res.length, 7); res.push(extra); }
+  }
+  return res;
 }
-// Comprueba que la dirección elegida es un portal real de Salou. Devuelve { direccion, cp, lat, lng }.
+async function sinPortal(q, num, res) {
+  // Hay otros portales de esa calle: misma calle, con el punto del portal de número más cercano
+  const portales = res.filter((x) => x.tipo === 'portal');
+  if (portales.length) {
+    const calle = portales[0].texto.replace(/\s+\d+\s*[A-Z]?$/i, '');
+    const cerca = portales.filter((x) => x.texto.startsWith(calle + ' ')).sort((a, b) => Math.abs(a.num - num) - Math.abs(b.num - num))[0];
+    return cerca ? { tipo: 'portal', texto: `${calle} ${num}`, num, cp: cerca.cp, lat: cerca.lat, lng: cerca.lng, aprox: true } : null;
+  }
+  // No hay ninguno: se busca la calle sola y, si es de Salou, se toma su punto central
+  const nombre = q.replace(new RegExp(NUM_PORTAL.source, 'g'), ' ').replace(/\s+/g, ' ').trim();
+  if (nombre.length < 3) return null;
+  const l = await carto('candidates', { q: nombre + ' salou', limit: '10' });
+  const c = (Array.isArray(l) ? l : []).find((x) => x.muniCode === MUNICIPIO.codigo && x.type === 'callejero');
+  if (!c) return null;
+  const f = await carto('find', { q: c.address, type: c.type, id: c.id });
+  if (!f || !f.lat || !f.lng || f.muniCode !== MUNICIPIO.codigo) return null;
+  return { tipo: 'portal', texto: `${limpiaCalle(c.address)} ${num}`, num, cp: c.postalCode || f.postalCode || '43840', lat: f.lat, lng: f.lng, aprox: true };
+}
+// Comprueba que la dirección elegida es de Salou: un portal del callejero o, si el callejero no tiene ese número,
+// la calle (ver buscarDirecciones). Devuelve { direccion, cp, lat, lng }.
 export async function comprobarDireccion(texto) {
   const t = String(texto || '').trim();
   if (!/\d/.test(t)) throw new HttpError(400, 'Escribe la calle y el número, y elige tu dirección de la lista.');

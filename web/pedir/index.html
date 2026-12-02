@@ -328,7 +328,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   function dirCerrar(){ $('dirLista').hidden = true; $('direccion').setAttribute('aria-expanded', 'false'); }
   function dirElegir(r){
     if (r.tipo === 'calle') { $('direccion').value = r.texto + ' '; $('direccion').focus(); dirMsg('Ahora escribe el número del portal.'); buscarDir(); return; }
-    $('direccion').value = r.texto; st.dir = r.texto; st.lat = r.lat; st.lng = r.lng; dirCerrar(); dirMsg('✓ ' + r.texto + ', ' + r.cp + ' Salou · comprueba el punto en el mapa', 'ok');
+    $('direccion').value = r.texto; st.dir = r.texto; st.lat = r.lat; st.lng = r.lng; dirCerrar(); dirMsg('✓ ' + r.texto + ', ' + r.cp + ' Salou · ' + (r.aprox ? 'el mapa marca tu calle, no el portal exacto: confírmalo y añade indicaciones si hace falta' : 'comprueba el punto en el mapa'), 'ok');
     verMapa('mapa', r.lat, r.lng); $('mapaBox').hidden = false; $('confirmaBox').hidden = false; $('confirmaDir').checked = false; okDom();
   }
   function buscarDir(){
@@ -339,7 +339,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       dirRes = j.resultados || [];
       if (j.error) return dirMsg(j.error, 'mal');
       if (!dirRes.length) { dirCerrar(); return dirMsg(/\d/.test(q) ? 'No encontramos esa dirección en Salou. Revisa la calle y el número. Solo repartimos en Salou.' : 'Sigue escribiendo la calle…', /\d/.test(q) ? 'mal' : ''); }
-      $('dirLista').innerHTML = dirRes.map(function(r, i){ return '<li role="option" data-i="' + i + '">' + esc(r.texto) + '<small>' + (r.tipo === 'calle' ? 'Calle · elige y añade el número' : r.cp + ' Salou') + '</small></li>'; }).join('');
+      $('dirLista').innerHTML = dirRes.map(function(r, i){ return '<li role="option" data-i="' + i + '">' + esc(r.texto) + '<small>' + (r.tipo === 'calle' ? 'Calle · elige y añade el número' : r.cp + ' Salou' + (r.aprox ? ' · el mapa marcará la calle' : '')) + '</small></li>'; }).join('');
       $('dirLista').hidden = false; $('direccion').setAttribute('aria-expanded', 'true');
       dirMsg('Elige tu dirección de la lista.');
     }).catch(function(){});
