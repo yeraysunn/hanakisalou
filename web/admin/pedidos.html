@@ -65,8 +65,10 @@ details.caja summary{cursor:pointer;font-size:11px;font-weight:600;letter-spacin
     </div>
 
     <div class="caja">
-      <div class="fila"><span class="est">🖨️ Imprimir ticket automáticamente <span class="nota">(en este dispositivo)</span></span><button class="btn sec mini" id="autoimp"></button></div>
-      <p class="nota" style="margin:8px 0 0">Para que imprima sin preguntar, abre este panel en Chrome con la impresora de tickets como predeterminada (en el PC de la caja: acceso directo con <code>--kiosk-printing</code>). 🔔 Suena al entrar un pedido: deja esta página abierta.</p>
+      <div class="fila"><span class="est">🖨️ Impresora del local: <b id="impEst"></b></span><a class="btn sec mini" href="/admin/impresora.html" style="text-decoration:none;display:inline-flex;align-items:center">INSTALAR · AYUDA</a></div>
+      <p class="nota" id="impTxt" style="margin:8px 0 0"></p>
+      <div class="fila" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--linea)"><span class="est">Imprimir también desde este navegador <span class="nota">(en este dispositivo)</span></span><button class="btn sec mini" id="autoimp"></button></div>
+      <p class="nota" style="margin:8px 0 0">Déjalo desactivado en el ordenador que tiene el programa de la impresora, o cada ticket saldrá dos veces. 🔔 Suena al entrar un pedido: deja esta página abierta.</p>
     </div>
 
     <div class="fila" style="margin:18px 0 8px"><div class="titdia" id="tit" style="font:900 30px/1 var(--disp);text-transform:uppercase;color:var(--txt-hi)">Hoy</div><span class="nota" id="resumen"></span></div>
@@ -128,11 +130,19 @@ details.caja summary{cursor:pointer;font-size:11px;font-weight:600;letter-spacin
     $('pausa').dataset.on = a.pausa && /volvemos/.test(h.motivo || '') ? '1' : '';
     $('pausa').textContent = $('pausa').dataset.on ? 'QUITAR PAUSA' : 'PAUSAR 30 MIN';
     $('autoimp').textContent = { no: 'DESACTIVADO', llegar: 'AL LLEGAR EL PEDIDO', aceptar: 'AL ACEPTAR' }[modo];
+    var i = D.impresora || {}, viva = impViva();
+    $('impEst').textContent = !i.configurada ? 'SIN CONFIGURAR' : i.segundos == null ? 'SIN INSTALAR' : viva ? 'CONECTADA' : 'NO RESPONDE';
+    $('impEst').className = viva ? 'on' : 'off';
+    $('impTxt').textContent = !i.configurada ? 'Falta poner la clave IMPRESORA_KEY en Cloudflare. Hasta entonces los tickets no salen solos.'
+      : i.segundos == null ? 'El programa todavía no se ha instalado en el ordenador del local. Pulsa INSTALAR · AYUDA.'
+      : viva ? 'Cada pedido sale solo por la impresora en cuanto entra.'
+      : 'El programa no responde desde hace ' + (i.segundos > 7200 ? Math.round(i.segundos / 3600) + ' h' : Math.max(3, Math.round(i.segundos / 60)) + ' min') + '. Abre «Hanaki-impresora» en el ordenador del local. Los pedidos siguen llegando a Telegram.';
     var vivos = D.pedidos.filter(function(p){ return ['rechazado','cancelado'].indexOf(p.estado) < 0; });
     $('resumen').textContent = vivos.length + ' pedidos · ' + eur(vivos.reduce(function(s, p){ return s + p.total; }, 0));
     $('lista').innerHTML = D.pedidos.length ? D.pedidos.map(tarjeta).join('') : '<div class="vacio">Todavía no hay pedidos hoy.</div>';
     pintarProds();
   }
+  function impViva(){ var i = D && D.impresora; return !!(i && i.configurada && i.segundos != null && i.segundos <= 150); }
   function tarjeta(p){
     var b = function(est, txt, cls, extra){ return '<button type="button" class="btn ' + (cls || 'sec') + '" data-id="' + p.id + '" data-e="' + est + '"' + (extra || '') + '>' + txt + '</button>'; };
     var acc = p.estado === 'pendiente' ? [20, 30, 45, 60].map(function(m){ return b('aceptado', '✅ ' + m + ' MIN', '', ' data-m="' + m + '"'); }).join('') + b('rechazado', '❌ RECHAZAR')
@@ -146,7 +156,8 @@ details.caja summary{cursor:pointer;font-size:11px;font-weight:600;letter-spacin
       + (p.items.some(function(x){ return x.alcohol; }) ? '<p style="color:#E36B74;font-weight:600">🔞 LLEVA ALCOHOL · pedir DNI al entregar</p>' : '')
       + (p.comentarios ? '<p style="color:#E9B949">💬 ' + esc(p.comentarios) + '</p>' : '')
       + '<p><b style="color:var(--txt-hi)">Total ' + eur(p.total) + '</b> · ' + pago(p) + '</p>'
-      + '<div class="acc">' + acc + b('imprimir', '🖨️ TICKET') + '</div></div>';
+      + (D.impresora && D.impresora.segundos != null && p.ticket !== 'antes' ? '<p class="nota">' + (p.ticket ? '🖨️ Ticket impreso en el local' : impViva() ? '🖨️ Ticket saliendo por la impresora del local' : '🖨️ Ticket en cola: saldrá cuando el programa de la impresora conecte') + '</p>' : '')
+      + '<div class="acc">' + acc + (D.impresora && D.impresora.segundos != null ? b('reimprimir', '🖨️ A LA IMPRESORA') + b('imprimir', 'IMPRIMIR AQUÍ') : b('imprimir', '🖨️ TICKET')) + '</div></div>';
   }
   function horaLocal(s){ var d = new Date(s.replace(' ', 'T') + 'Z'); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function pago(p){ return p.pago === 'tarjeta' ? '💳 Tarjeta (datáfono)' : '💶 Efectivo' + (p.cambio ? ' · paga con ' + eur(p.cambio) + ' → cambio ' + eur(p.cambio - p.total) : ''); }
@@ -186,6 +197,12 @@ details.caja summary{cursor:pointer;font-size:11px;font-weight:600;letter-spacin
     var b = e.target.closest('button[data-e]'); if (!b) return;
     var id = +b.dataset.id, est = b.dataset.e;
     if (est === 'imprimir') { cola.push(id); return imprimirCola(); }
+    if (est === 'reimprimir') {
+      b.disabled = true;
+      try { await api('/api/pedidos/admin/estado', { id: id, reimprimir: 1 }); toast(impViva() ? 'Enviado a la impresora del local' : 'En cola: saldrá cuando el programa de la impresora conecte'); await cargar(); }
+      catch (ex) { toast(ex.message); b.disabled = false; }
+      return;
+    }
     var d = { id: id, estado: est, minutos: b.dataset.m };
     if (est === 'rechazado' || est === 'cancelado') { var m = prompt('Motivo (opcional, lo verá el cliente):', ''); if (m === null) return; d.motivo = m; }
     b.disabled = true;

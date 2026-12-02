@@ -49,7 +49,8 @@ export async function tablas(DB) {
       comentarios TEXT,
       minutos INTEGER,                    -- tiempo estimado que da el restaurante al aceptar
       motivo TEXT,                        -- motivo de rechazo
-      impreso INTEGER NOT NULL DEFAULT 0,
+      impreso INTEGER NOT NULL DEFAULT 0, -- veces que se ha impreso desde el navegador del panel
+      ticket TEXT,                        -- cuándo lo sacó el programa de la impresora del local (NULL = en cola)
       tg TEXT,                            -- JSON [[chat_id, message_id]] para editar los avisos
       ip TEXT,
       fecha TEXT NOT NULL,                -- día (Madrid) YYYY-MM-DD
@@ -61,9 +62,13 @@ export async function tablas(DB) {
   ]);
   // columnas añadidas después de crear la tabla
   const cols = new Set((await DB.prepare('PRAGMA table_info(pedidos)').all()).results.map((c) => c.name));
-  for (const [c, t] of [['email', 'TEXT'], ['previos', 'INTEGER'], ['prueba', 'INTEGER NOT NULL DEFAULT 0'], ['lat', 'REAL'], ['lng', 'REAL']]) {
+  for (const [c, t] of [['email', 'TEXT'], ['previos', 'INTEGER'], ['prueba', 'INTEGER NOT NULL DEFAULT 0'], ['lat', 'REAL'], ['lng', 'REAL'], ['ticket', 'TEXT']]) {
     if (cols.has(c)) continue;
-    try { await DB.prepare(`ALTER TABLE pedidos ADD COLUMN ${c} ${t}`).run(); } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
+    try {
+      await DB.prepare(`ALTER TABLE pedidos ADD COLUMN ${c} ${t}`).run();
+      // los pedidos de antes de instalar la impresora no tienen que salir ahora por ella
+      if (c === 'ticket') await DB.prepare(`UPDATE pedidos SET ticket = 'antes' WHERE ticket IS NULL AND creado < datetime('now', '-10 minutes')`).run();
+    } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
   }
   listo = true;
 }

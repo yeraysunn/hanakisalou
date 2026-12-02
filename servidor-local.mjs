@@ -32,7 +32,7 @@ const DB = {
   async batch(lista) { sql.exec('BEGIN'); try { const r = lista.map((s) => s._lote()); sql.exec('COMMIT'); return r; } catch (e) { sql.exec('ROLLBACK'); throw e; } },
   async exec(q) { sql.exec(q); return { count: 1 }; },
 };
-const env = { DB, ADMIN_PASSWORD: process.env.HK_PASS || 'hanaki' };
+const env = { DB, ADMIN_PASSWORD: process.env.HK_PASS || 'hanaki', IMPRESORA_KEY: process.env.HK_IMPRESORA_KEY || '' }; // clave de la impresora solo si se pasa HK_IMPRESORA_KEY
 
 /* ── Rutas de functions/ (con _middleware.js) ── */
 async function api(req, res, url) {

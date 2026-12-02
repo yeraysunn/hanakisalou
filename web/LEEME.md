@@ -29,3 +29,13 @@ La web anterior está en Hostinger; esta necesita Cloudflare (funciones + base d
 ## Resend
 Plan gratis: 3.000 emails/mes, máx. 100 al día, 1 dominio. Cuenta con cualquier email (vale hanakisalou@gmail.com);
 para enviar como @hanakisalou.com hay que verificar el dominio añadiendo sus registros DNS.
+
+## Impresora de tickets de los pedidos (programa de Windows)
+
+Los pedidos de `/pedir` pueden salir solos por la impresora de tickets del local, sin Chrome:
+
+- `impresora/hanaki-impresora.ps1` + `Hanaki-impresora.bat` (y el zip con los dos): programa para el ordenador de la caja. Pregunta a `/api/impresora/cola` cada 5 s y manda el ticket en ESC/POS a la impresora de Windows que se elija. Si la dirección principal no contesta, prueba `www.` y `*.pages.dev`. El `.ps1` va sin acentos a propósito. Si se cambia, regenerar el zip: `cd impresora && zip -j hanaki-impresora.zip hanaki-impresora.ps1 Hanaki-impresora.bat`.
+- `functions/api/impresora/cola.js` (cola, protegida con el secreto `IMPRESORA_KEY` de Cloudflare Pages; sin él responde 503) y `functions/api/pedidos/_ticket.js` (el ticket).
+- Columna `pedidos.ticket`: `NULL` = en cola, fecha = ya impreso. Se crea sola; los pedidos anteriores quedan como `antes`.
+- Instrucciones para el local y estado de la conexión: `/admin/impresora.html`. En `/admin/pedidos.html`, botón «A LA IMPRESORA» para repetir un ticket.
+- Prueba en local: `HK_IMPRESORA_KEY=una-clave-de-prueba node servidor-local.mjs web 8792`.
