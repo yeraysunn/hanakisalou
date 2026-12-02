@@ -8,7 +8,7 @@ import { sesionValida } from './api/fidelidad/_lib.js';
 
 export const FIDELIDAD_PRIVADA = true;
 export const RESERVAS_PRIVADAS = false;
-export const PEDIDOS_PRIVADOS = false; // visible solo con el enlace directo (sin botones en la web, noindex)
+export const PEDIDOS_PRIVADOS = false; // abiertos al público desde el 2-12-2026: enlaces en la web, ventana de la portada (pedir/portada.js) y sitemap
 
 export function cerrar(activo, rutas, { pagina = false, mensaje = 'La tarjeta de puntos todavía no está disponible.' } = {}) {
   return async (ctx) => {

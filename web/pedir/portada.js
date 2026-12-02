@@ -1,9 +1,8 @@
 /* Ventana de bienvenida de la portada: «¿Qué te apetece hoy?» → a domicilio · recoger · comer en el restaurante.
-   Sale una vez por visita (sessionStorage). APAGADA mientras los pedidos online sigan ocultos:
-   para activarla al abrir los pedidos al público, poner PUBLICO = true.
-   Vista previa sin activarla: hanakisalou.com/?pedidos=ver */
+   Sale una vez por visita (sessionStorage). ENCENDIDA desde el 2-12-2026 (pedidos abiertos al público).
+   Para apagarla: PUBLICO = false. Verla siempre: hanakisalou.com/?pedidos=ver */
 (function () {
-  var PUBLICO = false;
+  var PUBLICO = true;
   var verAhora = /[?&]pedidos=ver\b/.test(location.search);
   if (!PUBLICO && !verAhora) return;
   try { if (!verAhora && sessionStorage.getItem('hk-portada-vista')) return; } catch (e) {}
