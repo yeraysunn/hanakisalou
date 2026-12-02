@@ -11,7 +11,39 @@ export { hoyMadrid, horaMadrid, CATALOGO, POR_ID, CATEGORIAS };
 export const MINIMO = 1500;          // pedido mínimo a domicilio (productos), céntimos. Para recoger no hay mínimo.
 export const ENVIO = 250;            // gastos de envío
 export const ENVIO_GRATIS = 2500;    // envío gratis a partir de este subtotal
-export const MUNICIPIO = { nombre: 'Salou', codigo: '43905' }; // solo se reparte dentro del municipio de Salou (dirección comprobada en CartoCiudad)
+export const MUNICIPIO = { nombre: 'Salou', codigo: '43905' }; // se reparte en todo el municipio de Salou (dirección comprobada en CartoCiudad)…
+export const CAMBRILS = { nombre: 'Cambrils', codigo: '43038' };  // …y, de Cambrils, solo en Vilafortuny
+export const DESCUENTO_RECOGER = 10; // % de descuento sobre los productos si el cliente recoge el pedido en el local (0 = sin descuento)
+// Zonas de reparto con pedido mínimo propio (céntimos); el resto de Salou usa MINIMO. Las mismas que en Hokusai (Yeray, 2-12-2026).
+// Polígonos [lat, lng]: Capellans/Cap Salou = al este de la calle Torremolinos (la línea que marcó Yeray; la calle en sí cuenta como Salou)
+// y al sur de la av. del Pla de Maset · Xalets/Mirador = entre la av. de la Pedrera, la C-31B, el límite con La Pineda y la av. del Pla de Maset ·
+// Vilafortuny = del límite con Salou a la Riera de Riudoms y de la playa a la N-340, con Mas d'en Bosch.
+export const ZONAS = [
+  { id: 'vf', nombre: 'Vilafortuny', ciudad: 'Cambrils', minimo: 4000, pol: [[41.0718, 1.119], [41.07361, 1.11784], [41.0751, 1.11655], [41.07554, 1.11558], [41.08073, 1.10685], [41.08339, 1.10319], [41.08673, 1.10059], [41.0872, 1.096], [41.0868, 1.0895], [41.084, 1.0795], [41.0712, 1.0798], [41.0662, 1.0808], [41.0628, 1.0822], [41.06, 1.083], [41.065, 1.1]] },
+  { id: 'cap', nombre: 'Capellans y Cap Salou', ciudad: 'Salou', minimo: 5000, pol: [[41.053, 1.15166], [41.065, 1.15166], [41.0665, 1.15166], [41.06683, 1.15228], [41.06726, 1.15317], [41.06775, 1.15405], [41.06804, 1.1544], [41.06855, 1.15474], [41.06905, 1.15509], [41.06942, 1.15553], [41.06994, 1.15613], [41.07037, 1.15641], [41.0707, 1.1562], [41.0699, 1.1592], [41.0692, 1.16195], [41.0683, 1.1641], [41.0678, 1.166], [41.0673, 1.1699], [41.0675, 1.1742], [41.0668, 1.1768], [41.0665, 1.1835], [41.053, 1.1835]] },
+  { id: 'xal', nombre: 'Xalets y Mirador de Salou', ciudad: 'Salou', minimo: 4000, pol: [[41.0707, 1.1562], [41.0722, 1.1564], [41.0738, 1.1561], [41.0754, 1.1553], [41.0772, 1.1554], [41.0786, 1.154], [41.0802, 1.158], [41.082, 1.1622], [41.0836, 1.1664], [41.0851, 1.1697], [41.0826, 1.1707], [41.0794, 1.1717], [41.076, 1.1733], [41.0741, 1.174], [41.0712, 1.1745], [41.068, 1.1748], [41.0675, 1.1742], [41.0673, 1.1699], [41.0678, 1.166], [41.0683, 1.1641], [41.0692, 1.16195], [41.0699, 1.1592]] },
+];
+const dentro = (pol, lat, lng) => {
+  let c = false;
+  for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) {
+    const [y1, x1] = pol[i], [y2, x2] = pol[j];
+    if ((y1 > lat) !== (y2 > lat) && lng < (x2 - x1) * (lat - y1) / (y2 - y1) + x1) c = !c;
+  }
+  return c;
+};
+export const zonaSalou = () => ({ id: 'salou', nombre: 'Salou', ciudad: 'Salou', minimo: MINIMO });
+// Zona de un portal: manda el mapa (el polígono donde cae) y el municipio decide si se reparte. En Salou, la suya o «Salou» a secas;
+// en Cambrils, solo Vilafortuny (null = ahí no llegamos). El callejero da por de Salou alguna calle de Mas d'en Bosch
+// (Castell d'Almansa): como cae dentro de Vilafortuny, cuenta como Vilafortuny.
+export function zonaDe(muniCode, lat, lng) {
+  if (muniCode !== MUNICIPIO.codigo && muniCode !== CAMBRILS.codigo) return null;
+  const z = ZONAS.find((x) => dentro(x.pol, lat, lng));
+  if (muniCode === CAMBRILS.codigo) return z && z.id === 'vf' ? z : null;
+  return z || zonaSalou();
+}
+// «Salou» · «Vilafortuny (Cambrils)» · «Capellans y Cap Salou (Salou)»: para Telegram, el ticket, el email y el panel
+export const lugarDe = (z) => (!z || z.id === 'salou' ? 'Salou' : `${z.nombre} (${z.ciudad})`);
+export const descuentoDe = (tipo, subtotal) => (tipo === 'recoger' && DESCUENTO_RECOGER > 0 ? Math.round(subtotal * DESCUENTO_RECOGER / 100) : 0);
 export const DIAS_CERRADOS = [1];    // lunes
 // Ventanas de pedido: «lo antes posible» dentro de ellas; horas programadas cada 15 min
 export const TURNOS = [['12:30', '15:45'], ['19:30', '22:45']]; // la cocina cierra a las 16:00 y 23:00
@@ -62,7 +94,7 @@ export async function tablas(DB) {
   ]);
   // columnas añadidas después de crear la tabla
   const cols = new Set((await DB.prepare('PRAGMA table_info(pedidos)').all()).results.map((c) => c.name));
-  for (const [c, t] of [['email', 'TEXT'], ['previos', 'INTEGER'], ['prueba', 'INTEGER NOT NULL DEFAULT 0'], ['lat', 'REAL'], ['lng', 'REAL'], ['ticket', 'TEXT']]) {
+  for (const [c, t] of [['email', 'TEXT'], ['previos', 'INTEGER'], ['prueba', 'INTEGER NOT NULL DEFAULT 0'], ['lat', 'REAL'], ['lng', 'REAL'], ['ticket', 'TEXT'], ['descuento', 'INTEGER NOT NULL DEFAULT 0'], ['lugar', 'TEXT']]) {
     if (cols.has(c)) continue;
     try {
       await DB.prepare(`ALTER TABLE pedidos ADD COLUMN ${c} ${t}`).run();
@@ -110,7 +142,9 @@ export function horario(aj) {
 
 // ---------- direcciones (CartoCiudad, callejero oficial del IGN; gratis) ----------
 const quitarTildes = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-const limpiaCalle = (a) => String(a || '').replace(/,\s*Salou.*$/i, '').replace(/\s*\(Salou\)/i, '').replace(/\s*\((DE|DEL|DE LA|DE LOS|DE LAS|DELS|DE L')\)/i, '').trim();
+// «VIA ROMA 10, Salou» → «VIA ROMA 10» · «CALLE RESCAT 3, la Pineda (Salou)» → «CALLE RESCAT 3» · «CALLE TORREMOLINOS (DE) (Salou)» → «CALLE TORREMOLINOS».
+// La población (Cap Salou, la Pineda…) se quita: si se deja, al volver a comprobar la dirección el callejero ya no la encuentra.
+const limpiaCalle = (a) => String(a || '').replace(/\s*\(Salou\)\s*$/i, '').replace(/,[^,]*$/, '').replace(/\s*\((DE|DEL|DE LA|DE LOS|DE LAS|DELS|DE L')\)/i, '').trim();
 async function carto(ruta, params) {
   const u = new URL('https://www.cartociudad.es/geocoder/api/geocoder/' + ruta);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
@@ -118,29 +152,51 @@ async function carto(ruta, params) {
   return r && r.ok ? r.json().catch(() => null) : null;
 }
 const NUM_PORTAL = /(^|[\s,])(\d{1,4})(\s?[a-zA-Z])?(?=$|[\s,])/;
+// Portales de Cambrils: «AVINGUDA DIPUTACIO 150, Vilafortuny (Cambrils)» → «AVINGUDA DIPUTACIO 150». Después se les pone «, Vilafortuny»
+// detrás, para que no se confundan con una calle de Salou que se llame igual.
+const limpiaCambrils = (a) => String(a || '').replace(/"/g, "'").replace(/\s*\(Cambrils\)\s*$/i, '').replace(/,[^,]*$/, '').replace(/\s*\([^)]*\)/g, '').trim();
+const VILAFORTUNY = /^(vilafortuny|mas d.en bosc)$/i; // poblaciones de Cambrils donde sí se reparte (así las llama el callejero)
+const SUFIJO_VF = /,\s*Vilafortuny\s*$/i;
+const conZona = (r, z) => ({ ...r, zona: z.id, lugar: lugarDe(z), minimo: z.minimo });
 export async function buscarDirecciones(q) {
   q = String(q).slice(0, 120);
-  const lista = await carto('candidates', { q: q + ' salou', limit: '20' });
-  if (!lista) throw new HttpError(502, 'Ahora no podemos comprobar direcciones. Llámanos al 613 261 135 para hacer el pedido.');
+  const soloVf = SUFIJO_VF.test(q), base = q.replace(SUFIJO_VF, '').trim();
+  const [lista, listaC] = await Promise.all([soloVf ? [] : carto('candidates', { q: base + ' salou', limit: '20' }), carto('candidates', { q: base + ' cambrils', limit: '20' })]);
+  if (!lista || (soloVf && !listaC)) throw new HttpError(502, 'Ahora no podemos comprobar direcciones. Llámanos al 613 261 135 para hacer el pedido.');
   const out = [], vistos = new Set();
   for (const x of Array.isArray(lista) ? lista : []) {
     if (x.muniCode !== MUNICIPIO.codigo || !['portal', 'callejero'].includes(x.type)) continue;
     const texto = limpiaCalle(x.address);
     if (!texto || vistos.has(texto)) continue; vistos.add(texto);
     out.push(x.type === 'portal'
-      ? { tipo: 'portal', texto, num: x.portalNumber, cp: x.postalCode, lat: x.lat, lng: x.lng }
-      : { tipo: 'calle', texto });
+      ? conZona({ tipo: 'portal', texto, num: x.portalNumber, cp: x.postalCode, lat: x.lat, lng: x.lng }, zonaDe(MUNICIPIO.codigo, x.lat, x.lng))
+      : { tipo: 'calle', texto, lugar: 'Salou' });
   }
   const res = out.slice(0, 8);
   // El callejero oficial no tiene todos los portales de Salou (hay calles enteras sin números, como
   // Torremolinos, en Capellans). Si el número que escribe el cliente no sale, se acepta igualmente
   // siempre que la calle sea de Salou: el mapa marca la calle (aprox) y el cliente lo confirma.
   const m = q.match(NUM_PORTAL), num = m ? parseInt(m[2], 10) : 0;
-  if (num && !res.some((x) => x.tipo === 'portal' && Number(x.num) === num)) {
+  if (!soloVf && num && !res.some((x) => x.tipo === 'portal' && Number(x.num) === num)) {
     const extra = await sinPortal(q, num, res).catch(() => null);
-    if (extra && !res.some((x) => x.texto === extra.texto)) { res.length = Math.min(res.length, 7); res.push(extra); }
+    if (extra && !res.some((x) => x.texto === extra.texto)) { res.length = Math.min(res.length, 7); res.push(conZona(extra, zonaDe(MUNICIPIO.codigo, extra.lat, extra.lng))); }
   }
-  return res;
+  // De Cambrils solo Vilafortuny: los portales que caen dentro de la zona y las calles que pasan por ella
+  const vf = [];
+  for (const x of Array.isArray(listaC) ? listaC : []) {
+    if (x.muniCode !== CAMBRILS.codigo) continue;
+    if (x.type === 'portal') {
+      const z = zonaDe(CAMBRILS.codigo, x.lat, x.lng), texto = limpiaCambrils(x.address) + ', Vilafortuny';
+      if (!z || vistos.has(texto)) continue; vistos.add(texto);
+      vf.push(conZona({ tipo: 'portal', texto, num: x.portalNumber, cp: x.postalCode, lat: x.lat, lng: x.lng }, z));
+    } else if (x.type === 'callejero' && !soloVf && String(x.poblacion || '').split(',').some((p) => VILAFORTUNY.test(p.trim()))) {
+      const texto = limpiaCambrils(x.address);
+      if (!texto || vistos.has(texto)) continue; vistos.add(texto);
+      vf.push({ tipo: 'calle', texto, lugar: lugarDe(ZONAS[0]) });
+    }
+  }
+  // Si de una calle hay el portal exacto en Vilafortuny, sobra el aproximado que salió por el lado de Salou
+  return res.filter((x) => !(x.aprox && vf.some((v) => v.texto === x.texto + ', Vilafortuny'))).concat(vf.slice(0, 6));
 }
 async function sinPortal(q, num, res) {
   // Hay otros portales de esa calle: misma calle, con el punto del portal de número más cercano
@@ -160,14 +216,14 @@ async function sinPortal(q, num, res) {
   if (!f || !f.lat || !f.lng || f.muniCode !== MUNICIPIO.codigo) return null;
   return { tipo: 'portal', texto: `${limpiaCalle(c.address)} ${num}`, num, cp: c.postalCode || f.postalCode || '43840', lat: f.lat, lng: f.lng, aprox: true };
 }
-// Comprueba que la dirección elegida es de Salou: un portal del callejero o, si el callejero no tiene ese número,
-// la calle (ver buscarDirecciones). Devuelve { direccion, cp, lat, lng }.
+// Comprueba que la dirección elegida es de Salou o de Vilafortuny: un portal del callejero o, si el callejero no tiene ese número,
+// la calle (ver buscarDirecciones). Devuelve { direccion, cp, lat, lng, zona }.
 export async function comprobarDireccion(texto) {
   const t = String(texto || '').trim();
   if (!/\d/.test(t)) throw new HttpError(400, 'Escribe la calle y el número, y elige tu dirección de la lista.');
   const r = (await buscarDirecciones(t)).find((x) => x.tipo === 'portal' && quitarTildes(x.texto) === quitarTildes(t));
-  if (!r) throw new HttpError(400, 'No encontramos esa dirección en Salou. Elígela de la lista (solo repartimos en Salou) o llámanos al 613 261 135.');
-  return { direccion: r.texto, cp: r.cp, lat: r.lat, lng: r.lng };
+  if (!r) throw new HttpError(400, 'No encontramos esa dirección. Elígela de la lista (solo repartimos en Salou y Vilafortuny) o llámanos al 613 261 135.');
+  return { direccion: r.texto, cp: r.cp, lat: r.lat, lng: r.lng, zona: ZONAS.find((z) => z.id === r.zona) || zonaSalou() };
 }
 
 // Modo prueba: con la sesión del panel abierta se puede pedir a cualquier hora (el pedido va marcado 🧪 PRUEBA)
@@ -191,7 +247,8 @@ export function cartaPublica(aj) {
 export const telBonito = (t) => String(t || '').replace(/^\+34(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
 
 // ---------- cálculo del pedido (siempre en el servidor) ----------
-export function calcular(lineas, tipo, aj) {
+// zona = la de la dirección de entrega (comprobarDireccion); para recoger no hace falta
+export function calcular(lineas, tipo, aj, zona) {
   if (!Array.isArray(lineas) || !lineas.length) throw new HttpError(400, 'Tu pedido está vacío.');
   const items = [];
   for (const l of lineas.slice(0, 80)) {
@@ -206,9 +263,11 @@ export function calcular(lineas, tipo, aj) {
   }
   if (!items.length) throw new HttpError(400, 'Tu pedido está vacío.');
   const subtotal = items.reduce((s, x) => s + x.precio * x.uds, 0);
-  if (tipo === 'domicilio' && subtotal < MINIMO) throw new HttpError(400, `El pedido mínimo a domicilio es de ${euros(MINIMO)} (llevas ${euros(subtotal)}). Para recoger en el local no hay mínimo.`);
+  const minimo = zona ? zona.minimo : MINIMO;
+  if (tipo === 'domicilio' && subtotal < minimo) throw new HttpError(400, `El pedido mínimo a domicilio${zona && zona.id !== 'salou' ? ' en ' + zona.nombre : ''} es de ${euros(minimo)} (llevas ${euros(subtotal)}). Para recoger en el local no hay mínimo.`);
   const envio = tipo === 'domicilio' && subtotal < ENVIO_GRATIS ? ENVIO : 0;
-  return { items, subtotal, envio, total: subtotal + envio, alcohol: items.some((x) => x.alcohol) };
+  const descuento = descuentoDe(tipo, subtotal);
+  return { items, subtotal, descuento, envio, total: subtotal - descuento + envio, alcohol: items.some((x) => x.alcohol) };
 }
 
 // ---------- textos ----------
@@ -226,11 +285,11 @@ export function textoTelegram(p) {
   t += `👤 ${esc(p.nombre)} · 📞 ${esc(telBonito(p.telefono))}\n`;
   if (p.email) t += `📧 ${esc(p.email)}\n`;
   if (p.previos != null) t += p.previos ? `⭐ Cliente habitual · ${p.previos} pedido${p.previos === 1 ? '' : 's'} entregado${p.previos === 1 ? '' : 's'}\n` : '🆕 <b>Cliente nuevo</b>\n';
-  if (p.tipo === 'domicilio') t += `📍 <b>${esc(p.direccion)}</b>, ${esc(p.cp)} Salou${p.notas_dir ? ` · ${esc(p.notas_dir)}` : ''}${p.lat ? ` · <a href="https://maps.google.com/?q=${p.lat},${p.lng}">mapa</a>` : ''}\n`;
+  if (p.tipo === 'domicilio') t += `📍 <b>${esc(p.direccion)}</b>, ${esc(p.cp)} ${esc(p.lugar || 'Salou')}${p.notas_dir ? ` · ${esc(p.notas_dir)}` : ''}${p.lat ? ` · <a href="https://maps.google.com/?q=${p.lat},${p.lng}">mapa</a>` : ''}\n`;
   t += '\n' + itemsDe(p).map((x) => `${x.uds} × ${x.num ? esc(x.num) + '. ' : ''}${esc(x.nombre)}  <i>${euros(x.precio * x.uds)}</i>`).join('\n') + '\n';
   if (itemsDe(p).some((x) => x.alcohol)) t += `\n🔞 <b>LLEVA ALCOHOL · pedir DNI al entregar (solo mayores de 18)</b>\n`;
   if (p.comentarios) t += `\n💬 <b>${esc(p.comentarios)}</b>\n`;
-  t += `\nSubtotal ${euros(p.subtotal)}${p.tipo === 'domicilio' ? ` · Envío ${p.envio ? euros(p.envio) : 'gratis'}` : ''}\n`;
+  t += `\nSubtotal ${euros(p.subtotal)}${p.tipo === 'domicilio' ? ` · Envío ${p.envio ? euros(p.envio) : 'gratis'}` : ''}${p.descuento ? ` · Descuento por recoger −${euros(p.descuento)}` : ''}\n`;
   t += `💶 <b>TOTAL ${euros(p.total)}</b> · ${esc(pagoTexto(p))}\n`;
   const pie = PIE[p.estado];
   if (pie) t += `\n${pie}${p.minutos && ['aceptado', 'en_camino'].includes(p.estado) ? ` · ${p.minutos} min` : ''}${p.motivo ? ` · ${esc(p.motivo)}` : ''}${p._quien ? ` · ${esc(p._quien)}` : ''}`;
@@ -302,7 +361,7 @@ export async function refrescarTelegram(env, p) {
 export function vistaCliente(p) {
   return {
     id: p.id, estado: p.estado, estadoTxt: ESTADO_TXT[p.estado], tipo: p.tipo, nombre: p.nombre, hora: p.hora,
-    direccion: p.direccion, cp: p.cp, pago: p.pago, cambio: p.cambio, items: itemsDe(p), subtotal: p.subtotal, envio: p.envio, total: p.total,
+    direccion: p.direccion, cp: p.cp, lugar: p.lugar || '', pago: p.pago, cambio: p.cambio, items: itemsDe(p), subtotal: p.subtotal, descuento: p.descuento || 0, envio: p.envio, total: p.total,
     minutos: p.minutos, aceptado: p.aceptado ? p.aceptado.replace(' ', 'T') + 'Z' : null, creado: p.creado.replace(' ', 'T') + 'Z', motivo: p.motivo,
   };
 }
@@ -336,6 +395,7 @@ export function emailPedido(p, base) {
   }[p.estado];
   const enlace = `${base}/pedir/pedido?t=${p.token}`;
   const filas = itemsDe(p).map((x) => `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">${x.uds} × ${escapar(x.nombre)}</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right;white-space:nowrap">${euros(x.precio * x.uds)}</td></tr>`).join('')
+    + (p.descuento ? `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">Descuento por recoger</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right;white-space:nowrap">−${euros(p.descuento)}</td></tr>` : '')
     + (dom ? `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">Envío</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right">${p.envio ? euros(p.envio) : 'Gratis'}</td></tr>` : '')
     + `<tr><td style="padding:12px 16px;border-top:1px solid #6b5a3a;font-weight:bold">Total · ${p.pago === 'tarjeta' ? 'tarjeta' : 'efectivo'} al ${dom ? 'recibir' : 'recoger'}</td><td style="padding:12px 16px;border-top:1px solid #6b5a3a;text-align:right;font-weight:bold">${euros(p.total)}</td></tr>`;
   const html = `<!doctype html><html><body style="margin:0;background:#0A0A0A;font-family:Helvetica,Arial,sans-serif">
@@ -345,7 +405,7 @@ export function emailPedido(p, base) {
     <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#F2EEE8;margin:28px 0 10px">${titulo}</h1>
     <p style="font-size:15px;line-height:1.6;margin:0 0 20px">Hola ${escapar(p.nombre)}, ${intro}</p>
     <table style="width:100%;border-collapse:collapse;font-size:14.5px;color:#F2EEE8;background:#141414;border:1px solid #6b5a3a">${filas}</table>
-    ${dom ? `<p style="font-size:14px;line-height:1.6;margin:16px 0 0">Entrega en: ${escapar(p.direccion)}, ${escapar(p.cp)}${p.notas_dir ? ' · ' + escapar(p.notas_dir) : ''}</p>` : ''}
+    ${dom ? `<p style="font-size:14px;line-height:1.6;margin:16px 0 0">Entrega en: ${escapar(p.direccion)}, ${escapar(p.cp)} ${escapar(p.lugar || 'Salou')}${p.notas_dir ? ' · ' + escapar(p.notas_dir) : ''}</p>` : ''}
     ${['pendiente', 'aceptado', 'en_camino'].includes(p.estado) ? `<a href="${enlace}" style="display:block;margin:22px 0 0;padding:15px 18px;background:#E0452E;border-radius:999px;color:#0A0A0A;text-align:center;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:.2em">VER MI PEDIDO</a>` : ''}
     <p style="font-size:13px;line-height:1.6;margin:22px 0 0">Hanaki Salou · Carrer Major, 6 · 43840 Salou<br>Teléfono: 613 261 135</p>
   </div></body></html>`;

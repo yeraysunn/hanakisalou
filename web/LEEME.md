@@ -30,6 +30,14 @@ La web anterior está en Hostinger; esta necesita Cloudflare (funciones + base d
 Plan gratis: 3.000 emails/mes, máx. 100 al día, 1 dominio. Cuenta con cualquier email (vale hanakisalou@gmail.com);
 para enviar como @hanakisalou.com hay que verificar el dominio añadiendo sus registros DNS.
 
+## Pedidos online: zonas de reparto y descuento por recoger (2-12-2026, las mismas reglas que Hokusai)
+
+- Reglas en `functions/api/pedidos/_pedidos.js`: `MINIMO` (resto de Salou, 15 €), `ZONAS` (Vilafortuny 40 €, Xalets y Mirador de Salou 40 €, Capellans y Cap Salou 50 €, cada una con su polígono [lat, lng]) y `DESCUENTO_RECOGER` (10 % si se recoge en el local).
+- La línea entre Salou y Capellans es la calle Torremolinos (la marcó Yeray). De Cambrils solo se reparte en Vilafortuny; sus direcciones se guardan con «, Vilafortuny» detrás.
+- El buscador (`/api/pedidos/direccion`) devuelve cada portal con su zona y su mínimo; `/api/pedidos/info` manda `zonas` y `descRecoger` a la página. Columnas nuevas en `pedidos`: `descuento` y `lugar` (se crean solas).
+- Los textos de `/pedir/`, `/pedir/condiciones`, la portada y `/legal` repiten estas cifras: si cambian, hay que cambiarlas también allí.
+- Mapa de las zonas: https://claude.ai/artifact/TJ2C7sm1dHcGV12Lqyhkqm
+
 ## Impresora de tickets de los pedidos (programa de Windows)
 
 Los pedidos de `/pedir` pueden salir solos por la impresora de tickets del local, sin Chrome:

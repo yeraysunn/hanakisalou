@@ -4,7 +4,7 @@
 import { sesionValida } from '../fidelidad/_lib.js';
 import { limitar, comprobarTurnstile } from '../_seguridad.js';
 import { horarioPrueba } from './_pedidos.js';
-import { json, db, handle, body, HttpError, nuevoToken, comprobarDireccion, alcoholPermitido, HORA_LIMITE_ALCOHOL, normalizarTelefono, tablas, ajustes, horario, calcular, avisarTelegram, avisarCliente, previos, hoyMadrid, MAX_PENDIENTES, euros } from './_pedidos.js';
+import { json, db, handle, body, HttpError, nuevoToken, comprobarDireccion, alcoholPermitido, HORA_LIMITE_ALCOHOL, normalizarTelefono, tablas, ajustes, horario, calcular, lugarDe, avisarTelegram, avisarCliente, previos, hoyMadrid, MAX_PENDIENTES, euros } from './_pedidos.js';
 
 export const onRequestPost = handle(async (ctx) => {
   const { request, env } = ctx;
@@ -26,17 +26,17 @@ export const onRequestPost = handle(async (ctx) => {
   if (!tel) throw new HttpError(400, 'Escribe un teléfono válido.');
   const email = String(d.email || '').trim().toLowerCase().slice(0, 120);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new HttpError(400, 'Escribe un email válido.');
-  let direccion = null, cp = null, notas = null, lat = null, lng = null;
+  let direccion = null, cp = null, notas = null, lat = null, lng = null, zona = null;
   if (tipo === 'domicilio') {
     if (!d.confirma_ubicacion) throw new HttpError(400, 'Confirma que la dirección y el punto del mapa son correctos.');
-    ({ direccion, cp, lat, lng } = await comprobarDireccion(limpio(d.direccion, 160))); // solo portales reales de Salou
+    ({ direccion, cp, lat, lng, zona } = await comprobarDireccion(limpio(d.direccion, 160))); // solo direcciones reales de Salou o de Vilafortuny, con su zona
     notas = limpio(d.notas_dir, 160) || null;
   }
   let hora = null;
   if (d.hora) { hora = String(d.hora); if (!h.horas.includes(hora)) throw new HttpError(400, 'Esa hora ya no está disponible. Elige otra.'); }
   else if (!h.asap) throw new HttpError(400, 'Ahora estamos cerrados: elige una hora para más tarde.');
   const pago = d.pago === 'tarjeta' ? 'tarjeta' : 'efectivo';
-  const { items, subtotal, envio, total, alcohol } = calcular(d.items, tipo, aj);
+  const { items, subtotal, descuento, envio, total, alcohol } = calcular(d.items, tipo, aj, zona);
   if (alcohol) {
     if (!alcoholPermitido(hora)) throw new HttpError(400, `Las bebidas con alcohol solo se venden para entregar antes de las ${HORA_LIMITE_ALCOHOL}. Quítalas del pedido o elige una hora anterior.`);
     if (!d.mayor18) throw new HttpError(400, 'Tu pedido lleva alcohol: confirma que eres mayor de 18 años. Te pediremos el DNI al entregarlo.');
@@ -50,9 +50,9 @@ export const onRequestPost = handle(async (ctx) => {
   const { n } = await DB.prepare(`SELECT COUNT(*) n FROM pedidos WHERE telefono = ? AND estado = 'pendiente'`).bind(tel).first();
   if (n >= MAX_PENDIENTES) throw new HttpError(429, 'Ya tienes pedidos esperando confirmación. Llámanos al 613 261 135.');
 
-  const p = await DB.prepare(`INSERT INTO pedidos (lat, lng, prueba, token, tipo, nombre, telefono, email, previos, direccion, cp, notas_dir, hora, pago, cambio, items, subtotal, envio, total, comentarios, ip, fecha)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`)
-    .bind(lat, lng, prueba ? 1 : 0, nuevoToken(), tipo, nombre, tel, email, await previos(DB, tel), direccion, cp, notas, hora, pago, cambio, JSON.stringify(items), subtotal, envio, total,
+  const p = await DB.prepare(`INSERT INTO pedidos (descuento, lugar, lat, lng, prueba, token, tipo, nombre, telefono, email, previos, direccion, cp, notas_dir, hora, pago, cambio, items, subtotal, envio, total, comentarios, ip, fecha)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`)
+    .bind(descuento, zona ? lugarDe(zona) : null, lat, lng, prueba ? 1 : 0, nuevoToken(), tipo, nombre, tel, email, await previos(DB, tel), direccion, cp, notas, hora, pago, cambio, JSON.stringify(items), subtotal, envio, total,
       limpio(d.comentarios, 300) || null, request.headers.get('cf-connecting-ip') || '', hoyMadrid()).first();
   ctx.waitUntil(avisarTelegram(env, DB, p));
   ctx.waitUntil(avisarCliente(env, p, new URL(request.url).origin));

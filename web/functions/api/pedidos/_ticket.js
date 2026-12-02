@@ -39,7 +39,7 @@ export function ticketLineas(p, ancho = 48) {
   texto(p.nombre, { n: 1 });
   texto('Tel: ' + telBonito(p.telefono));
   if (p.previos != null) texto(p.previos ? `Cliente habitual (${p.previos} ${p.previos === 1 ? 'pedido entregado' : 'pedidos entregados'})` : 'CLIENTE NUEVO', { n: p.previos ? 0 : 1 });
-  if (dom) { texto(p.direccion || '', { n: 1 }); if (p.notas_dir) texto(p.notas_dir, { n: 1 }); texto(`${p.cp || ''} Salou`.trim()); }
+  if (dom) { texto(p.direccion || '', { n: 1 }); if (p.notas_dir) texto(p.notas_dir, { n: 1 }); texto(`${p.cp || ''} ${p.lugar || 'Salou'}`.trim(), { n: p.lugar && p.lugar !== 'Salou' ? 1 : 0 }); }
   L.push('-');
   for (const l of items) {
     const precio = num2(l.precio * l.uds), cab = `${l.uds} x `;
@@ -48,6 +48,7 @@ export function ticketLineas(p, ancho = 48) {
   }
   L.push('-');
   if (dom) { L.push({ t: fila('Subtotal', num2(p.subtotal)) }); L.push({ t: fila('Envio', p.envio ? num2(p.envio) : 'GRATIS') }); }
+  else if (p.descuento) { L.push({ t: fila('Subtotal', num2(p.subtotal)) }); L.push({ t: fila('Dto. por recoger', '-' + num2(p.descuento)) }); }
   L.push({ t: fila('TOTAL', num2(p.total), mitad), g: 1, n: 1 });
   texto('PAGO: ' + (p.pago === 'tarjeta' ? 'TARJETA' + (dom ? ' (llevar datafono)' : '') : 'EFECTIVO'), { n: 1 });
   if (p.pago !== 'tarjeta' && p.cambio && p.cambio > p.total) texto(`Paga con ${num2(p.cambio)} - cambio ${num2(p.cambio - p.total)}`, { n: 1 });

@@ -1,4 +1,4 @@
-// GET /api/pedidos/direccion?q=… — sugerencias de direcciones de Salou (calles y portales) para el formulario
+// GET /api/pedidos/direccion?q=… — sugerencias de direcciones de Salou y Vilafortuny (calles y portales, con su zona y pedido mínimo) para el formulario
 import { json, db, handle, buscarDirecciones } from './_pedidos.js';
 import { limitar } from '../_seguridad.js';
 
