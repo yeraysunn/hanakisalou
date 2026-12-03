@@ -136,7 +136,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     <div class="etq">A domicilio · para recoger</div>
     <h1>Pide a<br>casa<em>.</em></h1>
     <p class="lead">La carta de Hanaki a precio de restaurante, sin comisiones de apps. Pagas al recibir: en efectivo o con tarjeta.</p>
-    <ul class="reglas">
+    <ul class="reglas" id="reglas">
       <li>Mínimo <b>25 €</b> a domicilio en Salou</li>
       <li>Vilafortuny · Xalets y Mirador de Salou: mínimo <b>40 €</b></li>
       <li>Capellans y Cap Salou: mínimo <b>50 €</b></li>
@@ -144,7 +144,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       <li>Si lo recoges: <b>−10 %</b></li>
       <li>Envío <b>siempre gratis</b></li>
       <li><b>BOX</b> solo para recoger</li>
-      <li>Reparto <b>solo en Salou y Vilafortuny</b></li>
+      <li>Reparto en <b>todo Salou</b> (con Capellans, Cap Salou, Xalets y Mirador) y en <b>Vilafortuny</b></li>
     </ul>
     <div class="aviso" id="aviso" hidden></div>
   </section>
@@ -316,6 +316,16 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     return orden.map(function(id){ var x = porId[id]; return m[id] + ' × ' + (x && x.num ? x.num + '. ' : '') + (x ? x.nombre : id); });
   }
   function nombreBox(b){ var B = boxPorId[b.box], nb = (b.bebidas || []).length; return B.nombre + ' · ' + B.platos + ' platos' + (B.bebidas ? ' + ' + nb + ' bebida' + (nb === 1 ? '' : 's') : ''); }
+  // Requisitos de arriba: todos hasta que se elige la entrega; luego solo los que le tocan al cliente
+  var reglasTodas = null;
+  function pintarReglas(zz){
+    var ul = $('reglas'); if (reglasTodas == null) reglasTodas = ul.innerHTML;
+    if (!st.ent) { ul.innerHTML = reglasTodas; return; }
+    var li = function(t){ return '<li>' + t + '</li>'; };
+    ul.innerHTML = st.ent.tipo === 'domicilio'
+      ? li('Tu zona: <b>' + esc(zz ? zz.nombre : 'Salou') + '</b>') + li('Pedido mínimo <b>' + eur(minimoDom()) + '</b>') + li('Envío <b>gratis</b>') + li('Pago al recibir: <b>efectivo o tarjeta</b>')
+      : li('Recoger en <b>Carrer Major, 6</b>') + li('<b>Sin</b> pedido mínimo') + (info.descRecoger > 0 ? li('<b>−' + info.descRecoger + ' %</b> en la carta') : '') + ((info.boxes || []).length ? li('<b>BOX</b> de platos desde ' + eur(info.boxes[0].precio)) : '') + li('Pago al recoger: <b>efectivo o tarjeta</b>');
+  }
   function pintarBoxes(){
     if (!$('boxes')) return;
     var rec = st.tipo === 'recoger';
@@ -383,7 +393,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       return '<div class="lin"><span><b style="font-weight:600">📦 ' + esc(nombreBox(b)) + '</b><small class="det">' + detalleBox(b).map(esc).join(' · ') + '</small>' + (st.tipo !== 'recoger' ? '<small class="det" style="color:var(--rojo)">Solo para recoger: cambia a «Recoger en el local» o quítalo.</small>' : '') + '<small class="nota">' + eur(boxPorId[b.box].precio) + '</small></span><div class="bxd"><button type="button" class="q" data-qbox="' + i + '">QUITAR</button></div></div>';
     }).join('') || '<p class="nota">Tu pedido está vacío.</p>';
     var env = envio(), desc = descuento(), zz = st.tipo === 'domicilio' ? zonaDe() : null;
-    pintarBoxes();
+    pintarBoxes(); pintarReglas(zz);
     $('tot').innerHTML = '<span>Subtotal</span><b>' + eur(sub) + '</b>' + (desc ? '<span>Descuento por recoger (' + info.descRecoger + ' %' + (st.boxes.length && !info.boxDescuento ? ', no incluye los box' : '') + ')</span><b>−' + eur(desc) + '</b>' : '') + (st.tipo === 'domicilio' ? '<span>Envío</span><b>' + (env ? eur(env) : 'Gratis') + '</b>' : '') + '<span>Total</span><b class="gran">' + eur(sub - desc + env) + '</b>';
     var minimo = st.tipo === 'domicilio' ? minimoDom() : 0;
     var msg = st.boxes.length && st.tipo !== 'recoger' ? 'Los BOX son solo para recoger en el local. Cambia a «Recoger en el local» o quítalos.' : sub < minimo ? 'Te faltan ' + eur(minimo - sub) + ' para el pedido mínimo ' + (zz ? 'en ' + zz.nombre : 'a domicilio') + ' (' + eur(minimo) + '). Para recoger no hay mínimo.'
