@@ -282,8 +282,8 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   function pintarCarta(){
     var cats = info.categorias.filter(function(c){ return info.carta.some(function(x){ return x.cat === c; }); });
     var hayBox = (info.boxes || []).length;
-    $('cats').innerHTML = (hayBox ? '<a href="#cbox">Box para recoger</a>' : '') + cats.map(function(c, i){ return '<a href="#c' + i + '">' + esc(c) + '</a>'; }).join('');
-    $('carta').innerHTML = (hayBox ? '<section class="cat"><h2 id="cbox">Box para recoger</h2><p class="nota" style="margin:-4px 0 14px">Elige los platos que quieras de toda la carta (y las bebidas, si el box las lleva) a precio cerrado. <b style="color:var(--txt-hi)">Solo para recoger en el local.</b></p><div class="boxes" id="boxes"></div></section>' : '') + cats.map(function(c, i){
+    $('cats').innerHTML = (hayBox ? '<a href="#cbox" id="catBox">Box para recoger</a>' : '') + cats.map(function(c, i){ return '<a href="#c' + i + '">' + esc(c) + '</a>'; }).join('');
+    $('carta').innerHTML = (hayBox ? '<section class="cat" id="secBox"><h2 id="cbox">Box para recoger</h2><p class="nota" style="margin:-4px 0 14px">Elige los platos que quieras de toda la carta (y las bebidas, si el box las lleva) a precio cerrado. <b style="color:var(--txt-hi)">Solo para recoger en el local.</b></p><div class="boxes" id="boxes"></div></section>' : '') + cats.map(function(c, i){
       var nota = info.carta.some(function(x){ return x.cat === c && x.alcohol; }) ? '<p class="aviso" style="margin:-4px 0 14px">🔞 Solo mayores de 18 años: te pediremos el DNI al entregar. Bebidas con alcohol solo para entregas antes de las ' + esc(info.alcoholHasta) + '.</p>' : '';
       return '<section class="cat"><h2 id="c' + i + '">' + esc(c) + '</h2>' + nota + '<div class="grid">' + info.carta.filter(function(x){ return x.cat === c; }).map(tarjeta).join('') + '</div></section>';
     }).join('') + '<p class="nota" style="margin-top:30px">Precios con IVA incluido. Iconos: alérgenos según el Reglamento (UE) 1169/2011. Si tienes una alergia, indícalo en comentarios o llámanos antes de pedir.</p>';
@@ -328,6 +328,8 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   function pintarBoxes(){
     if (!$('boxes')) return;
     var rec = st.tipo === 'recoger';
+    // Los BOX son solo para recoger: a domicilio no se enseñan
+    $('secBox').hidden = !rec; $('catBox').hidden = !rec;
     $('boxes').innerHTML = info.boxes.map(function(B){
       return '<article class="bx"><h3>' + esc(B.nombre) + '</h3><p><b style="color:var(--txt-hi)">' + B.platos + ' platos</b> a elegir' + (B.bebidas ? ' + <b style="color:var(--txt-hi)">' + B.bebidas + ' bebida' + (B.bebidas === 1 ? '' : 's') + '</b>' : ' · sin bebida') + '</p>'
         + '<div class="pr"><b>' + eur(B.precio) + '</b>' + (rec ? '<button type="button" data-box="' + esc(B.id) + '">ELEGIR</button>' : '<button type="button" data-cambiar>SOLO RECOGER</button>') + '</div></article>';
