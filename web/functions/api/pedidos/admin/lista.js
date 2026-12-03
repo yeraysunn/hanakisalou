@@ -12,7 +12,7 @@ export const onRequestGet = handle(async ({ request, env }) => {
   const visto = await DB.prepare(`SELECT CAST(strftime('%s','now') - strftime('%s', valor) AS INTEGER) seg FROM pedidos_ajustes WHERE clave = 'impresora_visto'`).first();
   // renueva la sesión mientras el panel esté abierto (el PC de la impresora no se desconecta a los 30 días)
   return json({
-    fecha, ajustes: aj, horario: horario(aj),
+    fecha, ajustes: aj, horario: horario(aj, 'recoger'),
     impresora: { configurada: String(env.IMPRESORA_KEY || '').trim().length >= 12, segundos: visto ? visto.seg : null },
     pedidos: results.map(({ tg, ip, token, ...p }) => ({ ...p, items: itemsDe(p) })),
     carta: CATALOGO.map(({ id, num, nombre, cat }) => ({ id, num, nombre, cat })),

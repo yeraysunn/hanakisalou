@@ -61,7 +61,10 @@ export const esBebidaBox = (p) => p && !p.alcohol && p.cat === 'Bebidas';
 export const descuentoDe = (tipo, subtotal) => (tipo === 'recoger' && DESCUENTO_RECOGER > 0 ? Math.round(subtotal * DESCUENTO_RECOGER / 100) : 0);
 export const DIAS_CERRADOS = [1];    // lunes
 // Ventanas de pedido: «lo antes posible» dentro de ellas; horas programadas cada 15 min
-export const TURNOS = [['12:30', '15:45'], ['19:30', '22:45']]; // la cocina cierra a las 16:00 y 23:00
+// Se aceptan pedidos ANTES de la hora final (Yeray, 3-12-2026): a domicilio hasta las 16:00 y 23:00; para recoger hasta las 16:30 y 23:30
+export const TURNOS_POR_TIPO = { domicilio: [['12:30', '16:00'], ['19:30', '23:00']], recoger: [['12:30', '16:30'], ['19:30', '23:30']] };
+export const TURNOS = TURNOS_POR_TIPO.domicilio;
+const txtTurnos = (t) => t.map(([a, b]) => `${a}–${b}`).join(' y ');
 export const MARGEN_MIN = 30;        // una hora programada tiene que estar al menos 30 min en el futuro
 export const HORA_LIMITE_ALCOHOL = '22:00'; // no se entrega alcohol a partir de esta hora (prudencia: confirmar la ordenanza de Salou)
 export const MAX_UDS = 30;           // unidades máximas de un mismo producto
@@ -143,7 +146,8 @@ export async function guardarAjuste(DB, clave, valor) {
 // ---------- horario ----------
 // Estado de la tienda ahora: { abierta, ahora (asap posible), horas: ['HH:MM' programables hoy], motivo }
 const APERTURA_EXTRA = { '2026-12-02': ['22:45', '23:40'] };
-export function horario(aj) {
+export function horario(aj, tipo = 'domicilio') {
+  const turnos = TURNOS_POR_TIPO[tipo] || TURNOS;
   const hoy = hoyMadrid(), ahora = horaMadrid(), mAhora = aMin(ahora);
   const dia = new Date(hoy + 'T12:00:00Z').getUTCDay();
   if (!aj.activo) return { abierta: false, motivo: 'Los pedidos online están cerrados ahora mismo.', horas: [], asap: false };
@@ -151,10 +155,10 @@ export function horario(aj) {
   if (aj.pausa && aj.pausa > `${hoy} ${ahora}`) return { abierta: false, motivo: `Tenemos mucho trabajo: volvemos a aceptar pedidos a las ${aj.pausa.slice(11)}.`, horas: [], asap: false };
   // Apertura puntual fuera de horario, solo ese día (pruebas de Yeray): { 'AAAA-MM-DD': ['HH:MM', 'HH:MM'] }. Caduca sola.
   const extra = APERTURA_EXTRA[hoy];
-  const asap = TURNOS.some(([a, b]) => mAhora >= aMin(a) && mAhora <= aMin(b)) || !!(extra && mAhora >= aMin(extra[0]) && mAhora <= aMin(extra[1]));
+  const asap = turnos.some(([a, b]) => mAhora >= aMin(a) && mAhora < aMin(b)) || !!(extra && mAhora >= aMin(extra[0]) && mAhora <= aMin(extra[1]));
   const horas = [];
-  for (const [a, b] of TURNOS) for (let m = aMin(a) + 15; m <= aMin(b); m += 15) if (m >= mAhora + MARGEN_MIN) horas.push(aHora(m));
-  if (!asap && !horas.length) return { abierta: false, motivo: 'Por hoy ya no aceptamos más pedidos. Horario de pedidos: 12:30–15:45 y 19:30–22:45, de martes a domingo.', horas: [], asap: false };
+  for (const [a, b] of turnos) for (let m = aMin(a) + 15; m <= aMin(b); m += 15) if (m >= mAhora + MARGEN_MIN) horas.push(aHora(m));
+  if (!asap && !horas.length) return { abierta: false, motivo: `Por hoy ya no aceptamos más pedidos ${tipo === 'recoger' ? 'para recoger' : 'a domicilio'}. Horario: ${txtTurnos(turnos)}, de martes a domingo.`, horas: [], asap: false };
   return { abierta: true, asap, horas, motivo: asap ? '' : 'Ahora estamos cerrados: puedes dejar tu pedido programado para más tarde.' };
 }
 

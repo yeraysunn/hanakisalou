@@ -15,11 +15,11 @@ export const onRequestPost = handle(async (ctx) => {
   await limitar(env, DB, request, 'pedido', 6, 3600, { mensaje: 'Has enviado muchos pedidos seguidos. Si necesitas otro, llámanos al 613 261 135.' });
   const aj = await ajustes(DB);
   const prueba = await sesionValida(request, env).catch(() => false);
-  const h = prueba ? horarioPrueba() : horario(aj);
-  if (!h.abierta) throw new HttpError(409, h.motivo);
 
   const limpio = (v, n) => String(v || '').trim().replace(/\s+/g, ' ').slice(0, n);
   const tipo = d.tipo === 'recoger' ? 'recoger' : 'domicilio';
+  const h = prueba ? horarioPrueba() : horario(aj, tipo);
+  if (!h.abierta) throw new HttpError(409, h.motivo);
   const nombre = limpio(d.nombre, 60);
   if (nombre.length < 2) throw new HttpError(400, 'Escribe tu nombre.');
   const tel = normalizarTelefono(d.telefono);
