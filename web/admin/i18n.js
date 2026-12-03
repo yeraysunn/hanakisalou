@@ -298,7 +298,22 @@
     '{h} cerrada': '{h} 已关闭',
     '{h} abierta': '{h} 已开放',
     'Horas cerradas': '时间已关闭',
-    'Horas abiertas': '时间已开放'
+    'Horas abiertas': '时间已开放',
+    'A qué hora entran': '访问时间段',
+    'Páginas vistas según la hora del día (hora de España), sumando todo el periodo.': '按一天中的小时统计的浏览页数（西班牙时间），整个时间段合计。',
+    'De {a} a {b} h · {n} páginas': '{a}点到{b}点 · {n} 页',
+    'Últimas visitas': '最近访问',
+    'Cada persona que entra, con el día y la hora, de dónde viene, qué páginas mira y qué botones pulsa.': '每位访客的日期和时间、来源、看了哪些页面、点了哪些按钮。',
+    'VER MÁS': '查看更多',
+    'Aún no hay visitas en este periodo.': '这个时间段还没有访问。',
+    'hasta': '到',
+    'Desde la propia web': '网站内部',
+    'Sin páginas vistas': '没有浏览页面',
+    'Móvil': '手机', 'Ordenador': '电脑', 'Tablet': '平板',
+    'Llamó': '打了电话', 'Cómo llegar': '查路线', 'Fue a reservar': '去订位', 'RESERVÓ': '已订位', 'Tarjeta': '会员卡',
+    'PIDIÓ': '已下单', 'Abrió su pedido': '打开了购物车', 'Quiso pedir a domicilio': '想要外送', 'Quiso recoger': '想要自取', 'Quiso comer aquí': '想来店里吃',
+    'Pedidos online enviados': '网上订单', 'Abren su pedido': '打开购物车', 'Portada: «a domicilio»': '首页：外送', 'Portada: «recoger»': '首页：自取', 'Portada: «comer aquí»': '首页：堂食',
+    'Pedir online': '网上点餐', 'Seguimiento de pedido': '订单跟踪', 'Condiciones de venta': '销售条款', 'Ver mi reserva': '查看我的预订'
   };
 
   // Traduce un texto en español (con {variables}) al idioma actual
