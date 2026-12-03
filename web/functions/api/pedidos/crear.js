@@ -36,7 +36,7 @@ export const onRequestPost = handle(async (ctx) => {
   if (d.hora) { hora = String(d.hora); if (!h.horas.includes(hora)) throw new HttpError(400, 'Esa hora ya no está disponible. Elige otra.'); }
   else if (!h.asap) throw new HttpError(400, 'Ahora estamos cerrados: elige una hora para más tarde.');
   const pago = d.pago === 'tarjeta' ? 'tarjeta' : 'efectivo';
-  const { items, subtotal, descuento, envio, total, alcohol } = calcular(d.items, tipo, aj, zona);
+  const { items, subtotal, descuento, envio, total, alcohol } = calcular(d.items, tipo, aj, zona, d.boxes);
   if (alcohol) {
     if (!alcoholPermitido(hora)) throw new HttpError(400, `Las bebidas con alcohol solo se venden para entregar antes de las ${HORA_LIMITE_ALCOHOL}. Quítalas del pedido o elige una hora anterior.`);
     if (!d.mayor18) throw new HttpError(400, 'Tu pedido lleva alcohol: confirma que eres mayor de 18 años. Te pediremos el DNI al entregarlo.');

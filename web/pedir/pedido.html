@@ -67,7 +67,7 @@
     var orden = ['pendiente','aceptado','en_camino','entregado'], k = orden.indexOf(p.estado);
     var nombres = ['Enviado', 'Aceptado · en cocina', dom ? 'En camino' : 'Listo para recoger', dom ? 'Entregado' : 'Recogido'];
     $('pasos').innerHTML = k < 0 ? '' : nombres.map(function(n, i){ return '<li class="' + (i <= k ? 'ok' : '') + '"><i>' + (i + 1) + '</i>' + n + '</li>'; }).join('');
-    $('lineas').innerHTML = p.items.map(function(x){ return '<div class="lin"><span>' + x.uds + ' × ' + esc(x.nombre) + '</span><span>' + eur(x.precio * x.uds) + '</span></div>'; }).join('')
+    $('lineas').innerHTML = p.items.map(function(x){ return '<div class="lin"><span>' + x.uds + ' × ' + esc(x.nombre) + (x.detalle ? '<br><small class="nota">' + x.detalle.map(esc).join(' · ') + '</small>' : '') + '</span><span style="white-space:nowrap">' + eur(x.precio * x.uds) + '</span></div>'; }).join('')
       + (p.descuento ? '<div class="lin"><span>Descuento por recoger</span><span>−' + eur(p.descuento) + '</span></div>' : '')
       + (dom ? '<div class="lin"><span>Envío</span><span>' + (p.envio ? eur(p.envio) : 'Gratis') + '</span></div>' : '');
     $('total').textContent = eur(p.total);

@@ -8,9 +8,9 @@ export { json, db, handle, body, HttpError, normalizarTelefono, nuevoToken, esca
 export { hoyMadrid, horaMadrid, CATALOGO, POR_ID, CATEGORIAS };
 
 // ---------- reglas del negocio ----------
-export const MINIMO = 1500;          // pedido mínimo a domicilio (productos), céntimos. Para recoger no hay mínimo.
-export const ENVIO = 250;            // gastos de envío
-export const ENVIO_GRATIS = 2500;    // envío gratis a partir de este subtotal
+export const MINIMO = 2500;          // pedido mínimo a domicilio (productos), céntimos. Para recoger no hay mínimo. (Yeray, 3-12-2026: 25 €)
+export const ENVIO = 0;              // gastos de envío: el envío es siempre gratis (Yeray, 3-12-2026)
+export const ENVIO_GRATIS = 0;       // envío gratis a partir de este subtotal (0 = siempre gratis)
 export const MUNICIPIO = { nombre: 'Salou', codigo: '43905' }; // se reparte en todo el municipio de Salou (dirección comprobada en CartoCiudad)…
 export const CAMBRILS = { nombre: 'Cambrils', codigo: '43038' };  // …y, de Cambrils, solo en Vilafortuny
 export const DESCUENTO_RECOGER = 10; // % de descuento sobre los productos si el cliente recoge el pedido en el local (0 = sin descuento)
@@ -43,6 +43,21 @@ export function zonaDe(muniCode, lat, lng) {
 }
 // «Salou» · «Vilafortuny (Cambrils)» · «Capellans y Cap Salou (Salou)»: para Telegram, el ticket, el email y el panel
 export const lugarDe = (z) => (!z || z.id === 'salou' ? 'Salou' : `${z.nombre} (${z.ciudad})`);
+// BOX para recoger (folleto de Salou, 3-12-2026): X platos cualquiera de la carta + hasta Y bebidas a precio cerrado. Solo para recoger.
+// Los platos son cualquier producto que no sea bebida; las bebidas, las de «Bebidas» (sin alcohol).
+export const BOXES = [
+  { id: 'box1', nombre: 'Box 1', platos: 3, bebidas: 0, precio: 1495 },
+  { id: 'box2', nombre: 'Box 2', platos: 5, bebidas: 1, precio: 2195 },
+  { id: 'box3', nombre: 'Box 3', platos: 7, bebidas: 2, precio: 2995 },
+  { id: 'box4', nombre: 'Box 4', platos: 10, bebidas: 2, precio: 4195 },
+  { id: 'box5', nombre: 'Box 5', platos: 15, bebidas: 3, precio: 6095 },
+  { id: 'box6', nombre: 'Box 6', platos: 20, bebidas: 4, precio: 7995 },
+  { id: 'box7', nombre: 'Box 7', platos: 25, bebidas: 5, precio: 9695 },
+];
+export const BOX_CON_DESCUENTO = false; // ¿el 10 % por recoger se aplica también a los box? (no: ya son precio de pack para recoger)
+export const MAX_BOXES = 10;
+export const esPlatoBox = (p) => p && !p.alcohol && p.cat !== 'Bebidas';
+export const esBebidaBox = (p) => p && !p.alcohol && p.cat === 'Bebidas';
 export const descuentoDe = (tipo, subtotal) => (tipo === 'recoger' && DESCUENTO_RECOGER > 0 ? Math.round(subtotal * DESCUENTO_RECOGER / 100) : 0);
 export const DIAS_CERRADOS = [1];    // lunes
 // Ventanas de pedido: «lo antes posible» dentro de ellas; horas programadas cada 15 min
@@ -251,17 +266,41 @@ export const telBonito = (t) => String(t || '').replace(/^\+34(\d{3})(\d{3})(\d{
 
 // ---------- cálculo del pedido (siempre en el servidor) ----------
 // zona = la de la dirección de entrega (comprobarDireccion); para recoger no hace falta
-export function calcular(lineas, tipo, aj, zona) {
-  if (!Array.isArray(lineas) || !lineas.length) throw new HttpError(400, 'Tu pedido está vacío.');
+export function calcular(lineas, tipo, aj, zona, boxes) {
+  if (!Array.isArray(lineas)) lineas = [];
+  if (!Array.isArray(boxes)) boxes = [];
+  if (!lineas.length && !boxes.length) throw new HttpError(400, 'Tu pedido está vacío.');
+  if (boxes.length && tipo !== 'recoger') throw new HttpError(400, 'Los BOX son solo para recoger en el local. Quítalos o cambia a «Recoger en el local».');
+  if (boxes.length > MAX_BOXES) throw new HttpError(400, `Como máximo ${MAX_BOXES} box por pedido. Para más, llámanos al 613 261 135.`);
   const items = [];
+  // Cada box es una línea con su contenido en «detalle»
+  const disponible = (p) => {
+    if (aj.ocultos.includes(p.id)) throw new HttpError(409, `«${p.nombre}» ya no está disponible. Cámbialo en tu box.`);
+    if (aj.agotados[p.id]) throw new HttpError(409, `«${p.nombre}» está agotado hoy. Cámbialo en tu box.`);
+  };
+  const juntar = (ids, ok) => {
+    const m = new Map();
+    for (const id of ids) { const p = POR_ID[String(id)]; if (!ok(p)) throw new HttpError(400, 'Hay un producto que no vale para el box. Revisa tu box.'); disponible(p); m.set(p.id, (m.get(p.id) || 0) + 1); }
+    return [...m].map(([id, n]) => { const p = POR_ID[id]; return `${n} × ${p.num ? p.num + '. ' : ''}${p.nombre}`; });
+  };
+  for (const b of boxes) {
+    const B = BOXES.find((x) => x.id === String(b && b.box));
+    if (!B) throw new HttpError(400, 'Ese box no existe. Recarga la página.');
+    const platos = Array.isArray(b.platos) ? b.platos.slice(0, 40) : [], bebidas = Array.isArray(b.bebidas) ? b.bebidas.slice(0, 10) : [];
+    if (platos.length !== B.platos) throw new HttpError(400, `${B.nombre}: elige ${B.platos} platos (llevas ${platos.length}).`);
+    if (bebidas.length > B.bebidas) throw new HttpError(400, `${B.nombre}: como máximo ${B.bebidas} bebida${B.bebidas === 1 ? '' : 's'}.`);
+    const detalle = juntar(platos, esPlatoBox);
+    if (bebidas.length) detalle.push(...juntar(bebidas, esBebidaBox));
+    items.push({ id: B.id, num: '', nombre: `${B.nombre.toUpperCase()} · ${B.platos} platos${B.bebidas ? ` + ${bebidas.length} bebida${bebidas.length === 1 ? '' : 's'}` : ''}`, precio: B.precio, uds: 1, box: 1, detalle });
+  }
   for (const l of lineas.slice(0, 80)) {
     const p = POR_ID[String(l && l.id)];
     const uds = Math.min(MAX_UDS, Math.max(0, parseInt(l && l.uds, 10) || 0));
     if (!p || !uds) continue;
     if (aj.ocultos.includes(p.id)) throw new HttpError(409, `«${p.nombre}» ya no está disponible. Quítalo del pedido.`);
     if (aj.agotados[p.id]) throw new HttpError(409, `«${p.nombre}» está agotado hoy. Quítalo del pedido.`);
-    const ya = items.find((x) => x.id === p.id);
-    if (ya) ya.uds = Math.min(MAX_UDS, ya.uds + uds);
+    const ya = items.find((x) => x.id === p.id && !x.box);
+    if (ya && !ya.box) ya.uds = Math.min(MAX_UDS, ya.uds + uds);
     else items.push({ id: p.id, num: p.num || '', nombre: p.nombre, precio: p.precio, uds, ...(p.alcohol ? { alcohol: 1 } : {}) });
   }
   if (!items.length) throw new HttpError(400, 'Tu pedido está vacío.');
@@ -269,7 +308,7 @@ export function calcular(lineas, tipo, aj, zona) {
   const minimo = zona ? zona.minimo : MINIMO;
   if (tipo === 'domicilio' && subtotal < minimo) throw new HttpError(400, `El pedido mínimo a domicilio${zona && zona.id !== 'salou' ? ' en ' + zona.nombre : ''} es de ${euros(minimo)} (llevas ${euros(subtotal)}). Para recoger en el local no hay mínimo.`);
   const envio = tipo === 'domicilio' && subtotal < ENVIO_GRATIS ? ENVIO : 0;
-  const descuento = descuentoDe(tipo, subtotal);
+  const descuento = descuentoDe(tipo, BOX_CON_DESCUENTO ? subtotal : items.filter((x) => !x.box).reduce((s, x) => s + x.precio * x.uds, 0));
   return { items, subtotal, descuento, envio, total: subtotal - descuento + envio, alcohol: items.some((x) => x.alcohol) };
 }
 
@@ -289,7 +328,7 @@ export function textoTelegram(p) {
   if (p.email) t += `📧 ${esc(p.email)}\n`;
   if (p.previos != null) t += p.previos ? `⭐ Cliente habitual · ${p.previos} pedido${p.previos === 1 ? '' : 's'} entregado${p.previos === 1 ? '' : 's'}\n` : '🆕 <b>Cliente nuevo</b>\n';
   if (p.tipo === 'domicilio') t += `📍 <b>${esc(p.direccion)}</b>, ${esc(p.cp)} ${esc(p.lugar || 'Salou')}${p.notas_dir ? ` · ${esc(p.notas_dir)}` : ''}${p.lat ? ` · <a href="https://maps.google.com/?q=${p.lat},${p.lng}">mapa</a>` : ''}\n`;
-  t += '\n' + itemsDe(p).map((x) => `${x.uds} × ${x.num ? esc(x.num) + '. ' : ''}${esc(x.nombre)}  <i>${euros(x.precio * x.uds)}</i>`).join('\n') + '\n';
+  t += '\n' + itemsDe(p).map((x) => `${x.box ? '📦 <b>' : ''}${x.uds} × ${x.num ? esc(x.num) + '. ' : ''}${esc(x.nombre)}${x.box ? '</b>' : ''}  <i>${euros(x.precio * x.uds)}</i>${(x.detalle || []).map((d) => `\n      ▫️ ${esc(d)}`).join('')}`).join('\n') + '\n';
   if (itemsDe(p).some((x) => x.alcohol)) t += `\n🔞 <b>LLEVA ALCOHOL · pedir DNI al entregar (solo mayores de 18)</b>\n`;
   if (p.comentarios) t += `\n💬 <b>${esc(p.comentarios)}</b>\n`;
   t += `\nSubtotal ${euros(p.subtotal)}${p.tipo === 'domicilio' ? ` · Envío ${p.envio ? euros(p.envio) : 'gratis'}` : ''}${p.descuento ? ` · Descuento por recoger −${euros(p.descuento)}` : ''}\n`;
@@ -397,7 +436,7 @@ export function emailPedido(p, base) {
     cancelado: 'tu pedido se ha cancelado. Si crees que es un error, llámanos al 613 261 135.',
   }[p.estado];
   const enlace = `${base}/pedir/pedido?t=${p.token}`;
-  const filas = itemsDe(p).map((x) => `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">${x.uds} × ${escapar(x.nombre)}</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right;white-space:nowrap">${euros(x.precio * x.uds)}</td></tr>`).join('')
+  const filas = itemsDe(p).map((x) => `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">${x.uds} × ${escapar(x.nombre)}${(x.detalle || []).map((d) => `<br><span style="color:#BDB7AE;font-size:13px">· ${escapar(d)}</span>`).join('')}</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right;white-space:nowrap">${euros(x.precio * x.uds)}</td></tr>`).join('')
     + (p.descuento ? `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">Descuento por recoger</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right;white-space:nowrap">−${euros(p.descuento)}</td></tr>` : '')
     + (dom ? `<tr><td style="padding:8px 16px;border-top:1px solid #2a2a2a">Envío</td><td style="padding:8px 16px;border-top:1px solid #2a2a2a;text-align:right">${p.envio ? euros(p.envio) : 'Gratis'}</td></tr>` : '')
     + `<tr><td style="padding:12px 16px;border-top:1px solid #6b5a3a;font-weight:bold">Total · ${p.pago === 'tarjeta' ? 'tarjeta' : 'efectivo'} al ${dom ? 'recibir' : 'recoger'}</td><td style="padding:12px 16px;border-top:1px solid #6b5a3a;text-align:right;font-weight:bold">${euros(p.total)}</td></tr>`;

@@ -40,8 +40,8 @@
     '<button class="hkp__x" type="button" aria-label="Cerrar">✕</button>' +
     '<div class="hkp__etq">Hanaki Salou</div>' +
     '<h2 id="hkpTit">¿Qué te apetece<br>hoy<em>?</em></h2>' +
-    '<a class="hkp__op hkp__op--rojo" href="/pedir/?modo=domicilio" data-ev="portada_domicilio"><i>' + ICO.moto + '</i><span><b>Pedir a domicilio</b><small>Te lo llevamos a casa en Salou y Vilafortuny · pago al recibir</small></span><span>→</span></a>' +
-    '<a class="hkp__op" href="/pedir/?modo=recoger" data-ev="portada_recoger"><i>' + ICO.caja + '</i><span><b>Recoger en el local</b><small>Pide online y pásate a recogerlo · 10 % de descuento</small></span><span>→</span></a>' +
+    '<a class="hkp__op hkp__op--rojo" href="/pedir/?modo=domicilio" data-ev="portada_domicilio"><i>' + ICO.moto + '</i><span><b>Pedir a domicilio</b><small>Te lo llevamos a casa en Salou y Vilafortuny · envío gratis · pago al recibir</small></span><span>→</span></a>' +
+    '<a class="hkp__op" href="/pedir/?modo=recoger" data-ev="portada_recoger"><i>' + ICO.caja + '</i><span><b>Recoger en el local</b><small>10 % de descuento · BOX de platos desde 14,95 €</small></span><span>→</span></a>' +
     '<a class="hkp__op" href="/reservas/" data-ev="portada_reservar"><i>' + ICO.bol + '</i><span><b>Comer en el restaurante</b><small>Reserva tu mesa en el buffet libre</small></span><span>→</span></a>' +
     '<button class="hkp__no" type="button">Solo quiero ver la web</button>' +
     '</div>';

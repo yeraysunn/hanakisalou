@@ -45,6 +45,7 @@ export function ticketLineas(p, ancho = 48) {
     const precio = num2(l.precio * l.uds), cab = `${l.uds} x `;
     const trozos = partir((l.num ? l.num + '. ' : '') + l.nombre, ancho - cab.length - precio.length - 1);
     trozos.forEach((x, i) => L.push({ t: i ? ' '.repeat(cab.length) + x : fila(cab + x, precio), n: 1 }));
+    for (const d of l.detalle || []) partir('- ' + d, ancho - cab.length - 2).forEach((x, i) => L.push({ t: ' '.repeat(cab.length + (i ? 2 : 0)) + x, n: 1 }));
   }
   L.push('-');
   if (dom) { L.push({ t: fila('Subtotal', num2(p.subtotal)) }); L.push({ t: fila('Envio', p.envio ? num2(p.envio) : 'GRATIS') }); }
