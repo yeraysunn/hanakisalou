@@ -114,6 +114,12 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .langs button:hover:not(.on){color:var(--cream)}
 .hdr__tel{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin-left:-12px;border-radius:50%;background:var(--cream);color:var(--ink);transition:background .3s,color .3s,transform .4s var(--ease)}
 .hdr__tel svg{width:19px;height:19px}
+/* Botón «Pedir» de la cabecera (pedidos online a domicilio y para recoger): se ve también en el móvil, como en la web de Hokusai */
+.hdr__pedir{display:inline-flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--cream);color:var(--ink);font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s,transform .4s var(--ease)}
+.hdr__pedir:hover{background:var(--red)}
+.is-menu .hdr__pedir{background:var(--ink);color:var(--cream)}
+svg.moto{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.btn svg.moto{width:22px;height:22px}
 .hdr__tel:hover{background:var(--red);transform:rotate(-12deg)}
 .is-menu .hdr__tel{background:var(--ink);color:var(--cream)}
 .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,239,232,.4);position:relative}
@@ -402,6 +408,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   .nav,.hdr .langs,.hdr .btn{display:none}
   .burger{display:block}
   .hdr__tel{margin-left:0;margin-right:-10px}
+  .hdr{gap:12px}.hdr__r{gap:10px}.hdr__tel{margin-right:0}.hdr__pedir{height:42px;gap:6px;padding:0 13px 0 10px;letter-spacing:.1em}
   .hero__t{--fit:1;--fit-max:30vh}
   .hero__row{flex-direction:column;align-items:flex-start;gap:22px}
   .hero__facts{grid-template-columns:1fr 1fr 1fr}
@@ -449,6 +456,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   .hero__eye{font-size:10.5px;letter-spacing:.16em}
   .hero__cta{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .hero__cta .btn{padding:0 12px;height:54px;font-size:12px;letter-spacing:.12em;gap:8px}
+  .hero__cta .hero__pedir{grid-column:1/-1}
   .hero__facts{grid-template-columns:1fr 1fr}
   .hero__facts li{padding:14px 12px 16px 0}
   .hero__facts li+li{padding-left:14px}
@@ -531,3 +539,10 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   .pan__c+.pan__c{border-left:0;padding-left:0}
   .pan__foot .btn{width:100%;justify-content:center}
 }
+/* Móviles estrechos: el botón «Pedir» de la cabecera se queda en el icono (el botón grande con texto está justo debajo, en el inicio) */
+@media (max-width:409px){.hdr__pedir{width:42px;padding:0;justify-content:center}.hdr__pedir span{display:none}}
+@media (max-width:374px){.hdr__r{gap:6px}}
+@media (max-width:349px){.hdr__tel{display:none}}
+/* Sitio para el botón «Pedir» en ordenadores con poca anchura: se quita «Carta» de la cabecera (sigue en el inicio y en el menú) y, en tablet apaisada, también el teléfono */
+@media (max-width:1279px){.hdr .btn--ghost{display:none}}
+@media (min-width:921px) and (max-width:1100px){.hdr{gap:16px}.nav{gap:13px}.nav a{font-size:12px;letter-spacing:.08em}.hdr__r{gap:12px}.hdr__tel{display:none}.hdr .btn--sm{padding:0 16px}}
