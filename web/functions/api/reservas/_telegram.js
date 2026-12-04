@@ -17,7 +17,7 @@ const EVENTOS = {
 export function textoReserva(r, tipo = 'nueva', antes = null) {
   const extras = [r.trona ? 'trona' : '', r.carrito ? 'carrito' : '', r.cumple ? 'cumpleaños' : ''].filter(Boolean);
   let msg = (TITULOS[tipo] || TITULOS.nueva) + '\n\n';
-  if (EVENTOS[r.fecha]) msg += EVENTOS[r.fecha] + '\n\n';
+  if (EVENTOS[r.fecha] && String(r.hora) >= '20:00') msg += EVENTOS[r.fecha] + '\n\n'; // el evento es la cena
   msg += `👤 <b>Nombre:</b> ${esc(r.nombre)}\n`;
   msg += `📞 <b>Teléfono:</b> ${esc(r.telefono)}\n`;
   if (r.email) msg += `📧 <b>Email:</b> ${esc(r.email)}\n`;
