@@ -23,6 +23,10 @@
 <link rel="icon" type="image/png" href="/assets/logo.png"><link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="preload" as="image" href="assets/hero-poster.jpg">
 <link rel="stylesheet" href="estilo.css?v=20261203">
+<!-- Navidad: luces, nieve, Papá Noel e intro con ventisca hasta Reyes (se apaga solo el 7 de enero) -->
+<script>(function(){if(Date.now()<Date.parse('2027-01-07T00:00:00+01:00'))document.documentElement.classList.add('xmas')})()</script>
+<link rel="stylesheet" href="navidad.css?v=20261204">
+<script src="/navidad.js?v=20261204" defer></script>
 <script src="/site.js"></script>
 <script src="/estadisticas.js" defer></script>
 </head>
@@ -476,6 +480,6 @@
 </div>
 
 <script src="/pedir/portada.js" defer></script><!-- ventana «¿Qué te apetece hoy?» (se apaga con PUBLICO en ese archivo) -->
-<script src="app.js"></script>
+<script src="app.js?v=20261204"></script>
 </body>
 </html>

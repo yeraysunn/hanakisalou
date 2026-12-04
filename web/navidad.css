@@ -1,0 +1,149 @@
+/* ───────── NAVIDAD 2026 · Nochevieja ─────────
+   Todo se enciende con las clases que pone el <head>:
+   .xmas  → decoración (luces + nieve) hasta el 7 de enero
+   .nv-on → aviso y bloque de Nochevieja hasta el 1 de enero
+   Para quitarlo antes: borrar las 3 líneas de «Navidad» del <head> de index.html. */
+:root{--gold:#D9B46A;--gold2:#F1D9A0}
+html:not(.nv-on) .nv{display:none!important}
+
+/* Aviso en la portada */
+.nv-pill{display:inline-flex;align-items:center;gap:14px;max-width:100%;margin-bottom:clamp(14px,2.2vh,24px);padding:8px 16px 8px 8px;border-radius:999px;background:rgba(10,10,10,.55);border:1px solid rgba(217,180,106,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 14px/1.2 var(--body);color:var(--cream);transition:border-color .4s,background .4s}
+.nv-pill:hover{border-color:var(--gold2);background:rgba(10,10,10,.75)}
+.nv-pill__k{flex:none;padding:8px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.nv-pill__t b{color:var(--gold2);font-weight:600}
+.nv-pill svg{width:16px;height:16px;flex:none;color:var(--gold2);transition:transform .4s var(--ease)}
+.nv-pill:hover svg{transform:translateX(4px)}
+
+/* Bloque Nochevieja */
+.nv-sec{position:relative;background:radial-gradient(120% 90% at 85% 0%,#2A2116 0%,var(--ink) 58%);padding:clamp(72px,9vw,140px) 0;overflow:hidden;border-top:1px solid rgba(217,180,106,.25)}
+.nv-sec__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,110px);align-items:center}
+.nv-sec__img{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(217,180,106,.3);max-width:560px}
+.nv-sec__img img{width:100%;height:auto}
+.nv-eye{color:var(--gold)!important}.nv-eye i{background:var(--gold)}
+.nv-sec__t{font:900 clamp(56px,7.4vw,124px)/.9 var(--disp);text-transform:uppercase;margin-top:22px}
+.nv-sec__t span{color:var(--gold)}
+.nv-sec__p{margin-top:24px;max-width:30em;color:rgba(243,239,232,.78);font-size:18px}
+.nv-sec__price{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,60px);margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.nv-sec__price small{display:block;margin-top:8px;font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.nv-sec__n{font:700 clamp(64px,7vw,112px)/.85 var(--num);color:var(--gold2);letter-spacing:.01em}
+.nv-sec__n sup{font-size:.42em;vertical-align:top;margin-left:4px;position:relative;top:.12em}
+.nv-sec__n--s{font-size:clamp(44px,4.4vw,70px);color:var(--cream)}
+.nv-sec__inc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
+.nv-sec__inc li{padding:11px 18px;border:1px solid rgba(217,180,106,.45);border-radius:999px;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.nv-sec__inc li:first-child{border:0;padding-left:0;color:var(--mute)}
+.nv-sec__inc em{font-style:normal}
+.nv-sec__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+
+/* Cartel de Nochevieja en la portada (lleva al bloque #nochevieja) */
+.hero__side{position:absolute;z-index:3;right:var(--pad);bottom:calc(clamp(22px,3vh,40px) + 58px + 20px);width:min(424px,29vw);display:flex;flex-direction:column;gap:16px}
+.hero__side .fid{position:relative;right:auto;bottom:auto;width:100%}
+.nv-cartel{display:flex;align-items:center;gap:16px;padding:16px 22px 16px 12px;border-radius:22px;color:var(--cream);background:linear-gradient(150deg,rgba(48,37,22,.9) 0%,rgba(12,11,10,.86) 70%);border:1px solid rgba(217,180,106,.6);box-shadow:0 24px 60px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(241,217,160,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.nv-cartel:hover{transform:translateY(-4px);border-color:var(--gold2);box-shadow:0 30px 70px -24px rgba(0,0,0,.85),0 0 0 1px rgba(241,217,160,.25),inset 0 1px 0 rgba(241,217,160,.25)}
+.nv-cartel__copa{flex:none;width:62px;filter:drop-shadow(0 0 16px rgba(241,217,160,.4)) drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.nv-cartel__copa img{display:block;width:100%;height:auto;transform-origin:25% 95%;animation:nvBrindis 4.5s ease-in-out infinite}
+@keyframes nvBrindis{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.nv-burb{fill:#FFF8E6;opacity:0;animation:nvBurb 2.2s linear infinite;animation-delay:var(--d,0s)}
+@keyframes nvBurb{0%{transform:translateY(0);opacity:0}15%{opacity:.95}85%{opacity:.8}100%{transform:translateY(-46px);opacity:0}}
+.nv-brillo{fill:var(--gold2);animation:nvBrillo 1.8s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes nvBrillo{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.nv-cartel__txt{display:grid;gap:7px;min-width:0}
+.nv-cartel__k{font:600 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.nv-cartel__t{font:900 clamp(24px,2vw,30px)/.95 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.nv-cartel__t em{font-style:normal;color:var(--gold2)}
+.nv-cartel__p{font:500 15px/1.2 var(--body)}
+.nv-cartel__p b{color:var(--gold2);font-weight:600}
+.nv-cartel__i{font-size:13px;color:rgba(243,239,232,.7)}
+.nv-cartel__cta{display:inline-flex;align-items:center;gap:8px;margin-top:3px;font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.nv-cartel__cta svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+.nv-cartel:hover .nv-cartel__cta svg{transform:translateX(4px)}
+/* ordenador: cartel vertical en el hueco entre «LÍMITES.» y la tarjeta de puntos, sobre la foto */
+/* portátil (o si en pantalla ancha tocaría el título: clase .nv-apilado que pone navidad.js): compacto encima de la tarjeta */
+@media (min-width:1181px) and (max-width:1439px){
+  .hero__side{gap:12px}
+  .nv-cartel{padding:10px 18px 10px 8px;gap:10px}
+  .nv-cartel__copa{width:40px}
+  .nv-cartel__txt{gap:5px}
+  .nv-cartel__t{font-size:22px}
+  .nv-cartel__i{display:none}
+}
+@media (min-width:1181px) and (max-width:1439px) and (max-height:720px){.hero__side .nv-cartel{display:none!important}}
+@media (min-width:1440px){
+  html.nv-apilado .hero__side{gap:12px}
+  html.nv-apilado .nv-cartel{padding:10px 18px 10px 8px;gap:10px}
+  html.nv-apilado .nv-cartel__copa{width:40px}
+  html.nv-apilado .nv-cartel__txt{gap:5px}
+  html.nv-apilado .nv-cartel__t{font-size:22px}
+  html.nv-apilado .nv-cartel__i{display:none}
+  html:not(.nv-apilado) .hero__side .nv-cartel{position:absolute;right:calc(max(100%, 425px) + 12px);bottom:-78px;width:clamp(170px,12.5vw,230px);flex-direction:column;gap:12px;padding:18px 16px 20px;text-align:center}
+  html:not(.nv-apilado) .hero__side .nv-cartel .nv-cartel__copa{width:clamp(52px,4vw,66px)}
+  html:not(.nv-apilado) .hero__side .nv-cartel__txt{justify-items:center;gap:8px}
+  html:not(.nv-apilado) .hero__side .nv-cartel__t{font-size:clamp(22px,1.7vw,28px)}
+  html:not(.nv-apilado) .hero__side .nv-cartel__p{font-size:14px}
+  html:not(.nv-apilado) .hero__side .nv-cartel__i{font-size:12px;line-height:1.35}
+}
+/* tablet y móvil: el cartel sube arriba del todo (donde iba la píldora) y la tarjeta de puntos queda al final */
+@media (max-width:1180px){
+  .hero__in{display:flex;flex-direction:column;align-items:flex-start}
+  .hero__in>.hero__row{align-self:stretch}
+  .hero__side{display:contents}
+  .hero__side .nv-cartel{order:-1;width:100%;max-width:520px;margin-bottom:clamp(14px,2.2vh,24px)}
+  .hero__side .fid{margin-top:24px}
+}
+@media (max-width:640px){
+  .hero__side .fid{margin-top:16px}
+  .nv-cartel{padding:12px 16px 12px 8px;gap:10px;border-radius:18px}
+  .nv-cartel__copa{width:46px}
+  .nv-cartel__t{font-size:22px}
+  .nv-cartel__p{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.nv-cartel__copa img,.nv-burb,.nv-brillo{animation:none}.nv-burb{opacity:.7}}
+
+/* Luces de Navidad bajo la cabecera */
+.luces{position:absolute;left:0;right:0;top:calc(var(--hdr) - 6px);height:70px;z-index:3;pointer-events:none}
+html:not(.xmas) .luces{display:none}
+.luces svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.luces path{fill:none;stroke:rgba(30,28,24,.9);stroke-width:1.6}
+.luces circle{animation:luz 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes luz{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Papá Noel en trineo (cruza la portada al entrar) */
+.trineo{position:fixed;left:0;top:0;z-index:61;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 0 10px rgba(241,217,160,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.trineo svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-c{fill:#E8DCC6}
+.tr-p{fill:none;stroke:#E8DCC6;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 0}
+.tr-p2{stroke:#CDBFA6}
+.tr-pf{animation:tr-pf .46s ease-in-out infinite alternate}
+.tr-pf.tr-p2{animation-delay:-.12s}
+.tr-pb{animation:tr-pb .46s ease-in-out infinite alternate}
+.tr-pb.tr-p2{animation-delay:-.12s}
+@keyframes tr-pf{from{transform:rotate(-48deg)}to{transform:rotate(22deg)}}
+@keyframes tr-pb{from{transform:rotate(18deg)}to{transform:rotate(-42deg)}}
+.tr-rd{animation:tr-bote .46s ease-in-out infinite alternate}
+@keyframes tr-bote{from{transform:translateY(0)}to{transform:translateY(-3.5px)}}
+.tr-a{fill:none;stroke:#D9B46A;stroke-width:1.8;stroke-linecap:round}
+.tr-arn{fill:none;stroke:#E0452E;stroke-width:2.4;stroke-linecap:round}
+.tr-riendas{fill:none;stroke:#D9B46A;stroke-width:1.1;opacity:.85}
+.tr-pat{fill:none;stroke:#D9B46A;stroke-width:3;stroke-linecap:round}
+.tr-nariz{fill:#FF4A30;filter:drop-shadow(0 0 4px #ff4a30);animation:luz 1.2s ease-in-out infinite}
+.tr-brazo{transform-box:fill-box;transform-origin:100% 100%;animation:tr-saludo .5s ease-in-out infinite alternate}
+@keyframes tr-saludo{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.tr-polvo{position:fixed;z-index:61;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0%,#F1D9A0 45%,rgba(217,180,106,0) 70%)}
+
+/* Intro con nieve y salida en ventisca (en vez de la cortina hacia arriba) */
+.ventisca{position:fixed;inset:0;width:100%;height:100%;z-index:202;pointer-events:none}
+html.ventisca-on .intro.is-out{clip-path:inset(0);opacity:0;transition:opacity .3s linear .4s}
+
+/* Nieve */
+.nieve{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+@media (max-width:640px){
+  .nv-pill{gap:10px;padding:6px 12px 6px 6px;font-size:12.5px}
+  .nv-pill__k{padding:7px 10px;font-size:10px}
+  .nv-pill svg{display:none}
+  .nv-pill__x{display:none}
+  .nv-sec__grid{grid-template-columns:1fr}
+  .nv-sec__img{max-width:420px;margin:0 auto;order:2}
+  .nv-sec__p{font-size:16px}
+  .luces{height:28px;top:calc(var(--hdr) - 14px)}
+}
+@media (prefers-reduced-motion:reduce){.luces circle{animation:none}.nieve,.trineo,.tr-polvo{display:none}}
