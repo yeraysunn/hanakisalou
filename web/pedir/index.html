@@ -169,10 +169,10 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       <h4>1 · Tus datos</h4>
       <div class="campo"><label for="nombre">NOMBRE</label><input id="nombre" autocomplete="name" maxlength="60" required></div>
       <div class="dos">
-        <div class="campo"><label for="telefono">MÓVIL <small>(obligatorio)</small></label><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></div>
-        <div class="campo"><label for="email">EMAIL <small>(opcional)</small></label><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+        <div class="campo"><label for="telefono">MÓVIL</label><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></div>
+        <div class="campo"><label for="email">EMAIL</label><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
       </div>
-      <p class="nota" style="margin:-6px 0 14px">Si pones tu email, te enviamos la confirmación y la hora de llegada. Puede que te llamemos al móvil para confirmar el pedido.</p>
+      <p class="nota" style="margin:-6px 0 14px">Te enviamos por email la confirmación y la hora de llegada. Puede que te llamemos para confirmar el pedido.</p>
       <h4>2 · ¿Cuándo?</h4>
       <div class="campo"><select id="hora" aria-label="Hora"></select></div>
 
@@ -508,7 +508,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     if (st.tipo === 'domicilio' && subtotal() < minimoDom()) return fallo('El pedido mínimo ' + (zonaDe() ? 'en ' + zonaDe().nombre : 'a domicilio') + ' es de ' + eur(minimoDom()) + '. Para recoger en el local no hay mínimo.');
     if ($('nombre').value.trim().length < 2) return fallo('Escribe tu nombre.');
     if ($('telefono').value.replace(/\D/g, '').length < 9) return fallo('Escribe tu móvil.');
-    if ($('email').value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) return fallo('Escribe un email válido.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) return fallo('Escribe un email válido.');
     if (st.tipo === 'domicilio') {
       if (!st.ent || !st.ent.dir) { abrirEntrada('entDom'); return; }
     }
@@ -532,7 +532,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     $('cfCuerpo').innerHTML = '<dl class="cf__dl">'
       + '<dt>Entrega</dt><dd>' + (dom ? '<b>A domicilio</b><br>' + esc(st.ent.dir) + (st.ent.notas ? ', ' + esc(st.ent.notas) : '') + ' · ' + esc(lugarDe()) : '<b>Recoger en el local</b><br>Carrer Major, 6 · Salou') + '</dd>'
       + '<dt>Cuándo</dt><dd>' + cuando + '</dd>'
-      + '<dt>A nombre de</dt><dd>' + esc(d.nombre.trim()) + ' · ' + esc(d.telefono.trim()) + (d.email.trim() ? '<br>' + esc(d.email.trim()) : '') + '</dd>'
+      + '<dt>A nombre de</dt><dd>' + esc(d.nombre.trim()) + ' · ' + esc(d.telefono.trim()) + '<br>' + esc(d.email.trim()) + '</dd>'
       + '<dt>Pago</dt><dd>' + pago + '</dd>'
       + (d.comentarios.trim() ? '<dt>Comentarios</dt><dd>' + esc(d.comentarios.trim()) + '</dd>' : '')
       + '</dl><div class="cf__lin">' + lineas + (desc ? '<div class="lin"><span>Descuento por recoger (' + info.descRecoger + ' %)</span><b>−' + eur(desc) + '</b></div>' : '') + (dom ? '<div class="lin"><span>Envío</span><b>' + (env ? eur(env) : 'Gratis') + '</b></div>' : '') + '</div>'
