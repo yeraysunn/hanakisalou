@@ -67,7 +67,7 @@ export async function validarDatos(DB, d, antes = null) {
   const misma = antes && antes.fecha === fecha && antes.hora === hora;
   if (!TODAS_HORAS.includes(hora) && !misma) throw new HttpError(400, 'Elige una hora.');
   if (fecha === hoy && hora <= horaMadrid()) throw new HttpError(400, 'Esa hora ya ha pasado. Elige otra.');
-  if (DIAS_CERRADOS.includes(new Date(fecha + 'T12:00:00Z').getUTCDay())) throw new HttpError(400, 'Los lunes estamos cerrados. Elige otro día.');
+  if (diaCerrado(fecha)) throw new HttpError(400, CERRADO_EXTRA.includes(fecha) ? 'Ese día estamos cerrados. Elige otro día.' : 'Los lunes estamos cerrados. Elige otro día.');
   if (!misma && (await horasCerradas(DB, fecha)).includes(hora)) throw new HttpError(409, 'Esa hora ya no está disponible. Elige otra o llámanos al 613 261 135.');
   if (adultos + ninos < 1) throw new HttpError(400, 'Indica cuántas personas venís.');
   if (adultos + ninos + bebes > MAX_PERSONAS) throw new HttpError(400, `Para más de ${MAX_PERSONAS} personas llámanos al 613 261 135.`);
@@ -93,8 +93,12 @@ export async function asegurarToken(DB, r) {
 // Horas cerradas de un día (array de 'HH:MM')
 // Lunes cerrado: ese día no se puede reservar a ninguna hora
 export const DIAS_CERRADOS = [1]; // 0 = domingo, 1 = lunes …
+// Cambios puntuales de horario (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
+export const ABIERTO_EXTRA = ['2026-12-07'];
+export const CERRADO_EXTRA = ['2026-12-09'];
+export const diaCerrado = (fecha) => CERRADO_EXTRA.includes(fecha) || (!ABIERTO_EXTRA.includes(fecha) && DIAS_CERRADOS.includes(new Date(fecha + 'T12:00:00Z').getUTCDay()));
 export async function horasCerradas(DB, fecha) {
-  if (DIAS_CERRADOS.includes(new Date(fecha + 'T12:00:00Z').getUTCDay())) return [...TODAS_HORAS];
+  if (diaCerrado(fecha)) return [...TODAS_HORAS];
   const r = await DB.prepare('SELECT hora FROM reservas_cierres WHERE fecha = ? ORDER BY hora').bind(fecha).all();
   return r.results.map((x) => x.hora);
 }

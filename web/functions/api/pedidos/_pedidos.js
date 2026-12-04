@@ -60,6 +60,9 @@ export const esPlatoBox = (p) => p && !p.alcohol && p.cat !== 'Bebidas';
 export const esBebidaBox = (p) => p && !p.alcohol && p.cat === 'Bebidas';
 export const descuentoDe = (tipo, subtotal) => (tipo === 'recoger' && DESCUENTO_RECOGER > 0 ? Math.round(subtotal * DESCUENTO_RECOGER / 100) : 0);
 export const DIAS_CERRADOS = [1];    // lunes
+// Cambios puntuales (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
+export const ABIERTO_EXTRA = ['2026-12-07'];
+export const CERRADO_EXTRA = ['2026-12-09'];
 // Ventanas de pedido: «lo antes posible» dentro de ellas; horas programadas cada 15 min
 // Yeray, 3-12-2026: los pedidos (de los dos tipos) se hacen ANTES de las 16:00 y de las 23:00 (TURNOS);
 // la hora de entrega/recogida puede llegar hasta el final de ENTREGA: a domicilio 16:00 y 23:00, para recoger 16:30 y 23:30.
@@ -153,7 +156,8 @@ export function horario(aj, tipo = 'domicilio') {
   const hoy = hoyMadrid(), ahora = horaMadrid(), mAhora = aMin(ahora);
   const dia = new Date(hoy + 'T12:00:00Z').getUTCDay();
   if (!aj.activo) return { abierta: false, motivo: 'Los pedidos online están cerrados ahora mismo.', horas: [], asap: false };
-  if (DIAS_CERRADOS.includes(dia)) return { abierta: false, motivo: 'Hoy lunes estamos cerrados. ¡Te esperamos mañana!', horas: [], asap: false };
+  if (CERRADO_EXTRA.includes(hoy)) return { abierta: false, motivo: 'Hoy estamos cerrados. ¡Te esperamos mañana!', horas: [], asap: false };
+  if (DIAS_CERRADOS.includes(dia) && !ABIERTO_EXTRA.includes(hoy)) return { abierta: false, motivo: 'Hoy lunes estamos cerrados. ¡Te esperamos mañana!', horas: [], asap: false };
   if (aj.pausa && aj.pausa > `${hoy} ${ahora}`) return { abierta: false, motivo: `Tenemos mucho trabajo: volvemos a aceptar pedidos a las ${aj.pausa.slice(11)}.`, horas: [], asap: false };
   // Apertura puntual fuera de horario, solo ese día (pruebas de Yeray): { 'AAAA-MM-DD': ['HH:MM', 'HH:MM'] }. Caduca sola.
   const extra = APERTURA_EXTRA[hoy];

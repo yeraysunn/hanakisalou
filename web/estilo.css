@@ -552,6 +552,8 @@ svg.moto{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-w
 .hero__side{position:absolute;z-index:3;right:var(--pad);bottom:calc(clamp(22px,3vh,40px) + 58px + 20px);width:min(424px,29vw);display:flex;flex-direction:column;gap:16px}
 .prm-cartel{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:18px;color:var(--cream);background:rgba(12,11,10,.72);border:1px solid rgba(243,239,232,.22);box-shadow:0 20px 50px -24px rgba(0,0,0,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .5s var(--ease),border-color .4s}
 .prm-cartel:hover{transform:translateY(-3px);border-color:var(--red)}
+.hor-aviso.prm-cartel:hover{transform:none;border-color:rgba(243,239,232,.22)}
+.hor-aviso .prm-cartel__t{font-size:clamp(16px,1.2vw,19px);line-height:1.15}
 .prm-cartel__ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--red);color:var(--ink)}
 .prm-cartel__ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .prm-cartel__txt{display:grid;gap:5px;min-width:0;flex:1}
