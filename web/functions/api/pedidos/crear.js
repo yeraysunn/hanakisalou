@@ -1,4 +1,4 @@
-// POST /api/pedidos/crear — pedido a domicilio o para recoger (nombre, móvil, email; sin verificación).
+// POST /api/pedidos/crear — pedido a domicilio o para recoger (nombre y móvil obligatorios, email opcional; sin verificación).
 // El total se recalcula aquí con los precios de _catalogo.js. Pago al recibir: efectivo o tarjeta (datáfono).
 // Aviso al local por Telegram (marca cliente nuevo / habitual) y email «Hemos recibido tu pedido» al cliente.
 import { sesionValida } from '../fidelidad/_lib.js';
@@ -25,7 +25,7 @@ export const onRequestPost = handle(async (ctx) => {
   const tel = normalizarTelefono(d.telefono);
   if (!tel) throw new HttpError(400, 'Escribe un teléfono válido.');
   const email = String(d.email || '').trim().toLowerCase().slice(0, 120);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new HttpError(400, 'Escribe un email válido.');
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new HttpError(400, 'Escribe un email válido.');
   let direccion = null, cp = null, notas = null, lat = null, lng = null, zona = null;
   if (tipo === 'domicilio') {
     if (!d.confirma_ubicacion) throw new HttpError(400, 'Confirma que la dirección y el punto del mapa son correctos.');
