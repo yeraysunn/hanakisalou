@@ -137,12 +137,12 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     <h1>Pide a<br>casa<em>.</em></h1>
     <p class="lead">La carta de Hanaki a precio de restaurante, sin comisiones de apps. Pagas al recibir: en efectivo o con tarjeta.</p>
     <ul class="reglas" id="reglas">
-      <li>Mínimo <b>25 €</b> a domicilio en Salou</li>
+      <li>Mínimo <b>15 €</b> a domicilio en Salou</li>
       <li>Vilafortuny · Xalets y Mirador de Salou: mínimo <b>40 €</b></li>
       <li>Capellans y Cap Salou: mínimo <b>50 €</b></li>
       <li>Recoger: <b>sin mínimo</b></li>
       <li>Si lo recoges: <b>−10 %</b></li>
-      <li>Envío <b>siempre gratis</b></li>
+      <li>Envío <b>2,50 €</b> · <b>gratis</b> desde 25 €</li>
       <li><b>BOX</b> solo para recoger</li>
       <li>Reparto en <b>todo Salou</b> (con Capellans, Cap Salou, Xalets y Mirador) y en <b>Vilafortuny</b></li>
     </ul>
@@ -221,10 +221,10 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       <div class="etq">Pedir online</div>
       <h2 class="ent__h" id="entTit">¿Cómo quieres<br>tu pedido<em>?</em></h2>
       <div class="ent__opc">
-        <button type="button" data-modo="domicilio"><span class="ent__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect class="a" x="5.5" y="11" width="14" height="10.5" rx="2"/><path class="a" d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg></span><b>A domicilio</b><small>Te lo llevamos a casa en Salou y Vilafortuny · mínimo desde 25 € según la zona · envío gratis</small></button>
+        <button type="button" data-modo="domicilio"><span class="ent__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect class="a" x="5.5" y="11" width="14" height="10.5" rx="2"/><path class="a" d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg></span><b>A domicilio</b><small>Te lo llevamos a casa en Salou y Vilafortuny · mínimo desde 15 € según la zona · envío 2,50 €, gratis desde 25 €</small></button>
         <button type="button" data-modo="recoger"><span class="ent__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.5 17h27l-3.4 23.3a2 2 0 0 1-2 1.7H15.9a2 2 0 0 1-2-1.7z"/><path d="M10.5 17l4.5-7.5h18l4.5 7.5"/><path class="a" d="M19 9.5c0-5.5 10-5.5 10 0"/><circle class="a" cx="24" cy="29" r="4.5"/></svg></span><b>Recoger en el local</b><small>Carrer Major, 6 · Salou · 10 % de descuento · BOX de platos a precio cerrado · sin pedido mínimo</small></button>
       </div>
-      <p class="nota">A domicilio, pedido mínimo de 25 € en Salou, 40 € en Vilafortuny, Xalets y Mirador de Salou, y 50 € en Capellans y Cap Salou, y el envío es siempre gratis. Para recoger no hay mínimo, tienes un 10 % de descuento y puedes pedir los BOX. Pagas al recibir: en efectivo o con tarjeta.</p>
+      <p class="nota">A domicilio, pedido mínimo de 15 € en Salou, 40 € en Vilafortuny, Xalets y Mirador de Salou, y 50 € en Capellans y Cap Salou. El envío cuesta 2,50 € y es gratis desde 25 €. Para recoger no hay mínimo, tienes un 10 % de descuento y puedes pedir los BOX. Pagas al recibir: en efectivo o con tarjeta.</p>
     </section>
 
     <section id="entDom" hidden>
@@ -322,7 +322,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     if (!st.ent) { ul.innerHTML = reglasTodas; return; }
     var li = function(t){ return '<li>' + t + '</li>'; };
     ul.innerHTML = st.ent.tipo === 'domicilio'
-      ? li('Tu zona: <b>' + esc(zz ? zz.nombre : 'Salou') + '</b>') + li('Pedido mínimo <b>' + eur(minimoDom()) + '</b>') + li('Envío <b>gratis</b>') + li('Pago al recibir: <b>efectivo o tarjeta</b>')
+      ? li('Tu zona: <b>' + esc(zz ? zz.nombre : 'Salou') + '</b>') + li('Pedido mínimo <b>' + eur(minimoDom()) + '</b>') + li(minimoDom() >= info.envioGratis ? 'Envío <b>gratis</b>' : 'Envío <b>' + eur(info.envio) + '</b> · <b>gratis</b> desde ' + eur(info.envioGratis)) + li('Pago al recibir: <b>efectivo o tarjeta</b>')
       : li('Recoger en <b>Carrer Major, 6</b>') + li('<b>Sin</b> pedido mínimo') + (info.descRecoger > 0 ? li('<b>−' + info.descRecoger + ' %</b> en la carta') : '') + ((info.boxes || []).length ? li('<b>BOX</b> de platos desde ' + eur(info.boxes[0].precio)) : '') + li('Pago al recoger: <b>efectivo o tarjeta</b>');
   }
   function pintarBoxes(){
@@ -406,7 +406,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     $('falta').textContent = msg; $('falta').hidden = !msg; $('falta').style.color = sub < minimo || (st.boxes.length && st.tipo !== 'recoger') ? 'var(--rojo)' : 'var(--muted)';
     document.querySelectorAll('[data-pago]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.pago === st.pago); });
     var resumen = !st.ent ? '<span>Elige cómo quieres tu pedido</span>'
-      : st.ent.tipo === 'domicilio' ? '<span class="entrega__t">' + ICO_MOTO + '<span><b>A domicilio</b> · ' + esc(st.ent.dir) + (st.ent.notas ? ', ' + esc(st.ent.notas) : '') + '<small>' + esc(lugarDe()) + ' · mínimo ' + eur(minimoDom()) + ' · envío gratis</small></span></span>'
+      : st.ent.tipo === 'domicilio' ? '<span class="entrega__t">' + ICO_MOTO + '<span><b>A domicilio</b> · ' + esc(st.ent.dir) + (st.ent.notas ? ', ' + esc(st.ent.notas) : '') + '<small>' + esc(lugarDe()) + ' · mínimo ' + eur(minimoDom()) + (minimoDom() >= info.envioGratis ? ' · envío gratis' : ' · envío ' + eur(info.envio) + ', gratis desde ' + eur(info.envioGratis)) + '</small></span></span>'
       : '<span class="entrega__t">' + ICO_CAJA + '<span><b>Recoger en el local</b> · Carrer Major, 6<small>Salou' + (info.descRecoger > 0 ? ' · ' + info.descRecoger + ' % de descuento' : '') + ' · sin pedido mínimo ni gastos de envío</small></span></span>';
     document.querySelectorAll('[data-entrega]').forEach(function(e){ e.innerHTML = resumen + '<button type="button" data-cambiar>' + (st.ent ? 'CAMBIAR' : 'ELEGIR') + '</button>'; });
     $('cambioBox').hidden = st.pago !== 'efectivo'; $('tarjetaTxt').hidden = st.pago !== 'tarjeta';

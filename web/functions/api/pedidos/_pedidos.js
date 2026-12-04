@@ -8,9 +8,9 @@ export { json, db, handle, body, HttpError, normalizarTelefono, nuevoToken, esca
 export { hoyMadrid, horaMadrid, CATALOGO, POR_ID, CATEGORIAS };
 
 // ---------- reglas del negocio ----------
-export const MINIMO = 2500;          // pedido mínimo a domicilio (productos), céntimos. Para recoger no hay mínimo. (Yeray, 3-12-2026: 25 €)
-export const ENVIO = 0;              // gastos de envío: el envío es siempre gratis (Yeray, 3-12-2026)
-export const ENVIO_GRATIS = 0;       // envío gratis a partir de este subtotal (0 = siempre gratis)
+export const MINIMO = 1500;          // pedido mínimo a domicilio en Salou (productos), céntimos. Para recoger no hay mínimo. (Yeray, 4-12-2026: vuelve a 15 €)
+export const ENVIO = 250;            // gastos de envío
+export const ENVIO_GRATIS = 2500;    // envío gratis a partir de este subtotal (las zonas de 40 € y 50 € siempre salen gratis)
 export const MUNICIPIO = { nombre: 'Salou', codigo: '43905' }; // se reparte en todo el municipio de Salou (dirección comprobada en CartoCiudad)…
 export const CAMBRILS = { nombre: 'Cambrils', codigo: '43038' };  // …y, de Cambrils, solo en Vilafortuny
 export const DESCUENTO_RECOGER = 10; // % de descuento sobre los productos si el cliente recoge el pedido en el local (0 = sin descuento)
