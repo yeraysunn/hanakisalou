@@ -1,0 +1,52 @@
+/* HANAKI SALOU · página de promociones (cumpleaños y grupos) */
+.prm-hero .phero__bg img{object-position:50% 40%;opacity:.42}
+.prm-saltos{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3vw,40px)}
+.prm-saltos a{display:inline-flex;align-items:center;gap:14px;padding:14px 20px 14px 18px;border:1px solid rgba(243,239,232,.3);border-radius:999px;font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;transition:border-color .3s,background .3s,color .3s}
+.prm-saltos a em{font-style:normal;color:var(--red)}
+.prm-saltos a svg{width:15px;height:15px;transform:rotate(90deg);transition:transform .4s var(--ease)}
+.prm-saltos a:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.prm-saltos a:hover svg{transform:rotate(90deg) translateX(3px)}
+
+.prm{background:var(--ink);padding:clamp(64px,9vw,140px) 0;scroll-margin-top:var(--hdr)}
+.prm--cream{background:var(--cream);color:var(--ink)}
+.prm--cream .eyebrow{color:var(--mute-d)}
+.prm__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,110px);align-items:center}
+.prm__grid--rev .prm__foto{order:2}
+.prm__foto{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.prm__foto img{width:100%;height:100%;object-fit:cover}
+.prm__t{font:900 clamp(46px,6.2vw,104px)/.88 var(--disp);text-transform:uppercase;margin-top:18px;letter-spacing:-.005em}
+.prm__lead{margin-top:clamp(18px,2.2vw,28px);max-width:520px;font-size:clamp(17px,1.4vw,21px);line-height:1.45}
+.prm__lead b{font-weight:600}
+.prm__cond{margin-top:clamp(22px,2.6vw,34px);border-top:1px solid rgba(243,239,232,.18)}
+.prm--cream .prm__cond{border-color:rgba(10,10,10,.18)}
+.prm__cond li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(243,239,232,.18);font-size:15.5px;line-height:1.45}
+.prm--cream .prm__cond li{border-color:rgba(10,10,10,.18)}
+.prm__cond em{font:600 11.5px/1.7 var(--body);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.prm__tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:clamp(22px,2.6vw,32px)}
+.prm__tabla li{display:grid;gap:4px;padding:16px 16px 18px;background:var(--ink);color:var(--cream);border-radius:4px}
+.prm__tabla b{font:700 clamp(30px,2.8vw,42px)/1 var(--num)}
+.prm__tabla span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.prm__tabla i{font-style:normal;margin-top:8px;font-size:14px;line-height:1.3;color:var(--gold2,#F1D9A0)}
+.prm__tabla li:first-child{background:var(--red);color:var(--ink)}
+.prm__tabla li:first-child span,.prm__tabla li:first-child i{color:var(--ink)}
+.prm__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3vw,40px)}
+
+.prm-pasos{background:var(--ink);padding:clamp(56px,7vw,110px) 0}
+.prm-pasos__l{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px);margin-top:26px;counter-reset:p}
+.prm-pasos__l li{display:grid;gap:10px;padding-top:20px;border-top:2px solid var(--cream)}
+.prm-pasos__l em{font:600 12px/1 var(--body);font-style:normal;letter-spacing:.16em;color:var(--red)}
+.prm-pasos__l b{font:900 clamp(34px,3.6vw,56px)/.9 var(--disp);text-transform:uppercase}
+.prm-pasos__l span{color:rgba(243,239,232,.78);font-size:16px;line-height:1.45;max-width:320px}
+
+@media (max-width:900px){
+  .prm__grid{grid-template-columns:1fr}
+  .prm__grid--rev .prm__foto{order:0}
+  .prm__foto{aspect-ratio:4/3.4;max-height:62vh}
+  .prm-pasos__l{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .prm__cond li{grid-template-columns:1fr;gap:4px}
+  .prm__tabla{grid-template-columns:1fr}
+  .prm__tabla li{grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px}
+  .prm__tabla i{grid-column:1/-1;margin-top:2px}
+}

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="icon" type="image/png" href="/assets/logo.png"><link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="preload" as="image" href="assets/hero-poster.jpg">
-<link rel="stylesheet" href="estilo.css?v=20261203">
+<link rel="stylesheet" href="estilo.css?v=20261204">
 <!-- Navidad: luces, nieve, Papá Noel e intro con ventisca hasta Reyes (se apaga solo el 7 de enero) -->
 <script>(function(){var t=Date.now(),c=document.documentElement.classList;if(t<Date.parse('2027-01-07T00:00:00+01:00'))c.add('xmas');if(t<Date.parse('2027-01-01T04:00:00+01:00'))c.add('nv-on')})()</script>
 <link rel="stylesheet" href="navidad.css?v=20261204b">
@@ -59,6 +59,7 @@
   <nav class="nav" aria-label="Principal">
     <a href="#hero">Inicio</a>
     <a href="#precios">Precios</a>
+    <a href="/promociones">Promociones</a>
     <a href="#galeria">Galería</a>
     <a href="#reservar">Reservas</a>
     <a href="/ubicacion">Ubicación</a>
@@ -79,12 +80,13 @@
   <nav class="menu__nav">
     <a href="#hero"><em>01</em>Inicio</a>
     <a href="#precios"><em>02</em>Precios</a>
-    <a href="/carta"><em>03</em>La carta</a>
-    <a href="/pedir/"><em>04</em>Pedir online</a>
-    <a href="#galeria"><em>05</em>Galería</a>
-    <a href="#reservar"><em>06</em>Reservas</a>
-    <a href="/ubicacion"><em>07</em>Ubicación</a>
-    <a href="#contacto"><em>08</em>Contacto</a>
+    <a href="/promociones"><em>03</em>Promociones</a>
+    <a href="/carta"><em>04</em>La carta</a>
+    <a href="/pedir/"><em>05</em>Pedir online</a>
+    <a href="#galeria"><em>06</em>Galería</a>
+    <a href="#reservar"><em>07</em>Reservas</a>
+    <a href="/ubicacion"><em>08</em>Ubicación</a>
+    <a href="#contacto"><em>09</em>Contacto</a>
   </nav>
   <div class="menu__foot">
     <a href="tel:+34613261135" class="menu__tel">613 261 135</a>
@@ -128,6 +130,14 @@
         <span class="nv-cartel__i">Cotillón · uvas · copa de cava</span>
         <span class="nv-cartel__cta">Ver el menú <svg><use href="#arrow"/></svg></span>
       </span>
+    </a>
+    <a class="prm-cartel" href="/promociones" data-in aria-label="Promociones: buffet gratis para el cumpleañero y 1 buffet más 1 botella de vino por cada 10 personas. Ver las promociones">
+      <span class="prm-cartel__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v10H4zM2.5 7h19v4h-19zM12 7v14"/><path d="M12 7c-1.5-3.6-6-4.2-6-1.4C6 7 8.6 7 12 7zm0 0c1.5-3.6 6-4.2 6-1.4C18 7 15.4 7 12 7z"/></svg></span>
+      <span class="prm-cartel__txt">
+        <span class="prm-cartel__k">Promociones</span>
+        <span class="prm-cartel__t">Cumple y grupos: <em>buffet gratis</em></span>
+      </span>
+      <span class="prm-cartel__cta">Ver <svg><use href="#arrow"/></svg></span>
     </a>
     <template id="fid-privado"><!-- Tarjeta de puntos: privada hasta que el equipo la active -->
     <aside class="fid" id="fidelidad" data-in aria-label="Tarjeta de puntos">
@@ -308,7 +318,10 @@
         </div>
         <div class="pan__foot">
           <p>Avísanos al reservar y te lo dejamos apuntado.</p>
-          <a class="btn btn--ink" href="/reservas/" data-magnet><span>Reservar mesa</span><svg><use href="#arrow"/></svg></a>
+          <div class="pan__btns">
+            <a class="btn btn--line-ink" href="/promociones"><span>Ver condiciones</span><svg><use href="#arrow"/></svg></a>
+            <a class="btn btn--ink" href="/reservas/" data-magnet><span>Reservar mesa</span><svg><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </div>
     </div>

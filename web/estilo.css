@@ -546,3 +546,34 @@ svg.moto{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-w
 /* Sitio para el botón «Pedir» en ordenadores con poca anchura: se quita «Carta» de la cabecera (sigue en el inicio y en el menú) y, en tablet apaisada, también el teléfono */
 @media (max-width:1279px){.hdr .btn--ghost{display:none}}
 @media (min-width:921px) and (max-width:1100px){.hdr{gap:16px}.nav{gap:13px}.nav a{font-size:12px;letter-spacing:.08em}.hdr__r{gap:12px}.hdr__tel{display:none}.hdr .btn--sm{padding:0 16px}}
+
+/* Adelanto de promociones en la portada (lleva a /promociones) */
+.pan__btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero__side{position:absolute;z-index:3;right:var(--pad);bottom:calc(clamp(22px,3vh,40px) + 58px + 20px);width:min(424px,29vw);display:flex;flex-direction:column;gap:16px}
+.prm-cartel{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:18px;color:var(--cream);background:rgba(12,11,10,.72);border:1px solid rgba(243,239,232,.22);box-shadow:0 20px 50px -24px rgba(0,0,0,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .5s var(--ease),border-color .4s}
+.prm-cartel:hover{transform:translateY(-3px);border-color:var(--red)}
+.prm-cartel__ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--red);color:var(--ink)}
+.prm-cartel__ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.prm-cartel__txt{display:grid;gap:5px;min-width:0;flex:1}
+.prm-cartel__k{font:600 10.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.prm-cartel__t{font:900 clamp(19px,1.45vw,23px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.prm-cartel__t em{font-style:normal;color:var(--red)}
+.prm-cartel__cta{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;background:var(--cream);color:var(--ink);font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.prm-cartel__cta svg{width:14px;height:14px;transition:transform .4s var(--ease)}
+.prm-cartel:hover .prm-cartel__cta svg{transform:translateX(3px)}
+@media (max-width:1180px){
+  .hero__in{display:flex;flex-direction:column;align-items:flex-start}
+  .hero__in>.hero__row{align-self:stretch}
+  .hero__side{display:contents}
+  .hero__side .prm-cartel{order:-1;width:100%;max-width:520px;margin-bottom:clamp(14px,2.2vh,24px)}
+  .hero__side .nv-cartel + .prm-cartel{margin-top:calc(-1 * clamp(6px,1.2vh,14px))}
+}
+@media (max-width:640px){
+  .prm-cartel{padding:9px 10px 9px 9px;gap:10px;border-radius:15px}
+  .prm-cartel__ico{width:38px;height:38px;border-radius:10px}
+  .prm-cartel__t{font-size:18px}
+  .prm-cartel__cta{height:34px;padding:0 12px}
+}
+.is-menu .menu__nav a:nth-child(8){transition-delay:.62s}.is-menu .menu__nav a:nth-child(9){transition-delay:.68s}
+/* portátil: los carteles de la derecha suben por encima de los botones del inicio (ahí los botones ocupan dos filas) */
+@media (min-width:1181px) and (max-width:1439px){.hero .hero__side{bottom:calc(clamp(22px,3vh,40px) + 58px + 20px + 72px)}}
