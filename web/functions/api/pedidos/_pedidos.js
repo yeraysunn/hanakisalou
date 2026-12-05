@@ -57,7 +57,9 @@ export const BOXES = [
 export const BOX_CON_DESCUENTO = false; // ¿el 10 % por recoger se aplica también a los box? (no: ya son precio de pack para recoger)
 export const MAX_BOXES = 10;
 export const esPlatoBox = (p) => p && !p.alcohol && p.cat !== 'Bebidas';
-export const esBebidaBox = (p) => p && !p.alcohol && p.cat === 'Bebidas';
+// Ramune y las bebidas chinas/asiáticas (Oicha, Wang Laoji, Wangzai, leche de coco) no entran en el box (Yeray, 5-12-2026).
+export const BEBIDAS_FUERA_BOX = /^b-(ramune|tes-y-refrescos-japoneses)-/;
+export const esBebidaBox = (p) => p && !p.alcohol && p.cat === 'Bebidas' && !BEBIDAS_FUERA_BOX.test(p.id);
 export const descuentoDe = (tipo, subtotal) => (tipo === 'recoger' && DESCUENTO_RECOGER > 0 ? Math.round(subtotal * DESCUENTO_RECOGER / 100) : 0);
 export const DIAS_CERRADOS = [1];    // lunes
 // Cambios puntuales (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
@@ -270,7 +272,7 @@ export function alcoholPermitido(hora) {
 
 // Carta pública con agotados y ocultos del día
 export function cartaPublica(aj) {
-  return CATALOGO.filter((x) => !aj.ocultos.includes(x.id)).map((x) => ({ ...x, agotado: !!aj.agotados[x.id] }));
+  return CATALOGO.filter((x) => !aj.ocultos.includes(x.id)).map((x) => ({ ...x, agotado: !!aj.agotados[x.id], ...(x.cat === 'Bebidas' && !esBebidaBox(x) ? { sinBox: true } : {}) }));
 }
 
 export const telBonito = (t) => String(t || '').replace(/^\+34(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
