@@ -58,7 +58,8 @@ export const BOX_CON_DESCUENTO = false; // ¿el 10 % por recoger se aplica tambi
 export const MAX_BOXES = 10;
 export const esPlatoBox = (p) => p && !p.alcohol && p.cat !== 'Bebidas';
 // Ramune y las bebidas chinas/asiáticas (Oicha, Wang Laoji, Wangzai, leche de coco) no entran en el box (Yeray, 5-12-2026).
-export const BEBIDAS_FUERA_BOX = /^b-(ramune|tes-y-refrescos-japoneses)-/;
+// Tampoco la cerveza sin alcohol (Yeray, 5-12-2026). Las bebidas con alcohol nunca entran (esBebidaBox exige !alcohol).
+export const BEBIDAS_FUERA_BOX = /^(b-(ramune|tes-y-refrescos-japoneses)-|a-cervezas-especiales-cerveza-sin-alcohol$)/;
 export const esBebidaBox = (p) => p && !p.alcohol && p.cat === 'Bebidas' && !BEBIDAS_FUERA_BOX.test(p.id);
 export const descuentoDe = (tipo, subtotal) => (tipo === 'recoger' && DESCUENTO_RECOGER > 0 ? Math.round(subtotal * DESCUENTO_RECOGER / 100) : 0);
 export const DIAS_CERRADOS = [1];    // lunes
