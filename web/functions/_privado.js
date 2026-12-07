@@ -6,7 +6,7 @@
 //  · PEDIDOS_PRIVADOS: pedidos a domicilio (/pedir/ y las APIs de cliente de /api/pedidos/). Al abrirlo, añadir enlaces en la web y /pedir/ al sitemap.
 import { sesionValida } from './api/fidelidad/_lib.js';
 
-export const FIDELIDAD_PRIVADA = true;
+export const FIDELIDAD_PRIVADA = false; // abierta al público desde el 7-12-2026: bloques en portada y carta y /fidelidad/ en el sitemap
 export const RESERVAS_PRIVADAS = false;
 export const PEDIDOS_PRIVADOS = false; // abiertos al público desde el 2-12-2026: enlaces en la web, ventana de la portada (pedir/portada.js) y sitemap
 
