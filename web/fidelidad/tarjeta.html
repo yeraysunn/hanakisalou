@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="estilo.css">
 <script src="config.js"></script>
 <script src="vendor/qrcode.js"></script>
+<script src="idioma.js?v=20261207"></script>
 <script src="iconos.js?v=20261206"></script>
 <script src="companeros.js?v=20261207b"></script>
 <style>
@@ -132,6 +133,10 @@
 .selector__grid button.bloq span.f{filter:grayscale(1) brightness(.35);opacity:.55}
 .selector__grid .candado{display:block;font-size:11px;font-weight:700;color:var(--rojo);letter-spacing:.02em}
 .selector .btn.sec{border-color:rgba(10,10,10,.3);color:#0A0A0A}
+.ir-a{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+.ir-a a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:12px 6px;border:1px solid var(--linea);border-radius:16px;background:var(--bg2);color:var(--txt-hi);text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.15;transition:border-color .2s,transform .2s}
+.ir-a a span{font-size:24px;line-height:1;letter-spacing:0}
+.ir-a a:hover{border-color:var(--rojo)}.ir-a a:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.pista__comp,.pista__comp.salta,.comp,.comp *,.c-hero *,.fx *,.tarjeta,.selector__caja{animation:none!important;transition:none!important}}
 </style>
 <script src="/estadisticas.js" defer></script>
@@ -169,9 +174,10 @@
       <div class="t-nombre" id="nombre"></div>
       <div class="fx" id="fx" aria-hidden="true"></div>
     </article>
-    <nav class="ir-a" aria-label="Más de Hanaki" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px">
-      <a class="btn sec" href="/reservas/" style="min-height:50px;padding:12px 10px;gap:8px;letter-spacing:.1em">📅 Reservar mesa</a>
-      <a class="btn" href="/pedir/" style="min-height:50px;padding:12px 10px;gap:8px;letter-spacing:.1em">🛵 Pedir a casa</a>
+    <nav class="ir-a" aria-label="Más de Hanaki">
+      <a href="/reservas/" title="Reservar mesa"><span aria-hidden="true">📅</span>Reservar</a>
+      <a href="/pedir/?modo=domicilio" title="Pedir a domicilio"><span aria-hidden="true">🛵</span>A domicilio</a>
+      <a href="/pedir/?modo=recoger" title="Pedir para recoger"><span aria-hidden="true">🥡</span>Recoger</a>
     </nav>
     <button type="button" class="instalar-b" id="instalar-b" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>Añadir a pantalla de inicio</button>
 
@@ -224,7 +230,7 @@
   if (token) HK_TOKEN.guardar(token); else token = HK_TOKEN.leer();
   window.HK_FID_T = token;
   var estado = document.getElementById('estado');
-  if (!token) { estado.innerHTML = 'No encontramos tu tarjeta en este móvil.<br><br><a class="btn oro" href="./?ver=1">VER MI TARJETA</a><br><a class="btn" href="./">CREAR MI TARJETA</a>'; return; }
+  if (!token) { estado.innerHTML = T('No encontramos tu tarjeta en este móvil.') + '<br><br><a class="btn oro" href="./?ver=1">' + T('VER MI TARJETA') + '</a><br><a class="btn" href="./">' + T('CREAR MI TARJETA') + '</a>'; return; }
   if (!q.get('t')) history.replaceState(null, '', 'tarjeta.html?t=' + token);
 
   if (q.get('nueva')) { document.getElementById('bienvenida').hidden = false; history.replaceState(null, '', 'tarjeta.html?t=' + token); }
@@ -245,15 +251,10 @@
   var ICO_COMPARTIR = '<span class="inst__ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>';
   var ICO_MAS = '<span class="inst__ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>';
   function pasos(){
-    if (/iPhone|iPad|iPod/.test(ua)) return [
-      'Pulsa ' + ICO_COMPARTIR + ' <b>Compartir</b> (abajo en Safari; en Chrome, arriba a la derecha)',
-      'Baja y toca ' + ICO_MAS + ' <b>«Añadir a pantalla de inicio»</b>',
-      'Pulsa <b>«Añadir»</b>. ¡Listo!'];
-    if (/Android/.test(ua)) return [
-      'Pulsa <b>⋮</b> arriba a la derecha del navegador',
-      'Toca <b>«Añadir a pantalla de inicio»</b> o <b>«Instalar aplicación»</b>',
-      'Confirma con <b>«Añadir»</b> o <b>«Instalar»</b>'];
-    return ['Abre esta página en el móvil', 'Busca <b>«Añadir a pantalla de inicio»</b> en el menú del navegador'];
+    var v = { sh: ICO_COMPARTIR, mas: ICO_MAS };
+    if (/iPhone|iPad|iPod/.test(ua)) return [T('s.ios1', v), T('s.ios2', v), T('s.ios3')];
+    if (/Android/.test(ua)) return [T('s.and1'), T('s.and2'), T('s.and3')];
+    return [T('s.otro1'), T('s.otro2')];
   }
   function cerrarInst(){ inst.hidden = true; document.body.style.overflow = ''; }
   if (!standalone) instB.hidden = false;
@@ -276,13 +277,13 @@
   qr.addData(location.origin + '/fidelidad/tarjeta.html?t=' + token);
   qr.make();
   document.getElementById('qr').innerHTML = qr.createImgTag(5, 0);
-  document.querySelector('#qr img').alt = 'Código QR de tu tarjeta';
+  document.querySelector('#qr img').alt = T('Código QR de tu tarjeta');
 
   var ultima = null, previo = null;
-  function num(n){ var x = Math.round(Number(n) || 0); return (x < 0 ? '−' : '') + String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  var num = HK_I18N.num;
   function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function euros(n){ return (Math.round(Number(n) * 100) / 100).toFixed(2).replace('.', ',') + ' €'; }
-  function fechaCorta(v){ var d = new Date(String(v).replace(' ', 'T') + 'Z'); return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }); }
+  var euros = HK_I18N.euros;
+  function fechaCorta(v){ var d = new Date(String(v).replace(' ', 'T') + 'Z'); return d.toLocaleDateString(HK_I18N.locale, { day: 'numeric', month: 'short' }); }
   // El contador sube poco a poco cuando llegan puntos nuevos
   var animId;
   function contar(desde, hasta){
@@ -307,7 +308,7 @@
     poner('c-hero-fig', HK_COMP.html(id, miCara));
     poner('moneda', HK_COMP.html(id, miCara));
     poner('sig-nigiri', HK_COMP.html(id, miCara));
-    document.getElementById('c-nombre').textContent = c.nombre;
+    document.getElementById('c-nombre').textContent = T(c.nombre);
   }
   function reanimar(el, clase){ if (QUIETO || !el) return; el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); }
   function temblar(){ reanimar(document.querySelector('.tarjeta'), 'tiembla'); }
@@ -350,10 +351,10 @@
     document.getElementById('sel-grid').innerHTML = HK_COMP.lista().map(function(c){
       if (c.visitas && vis < c.visitas && c.id !== actual) {
         var faltan = c.visitas - vis;
-        return '<button type="button" class="bloq" data-bloq="1" aria-disabled="true" aria-label="' + esc(c.nombre) + ': se desbloquea al venir ' + c.visitas + ' veces"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>🔒 ' + esc(c.nombre) +
-          '<span class="candado">Ven ' + c.visitas + ' veces' + (vis ? ' · te ' + (faltan === 1 ? 'falta 1' : 'faltan ' + faltan) : '') + '</span></button>';
+        return '<button type="button" class="bloq" data-bloq="1" aria-disabled="true" aria-label="' + esc(T('{c}: se desbloquea al venir {n} veces', { c: T(c.nombre), n: c.visitas })) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>🔒 ' + esc(T(c.nombre)) +
+          '<span class="candado">' + T('Ven {n} veces', { n: c.visitas }) + (vis ? ' · ' + (faltan === 1 ? T('te falta 1') : T('te faltan {n}', { n: faltan })) : '') + '</span></button>';
       }
-      return '<button type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === actual) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>' + esc(c.nombre) + '</button>';
+      return '<button type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === actual) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>' + esc(T(c.nombre)) + '</button>';
     }).join('');
     sel.hidden = false; document.body.style.overflow = 'hidden';
     var b = sel.querySelector('[aria-pressed="true"]'); if (b) b.focus();
@@ -396,7 +397,7 @@
       var meta = sig || conPrecio[conPrecio.length - 1], base = 0;
       conPrecio.forEach(function(p){ if (p.listo && sig && p.puntos > base) base = p.puntos; });
       var pct = sig ? Math.max(0, Math.min(1, (t.puntos - base) / (meta.puntos - base))) : 1;
-      document.getElementById('sig-t').innerHTML = sig ? 'Te faltan <b>' + num(sig.faltan) + '</b> puntos para <b>' + esc(sig.nombre) + '</b>' : '¡Tienes puntos para <b>todo</b> lo de la tienda!';
+      document.getElementById('sig-t').innerHTML = sig ? T('Te faltan <b>{n}</b> puntos para <b>{p}</b>', { n: num(sig.faltan), p: esc(T(sig.nombre)) }) : T('¡Tienes puntos para <b>todo</b> lo de la tienda!');
       document.getElementById('sig-de').textContent = num(base); document.getElementById('sig-a').textContent = num(meta.puntos);
       document.getElementById('sig-barra').style.width = (pct * 100).toFixed(1) + '%';
       var ng = document.getElementById('sig-nigiri'); ng.style.left = 'calc(' + (pct * 100).toFixed(1) + '% - ' + (pct * 14).toFixed(1) + 'px)';
@@ -410,25 +411,25 @@
     if (primeraVez && !t.icono && !miComp && !lsLeer(LS.visto)) setTimeout(abrirSelector, 700);
     primeraVez = false;
     document.getElementById('listo').hidden = !listos.length;
-    if (listos.length) document.getElementById('listo-t').textContent = listos.length === 1 ? '¡Ya puedes canjear ' + listos[0].nombre.toLowerCase() + '!' : '¡Ya puedes canjear ' + listos.length + ' premios!';
+    if (listos.length) document.getElementById('listo-t').textContent = listos.length === 1 ? T('¡Ya puedes canjear {p}!', { p: T(listos[0].nombre).toLowerCase() }) : T('¡Ya puedes canjear {n} premios!', { n: listos.length });
 
     // Tienda
-    document.getElementById('ti-regla').textContent = 'Cada ' + t.regla.euros + ' € = ' + num(t.regla.puntos) + ' puntos';
+    document.getElementById('ti-regla').textContent = T('Cada {e} € = {p} puntos', { e: t.regla.euros, p: num(t.regla.puntos) });
     var cid = compId();
     poner('ti-lista', t.premios.length ? t.premios.map(function(p){
       var fig = '<span class="pr__comp">' + HK_COMP.html(cid, p.listo ? 'super' : 'normal') + '</span>';
-      if (p.variable) return '<div class="pr var">' + fig + '<div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div><em>Según cuál elijas</em></div>';
+      if (p.variable) return '<div class="pr var">' + fig + '<div class="pr__c"><b>' + esc(T(p.nombre)) + '</b>' + (p.descripcion ? '<small>' + esc(T(p.descripcion)) + '</small>' : '') + '</div><em>' + T('Según cuál elijas') + '</em></div>';
       var prox = p.puntos == null, pc = prox ? 0 : Math.min(100, t.puntos / p.puntos * 100);
-      return '<div class="pr' + (p.listo ? ' ok' : '') + (prox ? ' prox' : '') + '">' + fig + '<div class="pr__c"><b>' + esc(p.nombre) + '</b>' + (p.descripcion ? '<small>' + esc(p.descripcion) + '</small>' : '') + '</div>' +
-        '<em>' + (prox ? 'Próximamente' : num(p.puntos)) + '</em>' +
-        (prox ? '' : '<div class="pr__b"><i style="width:' + pc.toFixed(1) + '%"></i></div><span class="pr__e">' + (p.listo ? '¡Ya puedes canjearlo!' : 'Te faltan ' + num(p.faltan)) + '</span>') + '</div>';
-    }).join('') : '<div class="mr-vacio">Pronto tendrás aquí los premios.</div>');
+      return '<div class="pr' + (p.listo ? ' ok' : '') + (prox ? ' prox' : '') + '">' + fig + '<div class="pr__c"><b>' + esc(T(p.nombre)) + '</b>' + (p.descripcion ? '<small>' + esc(T(p.descripcion)) + '</small>' : '') + '</div>' +
+        '<em>' + (prox ? T('Próximamente') : num(p.puntos)) + '</em>' +
+        (prox ? '' : '<div class="pr__b"><i style="width:' + pc.toFixed(1) + '%"></i></div><span class="pr__e">' + (p.listo ? T('¡Ya puedes canjearlo!') : T('Te faltan {n}', { n: num(p.faltan) })) + '</span>') + '</div>';
+    }).join('') : '<div class="mr-vacio">' + T('Pronto tendrás aquí los premios.') + '</div>');
 
     // Últimos movimientos
     var mv = t.movimientos || [];
     document.getElementById('movs').hidden = !mv.length;
     document.getElementById('mv-lista').innerHTML = mv.map(function(m){
-      var txt = m.tipo === 'compra' ? 'Cuenta de ' + euros(m.importe) : m.tipo === 'canje' ? 'Canje: ' + (m.premio || m.nota || '') : (m.nota || 'Ajuste');
+      var txt = m.tipo === 'compra' ? T('Cuenta de {e}', { e: euros(m.importe) }) : m.tipo === 'canje' ? T('Canje: {p}', { p: T(m.premio || m.nota || '') }) : T(m.nota || 'Ajuste');
       return '<li><span>' + esc(txt) + '<small>' + fechaCorta(m.creado) + '</small></span><b class="' + (m.puntos >= 0 ? 'mas' : 'menos') + '">' + (m.puntos >= 0 ? '+' : '') + num(m.puntos) + '</b></li>';
     }).join('');
 
@@ -443,24 +444,24 @@
       if (r.status === 404 && j.error) {
         // La tarjeta ya no está en el sistema (p. ej. se borró desde el panel)
         HK_TOKEN.borrar();
-        estado.innerHTML = 'No encontramos esta tarjeta.<br>Ábrela con tu email o crea una nueva.<br><br><a class="btn oro" href="./?ver=1">ABRIR CON MI EMAIL</a><br><a class="btn" href="./">CREAR MI TARJETA</a>';
+        estado.innerHTML = T('No encontramos esta tarjeta.<br>Ábrela con tu email o crea una nueva.') + '<br><br><a class="btn oro" href="./?ver=1">' + T('ABRIR CON MI EMAIL') + '</a><br><a class="btn" href="./">' + T('CREAR MI TARJETA') + '</a>';
         estado.hidden = false; document.getElementById('vista').hidden = true; return;
       }
-      if (!r.ok) throw new Error(j.error || 'Error');
+      if (!r.ok) throw new Error(T(j.error || 'Error'));
       pintar(j.tarjeta);
     } catch (e) {
-      if (!ultima) estado.textContent = 'No hay conexión. Vuelve a intentarlo en un momento.';
+      if (!ultima) estado.textContent = T('No hay conexión. Vuelve a intentarlo en un momento.');
     }
   }
   cargar();
   // Reservas hechas con el mismo teléfono o email que la tarjeta
   var ESTADO = { pendiente: 'PENDIENTE', confirmada: 'CONFIRMADA', cancelada: 'CANCELADA', llego: 'DISFRUTADA', no_vino: 'NO VINO' };
-  var DIAS = ['dom','lun','mar','mié','jue','vie','sáb'], MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  function diaCorto(d){ return d.toLocaleDateString(HK_I18N.locale, { weekday: 'short', day: 'numeric', month: 'short' }); }
   function fila(r, pasada){
     var p = r.fecha.split('-').map(Number), d = new Date(p[0], p[1]-1, p[2]);
     var n = r.adultos + r.ninos + r.bebes;
-    return '<div class="mr' + (pasada ? ' pasada' : '') + '"><div class="h">' + r.hora + '</div><b>' + DIAS[d.getDay()] + ' ' + p[2] + ' ' + MESES[p[1]-1] + '</b>' +
-      '<span class="chip e-' + r.estado + '">' + (ESTADO[r.estado] || r.estado) + '</span><small>' + n + (n === 1 ? ' persona' : ' personas') + '</small></div>';
+    return '<div class="mr' + (pasada ? ' pasada' : '') + '"><div class="h">' + r.hora + '</div><b>' + diaCorto(d) + '</b>' +
+      '<span class="chip e-' + r.estado + '">' + T(ESTADO[r.estado] || r.estado) + '</span><small>' + (n === 1 ? T('1 persona') : T('{n} personas', { n: n })) + '</small></div>';
   }
   async function cargarReservas(){
     try {
@@ -468,7 +469,7 @@
       if (!r.ok) return;
       var j = await r.json();
       document.getElementById('mr-prox').innerHTML = j.proximas.length ? j.proximas.map(function(x){ return fila(x, false); }).join('')
-        : '<div class="mr-vacio">No tienes reservas próximas.<br><a href="/reservas/" style="color:var(--oro)">Reserva tu mesa online</a> y la verás aquí.</div>';
+        : '<div class="mr-vacio">' + T('res.vacio') + '</div>';
       document.getElementById('mr-ant').innerHTML = j.anteriores.map(function(x){ return fila(x, true); }).join('');
       document.getElementById('mr-ant-box').hidden = !j.anteriores.length;
       document.getElementById('misres').hidden = false;
