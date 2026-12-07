@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="icon" type="image/png" href="/assets/logo.png"><link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="preload" as="image" href="assets/hero-poster.jpg">
-<link rel="stylesheet" href="estilo.css?v=20261204b">
+<link rel="stylesheet" href="estilo.css?v=20261207">
 <!-- Navidad: luces, nieve, Papá Noel e intro con ventisca hasta Reyes (se apaga solo el 7 de enero) -->
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';(function(){var t=Date.now(),c=document.documentElement.classList;if(t<Date.parse('2027-01-07T00:00:00+01:00'))c.add('xmas');if(t<Date.parse('2027-01-01T04:00:00+01:00'))c.add('nv-on')})()</script>
 <link rel="stylesheet" href="navidad.css?v=20261204c">
@@ -56,7 +56,7 @@
     <img class="brand__logo" src="assets/logo.png" alt="花木" width="820" height="432">
     <span class="brand__w">HANAKI</span>
   </a>
-  <nav class="nav" aria-label="Principal">
+  <nav class="nav" aria-label="Principal" data-t="nav">
     <a href="#hero">Inicio</a>
     <a href="#precios">Precios</a>
     <a href="/promociones">Promociones</a>
@@ -67,9 +67,9 @@
   </nav>
   <div class="hdr__r">
     <div class="langs" aria-label="Idioma"><button class="on">ES</button><button>CA</button><button>EN</button><button>FR</button></div>
-    <a class="btn btn--ghost btn--sm" href="/carta"><span>Carta</span></a>
-    <a class="hdr__pedir" href="/pedir/" aria-label="Pedir a domicilio o para recoger"><svg class="moto" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect x="5.5" y="11" width="14" height="10.5" rx="2"/><path d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg><span>Pedir</span></a>
-    <a class="btn btn--red btn--sm" href="/reservas/" data-magnet><span>Reservar</span><svg><use href="#arrow"/></svg></a>
+    <a class="btn btn--ghost btn--sm" href="/carta"><span data-t="carta">Carta</span></a>
+    <a class="hdr__pedir" href="/pedir/" aria-label="Pedir a domicilio o para recoger"><svg class="moto" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect x="5.5" y="11" width="14" height="10.5" rx="2"/><path d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg><span data-t="pedir">Pedir</span></a>
+    <a class="btn btn--red btn--sm" href="/reservas/" data-magnet><span data-t="reservar">Reservar</span><svg><use href="#arrow"/></svg></a>
     <a class="hdr__tel" href="tel:+34613261135" aria-label="Llamar al 613 261 135" title="613 261 135"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg></a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
   </div>
@@ -77,7 +77,7 @@
 
 <!-- Menú móvil -->
 <div class="menu" id="menu" aria-hidden="true">
-  <nav class="menu__nav">
+  <nav class="menu__nav" data-t="menu">
     <a href="#hero"><em>01</em>Inicio</a>
     <a href="#precios"><em>02</em>Precios</a>
     <a href="/promociones"><em>03</em>Promociones</a>
@@ -90,7 +90,7 @@
   </nav>
   <div class="menu__foot">
     <a href="tel:+34613261135" class="menu__tel">613 261 135</a>
-    <p>Carrer Major, 6 · Salou<br>Martes a domingo · 12:30–16:30 · 19:30–23:30</p>
+    <p data-t="menu.p">Carrer Major, 6 · Salou<br>Martes a domingo · 12:30–16:30 · 19:30–23:30</p>
     <div class="langs"><button class="on">ES</button><button>CA</button><button>EN</button><button>FR</button></div>
   </div>
 </div>
@@ -106,31 +106,31 @@
   <div class="hero__shade"></div>
 
   <div class="hero__in wrap">
-    <p class="eyebrow hero__eye" data-in><i></i>Buffet libre japonés · Salou</p>
-    <h1 class="hero__t" data-fit aria-label="Sushi sin límites.">
+    <p class="eyebrow hero__eye" data-in data-t="hero.eye"><i></i>Buffet libre japonés · Salou</p>
+    <h1 class="hero__t" data-fit aria-label="Sushi sin límites." data-t="hero.t" data-ta="hero.ta">
       <span class="ln"><span>SUSHI</span></span>
       <span class="ln ln--b"><span>SIN</span></span>
       <span class="ln"><span>LÍMITES<b>.</b></span></span>
     </h1>
     <div class="hero__row">
-      <p class="hero__p" data-in>Más de 160 platos a la carta, hechos al momento. Pide todo lo que quieras, las veces que quieras.</p>
+      <p class="hero__p" data-in data-t="hero.p">Más de 160 platos a la carta, hechos al momento. Pide todo lo que quieras, las veces que quieras.</p>
       <div class="hero__cta" data-in>
-        <a class="btn btn--red" href="/reservas/" data-magnet><span>Reservar mesa</span><svg><use href="#arrow"/></svg></a>
-        <a class="btn btn--ghost" href="#carta"><span>Ver la carta</span><svg><use href="#arrow"/></svg></a>
-        <a class="btn btn--cream hero__pedir" href="/pedir/"><svg class="moto" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect x="5.5" y="11" width="14" height="10.5" rx="2"/><path d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg><span>Pedir a domicilio o recoger</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn btn--red" href="/reservas/" data-magnet><span data-t="res.mesa">Reservar mesa</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#carta"><span data-t="ver.carta">Ver la carta</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn btn--cream hero__pedir" href="/pedir/"><svg class="moto" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect x="5.5" y="11" width="14" height="10.5" rx="2"/><path d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg><span data-t="hero.pedir">Pedir a domicilio o recoger</span><svg><use href="#arrow"/></svg></a>
       </div>
     </div>
     <div class="hero__side">
     <div class="prm-cartel hor-aviso" data-aviso-horario data-in role="note" aria-label="Horario de la semana que viene: el lunes 7 de diciembre abrimos y el miércoles 9 cerramos">
       <span class="prm-cartel__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
       <span class="prm-cartel__txt">
-        <span class="prm-cartel__k">Horario · semana del 7 dic</span>
-        <span class="prm-cartel__t">Lunes 7 <em>abierto</em> · Miércoles 9 <em>cerrado</em></span>
+        <span class="prm-cartel__k" data-t="aviso.k">Horario · semana del 7 dic</span>
+        <span class="prm-cartel__t" data-t="aviso.t">Lunes 7 <em>abierto</em> · Miércoles 9 <em>cerrado</em></span>
       </span>
     </div>
     <a class="nv nv-cartel" href="#nochevieja" data-in aria-label="Nochevieja en Hanaki, 31 de diciembre: menú especial 32,95 euros con cotillón, uvas y copa de cava. Ver el menú">
       <span class="nv-cartel__copa" aria-hidden="true"><img src="assets/copa-cava-inclinada.png" alt="" width="475" height="840" loading="lazy" decoding="async"></span>
-      <span class="nv-cartel__txt">
+      <span class="nv-cartel__txt" data-t="nv.cartel">
         <span class="nv-cartel__k">Nochevieja · 31 dic</span>
         <span class="nv-cartel__t">Despide el año <em>en Hanaki</em></span>
         <span class="nv-cartel__p">Menú especial <b>32,95&nbsp;€</b></span>
@@ -141,17 +141,17 @@
     <a class="prm-cartel" href="/promociones" data-in aria-label="Promociones: buffet gratis para el cumpleañero y 1 buffet más 1 botella de vino por cada 10 personas. Ver las promociones">
       <span class="prm-cartel__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v10H4zM2.5 7h19v4h-19zM12 7v14"/><path d="M12 7c-1.5-3.6-6-4.2-6-1.4C6 7 8.6 7 12 7zm0 0c1.5-3.6 6-4.2 6-1.4C18 7 15.4 7 12 7z"/></svg></span>
       <span class="prm-cartel__txt">
-        <span class="prm-cartel__k">Promociones</span>
-        <span class="prm-cartel__t">Cumple y grupos: <em>buffet gratis</em></span>
+        <span class="prm-cartel__k" data-t="prm.k">Promociones</span>
+        <span class="prm-cartel__t" data-t="prm.t">Cumple y grupos: <em>buffet gratis</em></span>
       </span>
-      <span class="prm-cartel__cta">Ver <svg><use href="#arrow"/></svg></span>
+      <span class="prm-cartel__cta"><span data-t="ver">Ver</span> <svg><use href="#arrow"/></svg></span>
     </a>
     <aside class="fid" id="fidelidad" data-in aria-label="Tarjeta de puntos">
       <div class="fid__top">
         <div>
-          <p class="fid__k">Tarjeta de puntos</p>
-          <h2 class="fid__t">Cada 10 € sumas <b>1.000 puntos</b></h2>
-          <p class="fid__s">Canjéalos por comidas gratis <b>y más regalos</b>.</p>
+          <p class="fid__k" data-t="fid.k">Tarjeta de puntos</p>
+          <h2 class="fid__t" data-t="fid.t">Cada 10 € sumas <b>1.000 puntos</b></h2>
+          <p class="fid__s" data-t="fid.s">Canjéalos por comidas gratis <b>y más regalos</b>.</p>
         </div>
         <span class="fid__n" id="fidN">0</span>
       </div>
@@ -163,8 +163,8 @@
         </ol>
       </div>
       <div class="fid__cta">
-        <a class="btn btn--cream btn--sm" href="/fidelidad/"><span>Crear mi tarjeta</span><svg><use href="#arrow"/></svg></a>
-        <a class="link" href="/fidelidad/?ver=1">Ver mi tarjeta <svg><use href="#arrow"/></svg></a>
+        <a class="btn btn--cream btn--sm" href="/fidelidad/"><span data-t="fid.crear">Crear mi tarjeta</span><svg><use href="#arrow"/></svg></a>
+        <a class="link" href="/fidelidad/?ver=1"><span data-t="fid.ver">Ver mi tarjeta</span> <svg><use href="#arrow"/></svg></a>
       </div>
     </aside>
     </div>
@@ -172,9 +172,9 @@
 
   <ul class="hero__facts wrap" data-in>
     <li><span class="status" data-status><i></i><b>Abrimos a las 12:30</b></span><small data-status-sub>Martes a domingo</small></li>
-    <li><b>Carrer Major, 6</b><small>Centro · 43840 Salou</small></li>
-    <li><b>+160 platos</b><small>Hechos al momento</small></li>
-    <li class="hero__scroll"><b>Desliza</b><i></i></li>
+    <li><b>Carrer Major, 6</b><small data-t="centro">Centro · 43840 Salou</small></li>
+    <li data-t="f.platos"><b>+160 platos</b><small>Hechos al momento</small></li>
+    <li class="hero__scroll"><b data-t="desliza">Desliza</b><i></i></li>
   </ul>
 </section>
 
@@ -185,21 +185,21 @@
       <img src="assets/nochevieja-2027.jpg" alt="Cartel del menú de Nochevieja de Hanaki: 32,95 € por persona con cotillón, uvas y copas de cava; menores de 3 a 8 años 15,95 €" width="1200" height="1600">
     </figure>
     <div class="nv-sec__txt">
-      <p class="eyebrow nv-eye" data-in><i></i>Recuerda · 31 de diciembre</p>
-      <h2 class="nv-sec__t" id="nvT" data-in>Despide el año<br><span>en Hanaki.</span></h2>
-      <p class="nv-sec__p" data-in>Menú de Nochevieja con sushi sin límites, y las campanadas en la mesa.</p>
+      <p class="eyebrow nv-eye" data-in data-t="nv.eye"><i></i>Recuerda · 31 de diciembre</p>
+      <h2 class="nv-sec__t" id="nvT" data-in data-t="nv.t">Despide el año<br><span>en Hanaki.</span></h2>
+      <p class="nv-sec__p" data-in data-t="nv.p">Menú de Nochevieja con sushi sin límites, y las campanadas en la mesa.</p>
       <div class="nv-sec__price" data-in>
-        <div><span class="nv-sec__n">32,95<sup>€</sup></span><small>Por persona</small></div>
-        <div><span class="nv-sec__n nv-sec__n--s">15,95<sup>€</sup></span><small>Menores de 3 a 8 años</small></div>
+        <div><span class="nv-sec__n">32,95<sup>€</sup></span><small data-t="nv.pp">Por persona</small></div>
+        <div><span class="nv-sec__n nv-sec__n--s">15,95<sup>€</sup></span><small data-t="nv.ni">Menores de 3 a 8 años</small></div>
       </div>
-      <ul class="nv-sec__inc" data-in>
+      <ul class="nv-sec__inc" data-in data-t="nv.inc">
         <li><em>Incluye</em></li>
         <li>Cotillón</li>
         <li>Uvas</li>
         <li>Copas de cava</li>
       </ul>
       <div class="nv-sec__cta" data-in>
-        <a class="btn btn--red" href="/reservas/?fecha=2026-12-31" data-magnet><span>Reservar para el 31</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn btn--red" href="/reservas/?fecha=2026-12-31" data-magnet><span data-t="nv.res">Reservar para el 31</span><svg><use href="#arrow"/></svg></a>
         <a class="btn btn--ghost" href="tel:+34613261135"><span>613 26 11 35</span></a>
       </div>
     </div>
@@ -208,7 +208,7 @@
 
 <!-- CINTA -->
 <div class="tape" aria-hidden="true">
-  <div class="tape__track" data-marquee="1">
+  <div class="tape__track" data-marquee="1" data-t="tape">
     <span class="nv">Felices fiestas</span><i class="nv"></i><span class="nv">Nochevieja en Hanaki</span><i class="nv"></i><span>Una ronda más</span><i></i><span>Pide</span><i></i><span>Come</span><i></i><span>Repite</span><i></i>
   </div>
 </div>
@@ -216,10 +216,10 @@
 <!-- LA IDEA -->
 <section class="idea sec sec--cream" id="idea">
   <div class="wrap">
-    <p class="eyebrow" data-in><i></i>01 — La idea</p>
-    <h2 class="idea__t" data-words>Más de 160 platos hechos al momento. Pides desde la tablet, te lo trae el robot y, cuando se acaba, pides <mark>una ronda más.</mark></h2>
+    <p class="eyebrow" data-in data-t="idea.eye"><i></i>01 — La idea</p>
+    <h2 class="idea__t" data-words data-t="idea.t">Más de 160 platos hechos al momento. Pides desde la tablet, te lo trae el robot y, cuando se acaba, pides <mark>una ronda más.</mark></h2>
 
-    <ul class="perks">
+    <ul class="perks" data-t="perks">
       <li data-in><em>01</em><h3>Sin límites</h3><p>Pide las veces que quieras.</p></li>
       <li data-in><em>02</em><h3>Pides desde la tablet</h3><p>Cuando quieras, lo que quieras.</p></li>
       <li data-in><em>03</em><h3>Cocina al momento</h3><p>Cada plato, recién hecho.</p></li>
@@ -233,55 +233,55 @@
   <div class="wrap">
     <div class="price__head">
       <div>
-        <p class="eyebrow" data-in><i></i>02 — Precios</p>
-        <h2 class="h2" data-rise>Un precio.<br>Come <span class="red">sin límites.</span></h2>
+        <p class="eyebrow" data-in data-t="precios.eye"><i></i>02 — Precios</p>
+        <h2 class="h2" data-rise data-t="precios.t">Un precio.<br>Come <span class="red">sin límites.</span></h2>
       </div>
       <div class="switch" id="switch" role="tablist" data-in>
         <i class="switch__pill"></i>
-        <button role="tab" class="on" data-turno="mid" aria-selected="true">Mediodía<small>Martes a viernes</small></button>
-        <button role="tab" data-turno="night" aria-selected="false">Noche y findes<small>y festivos</small></button>
+        <button role="tab" class="on" data-turno="mid" aria-selected="true" data-t="sw.mid">Mediodía<small>Martes a viernes</small></button>
+        <button role="tab" data-turno="night" aria-selected="false" data-t="sw.night">Noche y findes<small>y festivos</small></button>
       </div>
     </div>
 
     <div class="price__grid">
       <article class="pc pc--main" data-in>
-        <header><h3>Adultos</h3><span class="tag">El más elegido</span></header>
+        <header data-t="pc.a"><h3>Adultos</h3><span class="tag">El más elegido</span></header>
         <div class="pc__num"><span class="roll" data-roll data-mid="16,95" data-night="22,95">16,95</span><sup>€</sup></div>
-        <footer><span>Precio por persona</span><span>IVA incluido</span></footer>
+        <footer data-t="pc.af"><span>Precio por persona</span><span>IVA incluido</span></footer>
       </article>
       <article class="pc" data-in>
-        <header><h3>Niños</h3><span class="sub">De 3 a 8 años</span></header>
+        <header data-t="pc.n"><h3>Niños</h3><span class="sub">De 3 a 8 años</span></header>
         <div class="pc__num"><span class="roll" data-roll data-mid="11,95" data-night="13,95">11,95</span><sup>€</sup></div>
-        <footer><span>IVA incluido</span></footer>
+        <footer data-t="pc.nf"><span>IVA incluido</span></footer>
       </article>
       <article class="pc" data-in>
-        <header><h3>Bebés</h3><span class="sub">Menores de 3 años</span></header>
-        <div class="pc__num pc__num--t">Gratis</div>
-        <footer><span>Todos los turnos</span></footer>
+        <header data-t="pc.b"><h3>Bebés</h3><span class="sub">Menores de 3 años</span></header>
+        <div class="pc__num pc__num--t" data-t="gratis">Gratis</div>
+        <footer data-t="pc.bf"><span>Todos los turnos</span></footer>
       </article>
     </div>
-    <p class="price__note" data-in>Bebidas y postres no incluidos. Noche, fines de semana y festivos: con platos especiales.</p>
+    <p class="price__note" data-in data-t="price.note">Bebidas y postres no incluidos. Noche, fines de semana y festivos: con platos especiales.</p>
 
     <article class="daily" data-in>
-      <div class="daily__l">
+      <div class="daily__l" data-t="daily.l">
         <p class="eyebrow eyebrow--red"><i></i>Salou y Vilafortuny</p>
         <h3 class="h3">A domicilio y para recoger</h3>
         <p>¿Prefieres comer en casa? Pide online: te lo llevamos a casa en Salou y Vilafortuny, o lo recoges en el local con un 10 % de descuento. Pagas al recibirlo.</p>
       </div>
-      <ol class="daily__steps">
+      <ol class="daily__steps" data-t="daily.steps">
         <li><em>1</em>Eliges tus platos en la web</li>
         <li><em>2</em>Nos dices dónde y a qué hora</li>
         <li><em>3</em>Te lo llevamos o lo recoges</li>
       </ol>
       <div class="daily__r">
-        <a class="btn btn--red" href="/pedir/"><span>Pedir online</span><svg><use href="#arrow"/></svg></a>
+        <a class="btn btn--red" href="/pedir/"><span data-t="pedir.online">Pedir online</span><svg><use href="#arrow"/></svg></a>
       </div>
-      <small class="daily__legal">Reparto en Salou y Vilafortuny. Pedido mínimo a domicilio: 15 € en Salou, 40 € en Vilafortuny, Xalets y Mirador de Salou, y 50 € en Capellans y Cap Salou; envío 2,50 €, gratis desde 25 €. Para recoger no hay mínimo, tienes BOX de platos a precio cerrado y, si pides online, un 10 % de descuento. También por teléfono: 613 261 135.</small>
+      <small class="daily__legal" data-t="daily.legal">Reparto en Salou y Vilafortuny. Pedido mínimo a domicilio: 15 € en Salou, 40 € en Vilafortuny, Xalets y Mirador de Salou, y 50 € en Capellans y Cap Salou; envío 2,50 €, gratis desde 25 €. Para recoger no hay mínimo, tienes BOX de platos a precio cerrado y, si pides online, un 10 % de descuento. También por teléfono: 613 261 135.</small>
     </article>
 
     <div class="rules">
-      <h3 class="eyebrow" data-in><i></i>Normas de la casa</h3>
-      <ul>
+      <h3 class="eyebrow" data-in data-t="rules.t"><i></i>Normas de la casa</h3>
+      <ul data-t="rules">
         <li data-in><em>01</em>Precio por persona. Bebidas y postres aparte.</li>
         <li data-in><em>02</em>Mediodía: de martes a viernes, excepto festivos. Lunes cerrado.</li>
         <li data-in><em>03</em>Pide con cabeza: la comida que sobra se cobra aparte.</li>
@@ -297,9 +297,9 @@
     <div class="promo__in" data-in>
       <div class="pan">
         <i class="pin pin--l" aria-hidden="true"></i><i class="pin pin--r" aria-hidden="true"></i>
-        <p class="eyebrow eyebrow--red"><i></i>Promociones</p>
-        <h2 class="pan__h" id="promo-h">Cumple y grupo,<br><span class="red">buffet gratis</span></h2>
-        <div class="pan__grid">
+        <p class="eyebrow eyebrow--red" data-t="promo.eye"><i></i>Promociones</p>
+        <h2 class="pan__h" id="promo-h" data-t="promo.t">Cumple y grupo,<br><span class="red">buffet gratis</span></h2>
+        <div class="pan__grid" data-t="promo.grid">
           <article class="pan__c">
             <p class="pan__k">Tu cumple</p>
             <p class="pan__t">Gratis<small>el buffet del cumpleañero</small></p>
@@ -322,10 +322,10 @@
           </article>
         </div>
         <div class="pan__foot">
-          <p>Avísanos al reservar y te lo dejamos apuntado.</p>
+          <p data-t="promo.foot">Avísanos al reservar y te lo dejamos apuntado.</p>
           <div class="pan__btns">
-            <a class="btn btn--line-ink" href="/promociones"><span>Ver condiciones</span><svg><use href="#arrow"/></svg></a>
-            <a class="btn btn--ink" href="/reservas/" data-magnet><span>Reservar mesa</span><svg><use href="#arrow"/></svg></a>
+            <a class="btn btn--line-ink" href="/promociones"><span data-t="promo.cond">Ver condiciones</span><svg><use href="#arrow"/></svg></a>
+            <a class="btn btn--ink" href="/reservas/" data-magnet><span data-t="res.mesa">Reservar mesa</span><svg><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -337,9 +337,9 @@
 <section class="how" id="como">
   <div class="wrap how__grid">
     <div class="how__txt">
-      <p class="eyebrow" data-in><i></i>03 — Cómo funciona</p>
-      <h2 class="h2" data-rise>Pide, disfruta,<br><span class="red">repite.</span></h2>
-      <ol class="how__list" data-in>
+      <p class="eyebrow" data-in data-t="como.eye"><i></i>03 — Cómo funciona</p>
+      <h2 class="h2" data-rise data-t="como.t">Pide, disfruta,<br><span class="red">repite.</span></h2>
+      <ol class="how__list" data-in data-t="como.list">
         <li class="on" data-how="0" style="--d:4s"><button type="button"><em>01</em><span><b>Pides desde la tablet</b><small>Te sentamos y pides todo lo que quieras, cuando quieras.</small></span></button><i class="how__bar"><i></i></i></li>
         <li data-how="1" style="--d:5s"><button type="button"><em>02</em><span><b>El robot te lo trae</b><small>Sale de cocina recién hecho y llega a tu mesa sobre ruedas.</small></span></button><i class="how__bar"><i></i></i></li>
         <li data-how="2" style="--d:5s"><button type="button"><em>03</em><span><b>Coges tu plato</b><small>Lo recoges de la bandeja del gato y pides una ronda más.</small></span></button><i class="how__bar"><i></i></i></li>
@@ -361,11 +361,11 @@
   <div class="menu-s__pin">
     <div class="wrap menu-s__head">
       <div>
-        <p class="eyebrow" data-in><i></i>04 — La carta</p>
-        <h2 class="h2" data-rise>160 platos.<br><span class="out">Una mesa.</span></h2>
+        <p class="eyebrow" data-in data-t="carta.eye"><i></i>04 — La carta</p>
+        <h2 class="h2" data-rise data-t="carta.t">160 platos.<br><span class="out">Una mesa.</span></h2>
       </div>
       <div class="menu-s__side" data-in>
-        <ul class="cats">
+        <ul class="cats" data-t="cats">
           <li><a href="/carta">Entrantes<sup>15</sup></a></li>
           <li><a href="/carta">Arroz y pasta<sup>16</sup></a></li>
           <li><a href="/carta">Fritos<sup>15</sup></a></li>
@@ -390,15 +390,15 @@
         <article class="dish"><div class="dish__img"><img src="assets/platos/takoyaki.jpg" alt="Takoyaki" loading="lazy"></div><div class="dish__b"><span class="dish__n">Nº 17</span><h3>Takoyaki</h3><p>Fritos · 3 uds.</p></div></article>
         <a class="dish dish--cta" href="/carta" data-cursor="Abrir">
           <img class="dish__h" src="assets/logo.png" alt="" width="820" height="432">
-          <h3>Ver la carta<br>completa</h3>
-          <span class="btn btn--ink"><span>160 platos</span><svg><use href="#arrow"/></svg></span>
+          <h3 data-t="dish.cta">Ver la carta<br>completa</h3>
+          <span class="btn btn--ink"><span data-t="dish.n">160 platos</span><svg><use href="#arrow"/></svg></span>
         </a>
       </div>
     </div>
 
     <div class="wrap rail__foot">
       <div class="rail__bar"><i id="railBar"></i></div>
-      <span>Todo incluido en el buffet · Alérgenos en la carta</span>
+      <span data-t="rail.foot">Todo incluido en el buffet · Alérgenos en la carta</span>
     </div>
   </div>
 </section>
@@ -408,10 +408,10 @@
   <div class="wrap">
     <div class="place__head">
       <div>
-        <p class="eyebrow" data-in><i></i>05 — El local</p>
-        <h2 class="h2" data-rise>Así se vive<br><span class="out">Hanaki.</span></h2>
+        <p class="eyebrow" data-in data-t="local.eye"><i></i>05 — El local</p>
+        <h2 class="h2" data-rise data-t="local.t">Así se vive<br><span class="out">Hanaki.</span></h2>
       </div>
-      <p class="place__p" data-in>Techo de helechos, bombillas cálidas y grandes ventanales en pleno centro de Salou. Carrer Major, 6.</p>
+      <p class="place__p" data-in data-t="local.p">Techo de helechos, bombillas cálidas y grandes ventanales en pleno centro de Salou. Carrer Major, 6.</p>
     </div>
     <div class="bento">
       <figure class="b b--a" data-clip data-cursor="Mirar"><img src="assets/local/helechos.jpg" alt="La sala bajo el techo de helechos" loading="lazy" data-plx="0.08"><figcaption><em>01</em>El techo de helechos</figcaption></figure>
@@ -430,16 +430,16 @@
 <section class="rev sec sec--cream" id="resenas">
   <div class="wrap rev__grid">
     <div class="rev__l">
-      <p class="eyebrow" data-in><i></i>06 — Lo que dicen</p>
+      <p class="eyebrow" data-in data-t="rev.eye"><i></i>06 — Lo que dicen</p>
       <div class="rev__mark" aria-hidden="true">“</div>
-      <div class="rev__stage" id="revStage" aria-live="polite">
+      <div class="rev__stage" id="revStage" aria-live="polite" data-t="rev.stage">
         <blockquote class="on"><p>Sushi fresquísimo y todo sale al momento. El robot encanta a los niños: repetiremos seguro.</p><footer><b>Laura M.</b><span>Google</span></footer></blockquote>
         <blockquote><p>Calidad de restaurante japonés a precio de buffet. El comedor es precioso de noche.</p><footer><b>Jordi P.</b><span>Google</span></footer></blockquote>
         <blockquote><p>Celebramos un cumpleaños de doce personas y nos trataron de maravilla. Muy recomendable.</p><footer><b>Claire D.</b><span>Tripadvisor</span></footer></blockquote>
       </div>
       <div class="rev__ctl">
         <div class="rev__dots" id="revDots"><button class="on" aria-label="Reseña 1"><i></i></button><button aria-label="Reseña 2"><i></i></button><button aria-label="Reseña 3"><i></i></button></div>
-        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Hanaki+Restaurant+Japon%C3%A9s+Carrer+Major+6+Salou" target="_blank" rel="noopener">Deja tu reseña <svg><use href="#arrow"/></svg></a>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Hanaki+Restaurant+Japon%C3%A9s+Carrer+Major+6+Salou" target="_blank" rel="noopener"><span data-t="rev.cta">Deja tu reseña</span> <svg><use href="#arrow"/></svg></a>
       </div>
     </div>
     <div class="rev__r">
@@ -452,16 +452,16 @@
 <section class="book" id="reservar">
   <div class="book__bg" data-plx="0.14"><img src="assets/local/helechos.jpg" alt="" loading="lazy"></div>
   <div class="wrap book__in">
-    <p class="eyebrow" data-in><i></i>07 — Reservas</p>
-    <h2 class="book__t" data-fit data-rise-fit aria-label="Reserva tu mesa">
+    <p class="eyebrow" data-in data-t="book.eye"><i></i>07 — Reservas</p>
+    <h2 class="book__t" data-fit data-rise-fit aria-label="Reserva tu mesa" data-t="book.t" data-ta="book.ta">
       <span class="ln"><span>RESERVA</span></span>
       <span class="ln"><span>TU MESA<b>.</b></span></span>
     </h2>
     <div class="book__row">
-      <p data-in>Reserva online en un minuto y te confirmamos la mesa, o llámanos si lo prefieres. ¿Grupo grande o cumpleaños? Avísanos al llamar.</p>
+      <p data-in data-t="book.p">Reserva online en un minuto y te confirmamos la mesa, o llámanos si lo prefieres. ¿Grupo grande o cumpleaños? Avísanos al llamar.</p>
       <div class="book__acts" data-in>
-        <a class="btn btn--red btn--xl" href="/reservas/" data-magnet><span>Reservar online</span><svg><use href="#arrow"/></svg></a>
-        <a class="book__tel" href="tel:+34613261135"><small>o llámanos</small><b>613 261 135</b></a>
+        <a class="btn btn--red btn--xl" href="/reservas/" data-magnet><span data-t="res.online">Reservar online</span><svg><use href="#arrow"/></svg></a>
+        <a class="book__tel" href="tel:+34613261135"><small data-t="o.llamanos">o llámanos</small><b>613 261 135</b></a>
       </div>
     </div>
   </div>
@@ -471,10 +471,10 @@
 <section class="gal sec sec--cream" id="galeria">
   <div class="wrap gal__head">
     <div>
-      <p class="eyebrow" data-in><i></i>08 — Galería</p>
-      <h2 class="h2" data-rise>Recién salido<br>de <span class="red">cocina.</span></h2>
+      <p class="eyebrow" data-in data-t="gal.eye"><i></i>08 — Galería</p>
+      <h2 class="h2" data-rise data-t="gal.t">Recién salido<br>de <span class="red">cocina.</span></h2>
     </div>
-    <a class="link" href="https://www.instagram.com/hanakisalou/" target="_blank" rel="noopener" data-in>Síguenos @hanakisalou <svg><use href="#arrow"/></svg></a>
+    <a class="link" href="https://www.instagram.com/hanakisalou/" target="_blank" rel="noopener" data-in><span data-t="gal.follow">Síguenos @hanakisalou</span> <svg><use href="#arrow"/></svg></a>
   </div>
   <div class="gal__rail" data-cursor="@hanakisalou">
     <div class="gal__track" data-marquee="flat">
@@ -495,11 +495,11 @@
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
       <img class="ftr__logo" src="assets/logo.png" alt="花木" width="820" height="432">
-      <p>Pequeños placeres,<br>grandes momentos.</p>
+      <p data-t="ftr.claim">Pequeños placeres,<br>grandes momentos.</p>
     </div>
     <div>
-      <h4>Horario</h4>
-      <ul class="week" id="week">
+      <h4 data-t="ftr.hor">Horario</h4>
+      <ul class="week" id="week" data-t="week">
         <li><span>Lunes</span><span>Cerrado</span></li>
         <li><span>Martes</span><span>12:30–16:30 · 19:30–23:30</span></li>
         <li><span>Miércoles</span><span>12:30–16:30 · 19:30–23:30</span></li>
@@ -510,12 +510,12 @@
       </ul>
     </div>
     <div>
-      <h4>Ubicación</h4>
+      <h4 data-t="ftr.ubi">Ubicación</h4>
       <p>Carrer Major, 6<br>43840 Salou, Tarragona</p>
-      <a class="link" href="/ubicacion">Cómo llegar <svg><use href="#arrow"/></svg></a>
+      <a class="link" href="/ubicacion"><span data-t="como.llegar">Cómo llegar</span> <svg><use href="#arrow"/></svg></a>
     </div>
     <div>
-      <h4>Contacto</h4>
+      <h4 data-t="ftr.con">Contacto</h4>
       <p><a href="tel:+34613261135">613 261 135</a></p>
       <ul class="soc">
         <li><a href="https://www.instagram.com/hanakisalou/" target="_blank" rel="noopener">Instagram</a></li>
@@ -526,18 +526,19 @@
   </div>
   <div class="ftr__big" data-fit aria-hidden="true"><span class="ln"><span>HANAKI</span></span></div>
   <div class="wrap ftr__legal">
-    <span>© 2026 Hanaki Salou · Restaurante japonés</span>
-    <nav><a href="/legal#aviso-legal">Aviso legal</a><a href="/legal#privacidad">Privacidad</a><a href="/legal#terminos">Términos</a><a href="/pedir/condiciones">Pedidos online</a><a href="/legal#cookies">Cookies</a></nav>
+    <span data-t="ftr.copy">© 2026 Hanaki Salou · Restaurante japonés</span>
+    <nav data-t="ftr.legal"><a href="/legal#aviso-legal">Aviso legal</a><a href="/legal#privacidad">Privacidad</a><a href="/legal#terminos">Términos</a><a href="/pedir/condiciones">Pedidos online</a><a href="/legal#cookies">Cookies</a></nav>
   </div>
 </footer>
 
 <!-- Barra inferior móvil -->
-<div class="dock" id="dock">
+<div class="dock" id="dock" data-t="dock">
   <a href="tel:+34613261135"><span>Llamar</span></a>
   <a class="dock__m" href="/reservas/"><span>Reservar online</span><svg><use href="#arrow"/></svg></a>
 </div>
 
+<script src="/idioma.js?v=20261207"></script>
 <script src="/pedir/portada.js" defer></script><!-- ventana «¿Qué te apetece hoy?» (se apaga con PUBLICO en ese archivo) -->
-<script src="app.js?v=20261204d"></script>
+<script src="app.js?v=20261207"></script>
 </body>
 </html>

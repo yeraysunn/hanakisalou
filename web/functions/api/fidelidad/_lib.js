@@ -43,7 +43,8 @@ export function tipoDe(v) {
 export const COMPANEROS_VISITAS = { pulpo: 3, shiba: 5, panda: 8 };
 // Compañeros exclusivos: id → emails de los socios que pueden verlo y elegirlo (nadie más lo ve en su tarjeta)
 // La imagen va en fidelidad/exclusivo/<id>.webp y solo se sirve a esas tarjetas.
-export const EXCLUSIVOS = { yeray: { nombre: 'Pain', grande: true, emails: ['yeraysunn@gmail.com'] } };
+// Ejemplo: { mio: { nombre: 'Mi compañero', grande: true, emails: ['correo@ejemplo.com'] } } (con un diseño original, sin personajes con derechos de autor)
+export const EXCLUSIVOS = {};
 export function exclusivosDe(socio) {
   const e = String((socio && socio.email) || '').trim().toLowerCase();
   return Object.keys(EXCLUSIVOS).filter((id) => e && EXCLUSIVOS[id].emails.includes(e));
