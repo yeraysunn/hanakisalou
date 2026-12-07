@@ -5,5 +5,6 @@ Disallow: /api/
 Disallow: /reservas/admin
 Disallow: /fidelidad/admin
 Disallow: /fidelidad/tarjeta
+Disallow: /fidelidad/exclusivo/
 
 Sitemap: https://hanakisalou.com/sitemap.xml

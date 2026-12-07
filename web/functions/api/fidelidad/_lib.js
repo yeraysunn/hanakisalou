@@ -41,6 +41,13 @@ export function tipoDe(v) {
 // Compañeros que se desbloquean viniendo más veces (visitas = días distintos con puntos sumados por una cuenta).
 // Igual que «visitas» en fidelidad/companeros.js.
 export const COMPANEROS_VISITAS = { pulpo: 3, shiba: 5, panda: 8 };
+// Compañeros exclusivos: id → emails de los socios que pueden verlo y elegirlo (nadie más lo ve en su tarjeta)
+// La imagen va en fidelidad/exclusivo/<id>.webp y solo se sirve a esas tarjetas.
+export const EXCLUSIVOS = { yeray: { nombre: 'Pain', grande: true, emails: ['yeraysunn@gmail.com'] } };
+export function exclusivosDe(socio) {
+  const e = String((socio && socio.email) || '').trim().toLowerCase();
+  return Object.keys(EXCLUSIVOS).filter((id) => e && EXCLUSIVOS[id].emails.includes(e));
+}
 export async function visitasDe(DB, socioId) {
   const r = await DB.prepare(`SELECT COUNT(DISTINCT date(creado)) AS n FROM movimientos WHERE socio_id = ? AND tipo = 'compra'`).bind(socioId).first();
   return (r && r.n) || 0;
@@ -172,6 +179,7 @@ export function tarjetaPublica(s, premios = [], movimientos = []) {
     codigo: s.codigo,
     icono: s.icono || null,
     visitas: s.visitas || 0,
+    exclusivos: exclusivosDe(s).map((id) => ({ id, nombre: EXCLUSIVOS[id].nombre, grande: !!EXCLUSIVOS[id].grande })),
     puntos: saldo,
     puntosTotales: s.puntos_totales || 0,
     regla: reglaPuntos(),

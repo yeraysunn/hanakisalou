@@ -17,8 +17,10 @@ window.HK_COMPANEROS = [
 // ---- Todo junto: compañeros con imagen + dibujados en código (iconos.js) ----
 window.HK_COMP = (function () {
   var V = '20261207';
+  // Exclusivos de esta tarjeta: no están en este archivo; los manda el servidor (tarjeta.exclusivos) solo a su dueño,
+  // y su imagen sale de /fidelidad/exclusivo/ con el token de la tarjeta (ver functions/fidelidad/exclusivo/_middleware.js)
   function lista() {
-    return (window.HK_COMPANEROS || []).map(function (c) { return { id: c.id, nombre: c.nombre, img: c, visitas: c.visitas || 0 }; })
+    return (window.HK_COMPANEROS || []).concat((window.HK_EXCL || []).map(function (c) { return { id: c.id, nombre: c.nombre, caras: 1, grande: !!c.grande, exclusivo: true }; })).map(function (c) { return { id: c.id, nombre: c.nombre, img: c, visitas: c.visitas || 0 }; })
       .concat((window.HK_ICONOS || []).map(function (c) { return { id: c.id, nombre: c.nombre, svg: c, visitas: c.visitas || 0 }; }));
   }
   function buscar(id) {
@@ -30,9 +32,10 @@ window.HK_COMP = (function () {
   function html(id, caraNombre, clase) {
     var c = buscar(id), cara = caraNombre === 'super' || caraNombre === 'contento' ? caraNombre : 'normal', dentro;
     if (c.svg) dentro = c.svg.dibujo(cara);
+    else if (c.img.exclusivo) dentro = '<img src="exclusivo/' + c.id + '.webp?t=' + encodeURIComponent(window.HK_FID_T || '') + '" alt="" draggable="false" decoding="async">';
     else dentro = '<img src="companeros/' + c.id + (c.img.caras === 1 ? '' : '-' + cara) + '.webp?v=' + V + '" alt="" draggable="false" decoding="async">';
     var extra = cara === 'super' ? '<i class="comp__rayos"></i><i class="comp__d d1">✦</i><i class="comp__d d2">✦</i><i class="comp__d d3">✦</i>' : '';
-    return '<span class="comp comp--' + cara + (clase ? ' ' + clase : '') + '" data-comp="' + c.id + '">' + extra + '<span class="comp__fig">' + dentro + '</span></span>';
+    return '<span class="comp comp--' + cara + (c.img && c.img.grande ? ' comp--grande' : '') + (clase ? ' ' + clase : '') + '" data-comp="' + c.id + '">' + extra + '<span class="comp__fig">' + dentro + '</span></span>';
   }
   return { lista: lista, buscar: buscar, html: html, porDefecto: function () { return lista()[0].id; } };
 })();

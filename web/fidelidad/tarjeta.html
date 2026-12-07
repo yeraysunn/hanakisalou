@@ -120,6 +120,14 @@
 .selector__grid button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#E7E1D6;border:2px solid transparent;border-radius:18px;padding:12px 4px 10px;cursor:pointer;color:#0A0A0A;font-size:12.5px;font-weight:600;line-height:1.2}
 .selector__grid button span.f{width:74px;height:74px}
 .selector__grid button[aria-pressed="true"]{border-color:var(--rojo);background:#fff}
+.c-hero__b:has(.comp--grande){width:190px;height:190px}
+.instalar-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:14px 0 0;padding:14px 18px;border:0;border-radius:16px;background:var(--rojo);color:#fff;font:700 14px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(224,69,46,.3)}
+.instalar-b svg{width:20px;height:20px;flex:none}
+.inst__pasos{margin:0 0 18px;padding:0;list-style:none;counter-reset:p}
+.inst__pasos li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(10,10,10,.1);font-size:15px;line-height:1.4}
+.inst__pasos li::before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:#0A0A0A;color:#F3EFE8;display:grid;place-items:center;font-weight:700;font-size:13px}
+.inst__ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;border:1px solid rgba(10,10,10,.15);vertical-align:middle;margin:0 2px}
+.inst__ico svg{width:16px;height:16px}
 .selector__grid button.bloq{cursor:not-allowed;color:#6B655D}
 .selector__grid button.bloq span.f{filter:grayscale(1) brightness(.35);opacity:.55}
 .selector__grid .candado{display:block;font-size:11px;font-weight:700;color:var(--rojo);letter-spacing:.02em}
@@ -161,6 +169,7 @@
       <div class="t-nombre" id="nombre"></div>
       <div class="fx" id="fx" aria-hidden="true"></div>
     </article>
+    <button type="button" class="instalar-b" id="instalar-b" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>Añadir a pantalla de inicio</button>
 
     <section class="tienda" aria-labelledby="ti-t">
       <h2 id="ti-t">La tienda <small id="ti-regla"></small></h2>
@@ -187,6 +196,14 @@
     </div>
   </section>
 </main>
+<div class="selector" id="inst" hidden role="dialog" aria-modal="true" aria-labelledby="inst-t">
+  <div class="selector__caja">
+    <h2 id="inst-t">Tu tarjeta, como una app</h2>
+    <p>Así la tendrás siempre a mano en la pantalla de inicio, con el icono de Hanaki.</p>
+    <ol class="inst__pasos" id="inst-pasos"></ol>
+    <button type="button" class="btn sec" id="inst-cerrar">ENTENDIDO</button>
+  </div>
+</div>
 <div class="selector" id="selector" hidden role="dialog" aria-modal="true" aria-labelledby="sel-t">
   <div class="selector__caja">
     <h2 id="sel-t">Elige tu compañero</h2>
@@ -201,6 +218,7 @@
   var q = new URLSearchParams(location.search);
   var token = q.get('t');
   if (token) HK_TOKEN.guardar(token); else token = HK_TOKEN.leer();
+  window.HK_FID_T = token;
   var estado = document.getElementById('estado');
   if (!token) { estado.innerHTML = 'No encontramos tu tarjeta en este móvil.<br><br><a class="btn oro" href="./?ver=1">VER MI TARJETA</a><br><a class="btn" href="./">CREAR MI TARJETA</a>'; return; }
   if (!q.get('t')) history.replaceState(null, '', 'tarjeta.html?t=' + token);
@@ -216,6 +234,38 @@
   var promptInstalar;
   addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); promptInstalar = e; document.getElementById('instalar').hidden = false; });
   document.getElementById('instalar').onclick = function(){ if (promptInstalar) promptInstalar.prompt(); };
+
+  // Botón bajo la tarjeta: en Android/Chrome abre directamente el «Instalar» del navegador;
+  // donde el navegador no deja hacerlo desde la página (iPhone), enseña los pasos exactos.
+  var instB = document.getElementById('instalar-b'), inst = document.getElementById('inst');
+  var ICO_COMPARTIR = '<span class="inst__ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>';
+  var ICO_MAS = '<span class="inst__ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>';
+  function pasos(){
+    if (/iPhone|iPad|iPod/.test(ua)) return [
+      'Pulsa ' + ICO_COMPARTIR + ' <b>Compartir</b> (abajo en Safari; en Chrome, arriba a la derecha)',
+      'Baja y toca ' + ICO_MAS + ' <b>«Añadir a pantalla de inicio»</b>',
+      'Pulsa <b>«Añadir»</b>. ¡Listo!'];
+    if (/Android/.test(ua)) return [
+      'Pulsa <b>⋮</b> arriba a la derecha del navegador',
+      'Toca <b>«Añadir a pantalla de inicio»</b> o <b>«Instalar aplicación»</b>',
+      'Confirma con <b>«Añadir»</b> o <b>«Instalar»</b>'];
+    return ['Abre esta página en el móvil', 'Busca <b>«Añadir a pantalla de inicio»</b> en el menú del navegador'];
+  }
+  function cerrarInst(){ inst.hidden = true; document.body.style.overflow = ''; }
+  if (!standalone) instB.hidden = false;
+  instB.onclick = function(){
+    if (promptInstalar) {
+      var p = promptInstalar; promptInstalar = null;
+      p.prompt();
+      if (p.userChoice) p.userChoice.then(function(r){ if (r && r.outcome === 'accepted') instB.hidden = true; });
+      return;
+    }
+    document.getElementById('inst-pasos').innerHTML = pasos().map(function(x){ return '<li><span>' + x + '</span></li>'; }).join('');
+    inst.hidden = false; document.body.style.overflow = 'hidden';
+  };
+  document.getElementById('inst-cerrar').onclick = cerrarInst;
+  inst.addEventListener('click', function(e){ if (e.target === inst) cerrarInst(); });
+  addEventListener('appinstalled', function(){ instB.hidden = true; cerrarInst(); });
 
   // QR: contiene el enlace a la tarjeta (el personal lo escanea desde el panel)
   var qr = qrcode(0, 'M');
@@ -323,7 +373,7 @@
     estado.hidden = true; document.getElementById('vista').hidden = false;
     document.getElementById('codigo').textContent = t.codigo;
     document.getElementById('nombre').textContent = t.nombre.toUpperCase();
-    ultima = t;
+    ultima = t; window.HK_EXCL = t.exclusivos || [];
     if (previo == null) { var u = (lsLeer(LS.ultimos) || '').split(':'); if (u[0] === token && /^\d+$/.test(u[1])) previo = Number(u[1]); }
     var subio = previo != null && t.puntos > previo, ganados = subio ? t.puntos - previo : 0;
     contar(previo == null ? t.puntos : previo, t.puntos);
