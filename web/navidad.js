@@ -68,7 +68,10 @@
         const r = g.getBoundingClientRect(), dy = new DOMMatrixReadOnly(getComputedStyle(l).transform).m42 || 0;
         const top = r.top - dy + r.height * 0.13, bot = r.bottom - dy - r.height * 0.16; // solo la altura de las mayúsculas
         return c.left < r.right + 4 && c.right > r.left && c.top < bot && c.bottom > top; });
-      if (toca) root.classList.add('nv-apilado');
+      const botones = [...document.querySelectorAll('.hero__cta .btn, .hero__p')].some((b) => { // tampoco puede tapar los botones ni el texto de la portada
+        const r = b.getBoundingClientRect();
+        return c.left < r.right + 8 && c.right > r.left - 8 && c.top < r.bottom + 8 && c.bottom > r.top - 8; });
+      if (toca || botones) root.classList.add('nv-apilado');
     };
     ajustar(); addEventListener('load', ajustar); setTimeout(ajustar, 1500); setTimeout(ajustar, 4000); document.fonts && document.fonts.ready.then(ajustar);
     let ra; addEventListener('resize', () => { clearTimeout(ra); ra = setTimeout(ajustar, 120); });
