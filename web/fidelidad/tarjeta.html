@@ -19,7 +19,7 @@
 <script src="config.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="iconos.js?v=20261206"></script>
-<script src="companeros.js?v=20261206"></script>
+<script src="companeros.js?v=20261207"></script>
 <style>
 .misres{margin-top:26px}
 .misres h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:28px;color:var(--txt-hi);margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -120,6 +120,9 @@
 .selector__grid button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#E7E1D6;border:2px solid transparent;border-radius:18px;padding:12px 4px 10px;cursor:pointer;color:#0A0A0A;font-size:12.5px;font-weight:600;line-height:1.2}
 .selector__grid button span.f{width:74px;height:74px}
 .selector__grid button[aria-pressed="true"]{border-color:var(--rojo);background:#fff}
+.selector__grid button.bloq{cursor:not-allowed;color:#6B655D}
+.selector__grid button.bloq span.f{filter:grayscale(1) brightness(.35);opacity:.55}
+.selector__grid .candado{display:block;font-size:11px;font-weight:700;color:var(--rojo);letter-spacing:.02em}
 .selector .btn.sec{border-color:rgba(10,10,10,.3);color:#0A0A0A}
 @media (prefers-reduced-motion:reduce){.pista__comp,.pista__comp.salta,.comp,.comp *,.c-hero *,.fx *,.tarjeta,.selector__caja{animation:none!important;transition:none!important}}
 </style>
@@ -187,7 +190,7 @@
 <div class="selector" id="selector" hidden role="dialog" aria-modal="true" aria-labelledby="sel-t">
   <div class="selector__caja">
     <h2 id="sel-t">Elige tu compañero</h2>
-    <p>Te acompañará hasta cada premio: cuanto más cerca estés, más contento se pone. Puedes cambiarlo cuando quieras.</p>
+    <p>Te acompañará hasta cada premio: cuanto más cerca estés, más contento se pone. Puedes cambiarlo cuando quieras. Algunos se desbloquean viniendo más veces.</p>
     <div class="selector__grid" id="sel-grid"></div>
     <button type="button" class="btn sec" id="sel-cerrar">AHORA NO</button>
   </div>
@@ -289,8 +292,13 @@
   // Selector
   var sel = document.getElementById('selector');
   function abrirSelector(){
-    var actual = compId();
+    var actual = compId(), vis = ultima ? (ultima.visitas || 0) : 0;
     document.getElementById('sel-grid').innerHTML = HK_COMP.lista().map(function(c){
+      if (c.visitas && vis < c.visitas && c.id !== actual) {
+        var faltan = c.visitas - vis;
+        return '<button type="button" class="bloq" data-bloq="1" aria-disabled="true" aria-label="' + esc(c.nombre) + ': se desbloquea al venir ' + c.visitas + ' veces"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>🔒 ' + esc(c.nombre) +
+          '<span class="candado">Ven ' + c.visitas + ' veces' + (vis ? ' · te ' + (faltan === 1 ? 'falta 1' : 'faltan ' + faltan) : '') + '</span></button>';
+      }
       return '<button type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === actual) + '"><span class="f">' + HK_COMP.html(c.id, 'normal') + '</span>' + esc(c.nombre) + '</button>';
     }).join('');
     sel.hidden = false; document.body.style.overflow = 'hidden';

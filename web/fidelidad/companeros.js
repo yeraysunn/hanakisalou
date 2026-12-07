@@ -2,23 +2,24 @@
 // Para añadir uno: sube las imágenes a fidelidad/companeros/ y añade UNA línea aquí.
 //   · Con 3 caras:  { id: 'panda', nombre: 'Panda', caras: 3 }  → panda-normal.webp, panda-contento.webp, panda-super.webp
 //   · Con 1 imagen: { id: 'zorro', nombre: 'Zorro', caras: 1 }  → zorro.webp (la misma para las tres caras)
+//   · Bloqueado hasta venir X veces: añade visitas: X (y ponlo igual en COMPANEROS_VISITAS de functions/api/fidelidad/_lib.js)
 // El id: minúsculas, números y guiones. Imágenes cuadradas con fondo transparente (unos 320×320 px).
 window.HK_COMPANEROS = [
   { id: 'nigiri', nombre: 'Nigiri', caras: 3 },
   { id: 'gato',   nombre: 'Gato de la suerte', caras: 3 },
   { id: 'koi',    nombre: 'Pez koi', caras: 3 },
-  { id: 'panda',  nombre: 'Panda', caras: 3 },
+  { id: 'panda',  nombre: 'Panda', caras: 3, visitas: 8 },
   { id: 'sakura', nombre: 'Flor de cerezo', caras: 3 },
-  { id: 'pulpo',  nombre: 'Pulpito', caras: 3 },
-  { id: 'shiba',  nombre: 'Shiba', caras: 3 },
+  { id: 'pulpo',  nombre: 'Pulpito', caras: 3, visitas: 3 },
+  { id: 'shiba',  nombre: 'Shiba', caras: 3, visitas: 5 },
 ];
 
 // ---- Todo junto: compañeros con imagen + dibujados en código (iconos.js) ----
 window.HK_COMP = (function () {
-  var V = '20261206';
+  var V = '20261207';
   function lista() {
-    return (window.HK_COMPANEROS || []).map(function (c) { return { id: c.id, nombre: c.nombre, img: c }; })
-      .concat((window.HK_ICONOS || []).map(function (c) { return { id: c.id, nombre: c.nombre, svg: c }; }));
+    return (window.HK_COMPANEROS || []).map(function (c) { return { id: c.id, nombre: c.nombre, img: c, visitas: c.visitas || 0 }; })
+      .concat((window.HK_ICONOS || []).map(function (c) { return { id: c.id, nombre: c.nombre, svg: c, visitas: c.visitas || 0 }; }));
   }
   function buscar(id) {
     var l = lista();

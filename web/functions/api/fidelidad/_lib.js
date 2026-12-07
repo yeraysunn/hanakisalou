@@ -38,6 +38,13 @@ export function tipoDe(v) {
 }
 
 // Id de un compañero de la tarjeta (los de fidelidad/iconos.js y fidelidad/companeros.js): letras, números y guiones
+// Compañeros que se desbloquean viniendo más veces (visitas = días distintos con puntos sumados por una cuenta).
+// Igual que «visitas» en fidelidad/companeros.js.
+export const COMPANEROS_VISITAS = { pulpo: 3, shiba: 5, panda: 8 };
+export async function visitasDe(DB, socioId) {
+  const r = await DB.prepare(`SELECT COUNT(DISTINCT date(creado)) AS n FROM movimientos WHERE socio_id = ? AND tipo = 'compra'`).bind(socioId).first();
+  return (r && r.n) || 0;
+}
 export function iconoValido(v) {
   const id = String(v || '').trim().toLowerCase();
   if (!/^[a-z0-9-]{1,32}$/.test(id)) throw new HttpError(400, 'Compañero no válido.');
@@ -164,6 +171,7 @@ export function tarjetaPublica(s, premios = [], movimientos = []) {
     nombre: s.nombre,
     codigo: s.codigo,
     icono: s.icono || null,
+    visitas: s.visitas || 0,
     puntos: saldo,
     puntosTotales: s.puntos_totales || 0,
     regla: reglaPuntos(),
