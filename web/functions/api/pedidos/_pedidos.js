@@ -258,7 +258,9 @@ export async function comprobarDireccion(texto) {
   return { direccion: r.texto, cp: r.cp, lat: r.lat, lng: r.lng, zona: ZONAS.find((z) => z.id === r.zona) || zonaSalou() };
 }
 
-// Modo prueba: con la sesión del panel abierta se puede pedir a cualquier hora (el pedido va marcado 🧪 PRUEBA)
+// Modo prueba: con la sesión del panel abierta se puede pedir a cualquier hora (el pedido va marcado 🧪 PRUEBA).
+// APAGADO desde el 07-12-2026 (Yeray: «ya déjalo como normal»): pon true para volver a probar.
+export const MODO_PRUEBA = false;
 export function horarioPrueba() {
   const m = aMin(horaMadrid()), horas = [];
   for (let x = Math.ceil((m + MARGEN_MIN) / 15) * 15; x < 24 * 60 && horas.length < 8; x += 15) horas.push(aHora(x));
