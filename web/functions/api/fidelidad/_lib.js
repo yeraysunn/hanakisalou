@@ -41,10 +41,20 @@ export function tipoDe(v) {
 // Compañeros que se desbloquean viniendo más veces (visitas = días distintos con puntos sumados por una cuenta).
 // Igual que «visitas» en fidelidad/companeros.js.
 export const COMPANEROS_VISITAS = { pulpo: 3, shiba: 5, panda: 8 };
-// Compañeros exclusivos: id → emails de los socios que pueden verlo y elegirlo (nadie más lo ve en su tarjeta)
-// La imagen va en fidelidad/exclusivo/<id>.webp y solo se sirve a esas tarjetas.
-// Ejemplo: { mio: { nombre: 'Mi compañero', grande: true, emails: ['correo@ejemplo.com'] } } (con un diseño original, sin personajes con derechos de autor)
+// Compañeros exclusivos: viven SOLO en la base de datos (tabla exclusivos_fid: id, nombre, grande, emails, img en base64, mime),
+// no en el código ni en archivos públicos. dbListo() los carga aquí; nadie más que esas tarjetas los ve.
+// La imagen la sirve functions/fidelidad/exclusivo/_middleware.js desde la base de datos, solo con el token de la tarjeta.
 export const EXCLUSIVOS = {};
+let exclusivosHasta = 0;
+async function cargarExclusivos(DB) {
+  if (Date.now() < exclusivosHasta) return;
+  const r = await DB.prepare('SELECT id, nombre, grande, emails FROM exclusivos_fid').all();
+  for (const k of Object.keys(EXCLUSIVOS)) delete EXCLUSIVOS[k];
+  for (const x of r.results || []) {
+    EXCLUSIVOS[x.id] = { nombre: x.nombre, grande: !!x.grande, emails: String(x.emails || '').toLowerCase().split(',').map((e) => e.trim()).filter(Boolean) };
+  }
+  exclusivosHasta = Date.now() + 60000;
+}
 export function exclusivosDe(socio) {
   const e = String((socio && socio.email) || '').trim().toLowerCase();
   return Object.keys(EXCLUSIVOS).filter((id) => e && EXCLUSIVOS[id].emails.includes(e));
@@ -108,6 +118,7 @@ export async function esquema(DB) {
     activo INTEGER NOT NULL DEFAULT 1, orden INTEGER NOT NULL DEFAULT 0, variable INTEGER NOT NULL DEFAULT 0, creado TEXT NOT NULL DEFAULT (datetime('now')))`).run();
   if (!(await columnas('premios')).has('variable')) await anadir('ALTER TABLE premios ADD COLUMN variable INTEGER NOT NULL DEFAULT 0');
   await DB.prepare(`CREATE TABLE IF NOT EXISTS ajustes_fid (clave TEXT PRIMARY KEY, valor TEXT)`).run();
+  await DB.prepare(`CREATE TABLE IF NOT EXISTS exclusivos_fid (id TEXT PRIMARY KEY, nombre TEXT NOT NULL, grande INTEGER NOT NULL DEFAULT 0, emails TEXT NOT NULL, img TEXT, mime TEXT)`).run();
   if (!(await DB.prepare(`SELECT valor FROM ajustes_fid WHERE clave = 'tienda_creada'`).first())) {
     await DB.batch([
       ...PREMIOS_INICIALES.map(([n, d, p, v], i) => DB.prepare('INSERT INTO premios (nombre, descripcion, puntos, orden, variable) VALUES (?, ?, ?, ?, ?)').bind(n, d, p, i, v ? 1 : 0)),
@@ -124,6 +135,7 @@ export async function esquema(DB) {
 export async function dbListo(env) {
   const DB = db(env);
   await esquema(DB);
+  await cargarExclusivos(DB);
   return DB;
 }
 
