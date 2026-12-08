@@ -59,16 +59,19 @@
   const T = now();
   // Días que cambian (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
   const ABRE = ['2026-12-07'], CIERRA = ['2026-12-09'];
+  // Martes 8-12 (Yeray, 8-12-2026): abierto sin descanso de 12:30 a 23:30, también para reservar
+  const SEGUIDO = ['2026-12-08'];
   // Textos según el idioma elegido (idioma.js → HK_T.status); español por defecto
   const ST = (window.HK_T && window.HK_T.status) || { open: 'Abierto · cierra a las ', at: 'Abrimos a las ', hoy: 'Hoy cerrado', lun: 'Lunes cerrado', obrim: 'abrimos', a: ' a las ', manana: 'mañana', dias: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], el: 'el ', pronto: 'pronto', sub: 'Martes a domingo · 12:30–16:30 · 19:30–23:30', abiertoEl: 'abierto el ', cerradoEl: 'Cerrado el ' };
   const DN = ST.dias;
   const fMad = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(t);
   const abreDia = (k) => { const t = new Date(Date.now() + k * 864e5), f = fMad(t), d = (new Date(f + 'T12:00:00Z').getUTCDay() + 6) % 7; return { si: !CIERRA.includes(f) && (d !== 0 || ABRE.includes(f)), d }; };
   const hoyAbre = abreDia(0).si;
-  const open = hoyAbre && ((T.m >= 750 && T.m < 990) || (T.m >= 1170 && T.m < 1410));
+  const seg = SEGUIDO.includes(fMad(new Date()));
+  const open = hoyAbre && (seg ? (T.m >= 750 && T.m < 1410) : ((T.m >= 750 && T.m < 990) || (T.m >= 1170 && T.m < 1410)));
   const prox = () => { for (let k = 1; k < 8; k++) { const a = abreDia(k); if (a.si) return k === 1 ? ST.manana : ST.el + DN[a.d]; } return ST.pronto; };
   const may = (x) => x.charAt(0).toUpperCase() + x.slice(1);
-  const stTxt = open ? ST.open + (T.m < 990 ? '16:30' : '23:30') : !hoyAbre ? (T.d === 0 ? ST.lun : ST.hoy) + ' · ' + ST.obrim + ' ' + prox() + ST.a + '12:30' : T.m < 750 ? ST.at + '12:30' : T.m < 1170 ? ST.at + '19:30' : may(ST.obrim) + ' ' + prox() + ST.a + '12:30';
+  const stTxt = open ? ST.open + (T.m < 990 && !seg ? '16:30' : '23:30') : !hoyAbre ? (T.d === 0 ? ST.lun : ST.hoy) + ' · ' + ST.obrim + ' ' + prox() + ST.a + '12:30' : T.m < 750 ? ST.at + '12:30' : T.m < 1170 ? ST.at + '19:30' : may(ST.obrim) + ' ' + prox() + ST.a + '12:30';
   $$('[data-status]').forEach(s => { s.classList.toggle('is-open', open); s.querySelector('b').textContent = stTxt; });
   $$('[data-status-sub]').forEach(s => s.textContent = ST.sub);
   $$('#week li').forEach((li, i) => li.classList.toggle('is-today', i === T.d));
@@ -77,6 +80,7 @@
     const f = fMad(new Date(Date.now() + (i - T.d) * 864e5)), n = +f.slice(8), s = li.lastElementChild;
     if (ABRE.includes(f)) s.textContent = '12:30–16:30 · 19:30–23:30 (' + ST.abiertoEl + n + ')';
     else if (CIERRA.includes(f)) s.textContent = ST.cerradoEl + n;
+    else if (SEGUIDO.includes(f)) s.textContent = '12:30–23:30 · ' + (ST.seguido || 'sin descanso');
   }));
   // Aviso de la portada: se oculta solo cuando pasa el último día que cambia
   if (fMad(new Date()) > CIERRA.concat(ABRE).sort().pop()) $$('[data-aviso-horario]').forEach(e => { e.hidden = true; e.style.display = 'none'; });

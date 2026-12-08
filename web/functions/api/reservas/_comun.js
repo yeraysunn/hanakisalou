@@ -9,6 +9,8 @@ export const HORAS = {
   noche: ['19:30', '19:45', '20:00', '20:15', '20:30', '20:45', '21:00', '21:15', '21:30', '21:45', '22:00', '22:15', '22:30', '22:45'],
 };
 export const TODAS_HORAS = [...HORAS.mediodia, ...HORAS.noche];
+// Días sin descanso (Yeray, 8-12-2026): además de los turnos normales se puede reservar por la tarde
+export const HORAS_EXTRA = { '2026-12-08': ['16:00', '16:15', '16:30', '16:45', '17:00', '17:15', '17:30', '17:45', '18:00', '18:15', '18:30', '18:45', '19:00', '19:15'] };
 export const MAX_PERSONAS = 20;
 export const DIAS_ANTELACION = 60;
 export const ESTADOS = ['pendiente', 'confirmada', 'cancelada', 'llego', 'no_vino'];
@@ -65,7 +67,7 @@ export async function validarDatos(DB, d, antes = null) {
   const limite = new Date(Date.parse(hoy) + DIAS_ANTELACION * 864e5).toISOString().slice(0, 10);
   if (fecha > limite) throw new HttpError(400, `Solo se puede reservar con ${DIAS_ANTELACION} días de antelación como máximo.`);
   const misma = antes && antes.fecha === fecha && antes.hora === hora;
-  if (!TODAS_HORAS.includes(hora) && !misma) throw new HttpError(400, 'Elige una hora.');
+  if (!TODAS_HORAS.includes(hora) && !(HORAS_EXTRA[fecha] || []).includes(hora) && !misma) throw new HttpError(400, 'Elige una hora.');
   if (fecha === hoy && hora <= horaMadrid()) throw new HttpError(400, 'Esa hora ya ha pasado. Elige otra.');
   if (diaCerrado(fecha)) throw new HttpError(400, CERRADO_EXTRA.includes(fecha) ? 'Ese día estamos cerrados. Elige otro día.' : 'Los lunes estamos cerrados. Elige otro día.');
   if (!misma && (await horasCerradas(DB, fecha)).includes(hora)) throw new HttpError(409, 'Esa hora ya no está disponible. Elige otra o llámanos al 613 261 135.');

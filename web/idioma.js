@@ -98,7 +98,7 @@
       captions: { 'El techo de helechos': 'El sostre de falgueres', 'La sala': 'La sala', 'Recién hecho': 'Acabat de fer', 'Nuestro robot': 'El nostre robot', 'La barra': 'La barra', 'Los ventanales': 'Els finestrals', 'Las láminas': 'Les làmines' },
       dishes: { 'Ramen de ternera': 'Ramen de vedella', 'Nigiri de salmón flambeado': 'Nigiri de salmó flamejat', 'Gyoza de pollo': 'Gyoza de pollastre', 'Tempura de langostino': 'Tempura de llagostí', 'Uramaki de aguacate': 'Uramaki d’alvocat', 'Brocheta de salmón': 'Broqueta de salmó', 'Yakisoba de verduras': 'Yakisoba de verdures', 'Takoyaki': 'Takoyaki',
         'Arroz y pasta': 'Arròs i pasta', 'Sushi': 'Sushi', 'Entrantes': 'Entrants', 'Fritos': 'Fregits', 'Plancha': 'Planxa', 'uds.': 'u.' },
-      status: { open: 'Obert · tanca a les ', mon: 'Dilluns tancat · obrim dimarts a les 12:30', at: 'Obrim a les ', tue: 'Obrim dimarts a les 12:30', tmw: 'Obrim demà a les 12:30', sub: 'De dimarts a diumenge · 12:30–16:30 · 19:30–23:30' }
+      status: { seguido: 'sense descans', open: 'Obert · tanca a les ', mon: 'Dilluns tancat · obrim dimarts a les 12:30', at: 'Obrim a les ', tue: 'Obrim dimarts a les 12:30', tmw: 'Obrim demà a les 12:30', sub: 'De dimarts a diumenge · 12:30–16:30 · 19:30–23:30' }
     },
 
     en: {
@@ -278,7 +278,7 @@
       captions: { 'El techo de helechos': 'Le plafond de fougères', 'La sala': 'La salle', 'Recién hecho': 'Tout juste préparé', 'Nuestro robot': 'Notre robot', 'La barra': 'Le bar', 'Los ventanales': 'Les baies vitrées', 'Las láminas': 'Les estampes' },
       dishes: { 'Ramen de ternera': 'Ramen au bœuf', 'Nigiri de salmón flambeado': 'Nigiri de saumon flambé', 'Gyoza de pollo': 'Gyoza au poulet', 'Tempura de langostino': 'Tempura de crevette', 'Uramaki de aguacate': 'Uramaki à l’avocat', 'Brocheta de salmón': 'Brochette de saumon', 'Yakisoba de verduras': 'Yakisoba aux légumes', 'Takoyaki': 'Takoyaki',
         'Arroz y pasta': 'Riz et nouilles', 'Sushi': 'Sushis', 'Entrantes': 'Entrées', 'Fritos': 'Fritures', 'Plancha': 'Plancha', 'uds.': 'pcs' },
-      status: { open: 'Ouvert · ferme à ', mon: 'Fermé le lundi · ouverture mardi à 12h30', at: 'Ouverture à ', tue: 'Ouverture mardi à 12h30', tmw: 'Ouverture demain à 12h30', sub: 'Du mardi au dimanche · 12h30–16h30 · 19h30–23h30' }
+      status: { seguido: 'non-stop', open: 'Ouvert · ferme à ', mon: 'Fermé le lundi · ouverture mardi à 12h30', at: 'Ouverture à ', tue: 'Ouverture mardi à 12h30', tmw: 'Ouverture demain à 12h30', sub: 'Du mardi au dimanche · 12h30–16h30 · 19h30–23h30' }
     }
   };
 
@@ -309,7 +309,7 @@
       'daily.legal': 'Repartiment a Salou i Vilafortuny. Comanda mínima a domicili: 15 € a Salou, 40 € a Vilafortuny, Xalets i Mirador de Salou, i 50 € a Capellans i Cap Salou; enviament 2,50 €, gratis a partir de 25 €. Per recollir no hi ha mínim, tens BOX de plats a preu tancat i, si demanes en línia, un 10 % de descompte. També per telèfon: 613 261 135.',
       'ftr.legal': legal(['Avís legal', 'Privadesa', 'Termes', 'Comandes en línia']),
       pedir: 'Demanar', 'hero.pedir': 'Demanar a domicili o recollir', 'pedir.online': 'Demanar en línia',
-      'aviso.k': 'Horari · setmana del 7 des', 'aviso.t': 'Dilluns 7 <em>obert</em> · Dimecres 9 <em>tancat</em>',
+      'aviso.k': 'Horari · setmana del 7 des', 'aviso.t': 'Dimarts 8 <em>sense descans</em> 12:30–23:30 · Dimecres 9 <em>tancat</em>',
       'nv.cartel': nvCartel(['Cap d’any · 31 des', 'Acomiada l’any <em>a Hanaki</em>', 'Menú especial', 'Cotilló · raïm · copa de cava', 'Veure el menú']),
       'prm.k': 'Promocions', 'prm.t': 'Aniversari i grups: <em>bufet gratis</em>', ver: 'Veure',
       'fid.k': 'Targeta de punts', 'fid.t': 'Cada 10 € sumes <b>1.000 punts</b>', 'fid.s': 'Bescanvia’ls per àpats gratis <b>i més regals</b>.', 'fid.crear': 'Crear la meva targeta', 'fid.ver': 'Veure la meva targeta',
@@ -319,7 +319,7 @@
       'promo.grid': grid(['El teu aniversari', 'Gratis', 'el bufet de qui fa anys', ['Ve amb 2 amics o més (mínim 3 persones).', 'Només el mateix dia de l’aniversari.', 'Imprescindible DNI físic, no val al mòbil.', 'Begudes a part.']],
         ['El teu grup', '1 gratis', 'per cada 10 persones', ['Mateix menú: 10 adults = 1 bufet d’adult. 10 nens = 1 bufet infantil.', 'I una ampolla de vi de regal per cada 10 persones: amb 20, dues ampolles.', 'Es poden combinar amb l’aniversari, però una persona no compta dues vegades.', 'Exemple: 13 persones amb un aniversari = 2 bufets gratis.']]),
       'promo.foot': 'Avisa’ns en reservar i t’ho deixem apuntat.', 'promo.cond': 'Veure condicions',
-      status: { open: 'Obert · tanca a les ', at: 'Obrim a les ', hoy: 'Avui tancat', lun: 'Dilluns tancat', obrim: 'obrim', a: ' a les ', manana: 'demà', dias: ['dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte', 'diumenge'], el: 'el ', pronto: 'aviat', sub: 'De dimarts a diumenge · 12:30–16:30 · 19:30–23:30', abiertoEl: 'obert el ', cerradoEl: 'Tancat el ' }
+      status: { seguido: 'sense descans', open: 'Obert · tanca a les ', at: 'Obrim a les ', hoy: 'Avui tancat', lun: 'Dilluns tancat', obrim: 'obrim', a: ' a les ', manana: 'demà', dias: ['dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte', 'diumenge'], el: 'el ', pronto: 'aviat', sub: 'De dimarts a diumenge · 12:30–16:30 · 19:30–23:30', abiertoEl: 'obert el ', cerradoEl: 'Tancat el ' }
     }),
     en: Object.assign(navs(['Home', 'Prices', 'Offers', 'Gallery', 'Bookings', 'Location', 'Contact', 'The menu', 'Order online']), {
       tape: tape(['Happy holidays', 'New Year’s Eve at Hanaki', 'One more round', 'Order', 'Eat', 'Repeat']),
@@ -328,7 +328,7 @@
       'daily.legal': 'Delivery in Salou and Vilafortuny. Minimum delivery order: €15 in Salou, €40 in Vilafortuny, Xalets and Mirador de Salou, and €50 in Capellans and Cap Salou; delivery €2.50, free from €25. No minimum for pick-up, with BOX meals at a fixed price and 10 % off when you order online. Also by phone: 613 261 135.',
       'ftr.legal': legal(['Legal notice', 'Privacy', 'Terms', 'Online orders']),
       pedir: 'Order', 'hero.pedir': 'Order delivery or pick-up', 'pedir.online': 'Order online',
-      'aviso.k': 'Opening hours · week of 7 Dec', 'aviso.t': 'Monday 7 <em>open</em> · Wednesday 9 <em>closed</em>',
+      'aviso.k': 'Opening hours · week of 7 Dec', 'aviso.t': 'Tuesday 8 <em>non-stop</em> 12:30–23:30 · Wednesday 9 <em>closed</em>',
       'nv.cartel': nvCartel(['New Year’s Eve · 31 Dec', 'See the year out <em>at Hanaki</em>', 'Special menu', 'Party pack · grapes · glass of cava', 'See the menu']),
       'prm.k': 'Offers', 'prm.t': 'Birthdays &amp; groups: <em>free buffet</em>', ver: 'See',
       'fid.k': 'Points card', 'fid.t': 'Every €10 earns you <b>1,000 points</b>', 'fid.s': 'Swap them for free meals <b>and more gifts</b>.', 'fid.crear': 'Get my card', 'fid.ver': 'See my card',
@@ -338,7 +338,7 @@
       'promo.grid': grid(['Your birthday', 'Free', 'buffet for the birthday person', ['Comes with 2 or more friends (minimum 3 people).', 'Only on the actual birthday.', 'Physical ID required, not on your phone.', 'Drinks not included.']],
         ['Your group', '1 free', 'for every 10 people', ['Same menu: 10 adults = 1 adult buffet. 10 children = 1 children’s buffet.', 'Plus a free bottle of wine for every 10 people: with 20, two bottles.', 'Can be combined with a birthday, but nobody counts twice.', 'Example: 13 people with one birthday = 2 free buffets.']]),
       'promo.foot': 'Let us know when you book and we’ll note it down.', 'promo.cond': 'See conditions',
-      status: { open: 'Open · closes at ', at: 'Opening at ', hoy: 'Closed today', lun: 'Closed on Mondays', obrim: 'opening', a: ' at ', manana: 'tomorrow', dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], el: 'on ', pronto: 'soon', sub: 'Tuesday to Sunday · 12:30–16:30 · 19:30–23:30', abiertoEl: 'open on the ', cerradoEl: 'Closed on the ' }
+      status: { seguido: 'non-stop', open: 'Open · closes at ', at: 'Opening at ', hoy: 'Closed today', lun: 'Closed on Mondays', obrim: 'opening', a: ' at ', manana: 'tomorrow', dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], el: 'on ', pronto: 'soon', sub: 'Tuesday to Sunday · 12:30–16:30 · 19:30–23:30', abiertoEl: 'open on the ', cerradoEl: 'Closed on the ' }
     }),
     fr: Object.assign(navs(['Accueil', 'Prix', 'Promotions', 'Galerie', 'Réservations', 'Adresse', 'Contact', 'La carte', 'Commander en ligne']), {
       tape: tape(['Joyeuses fêtes', 'Réveillon chez Hanaki', 'Encore une tournée', 'Commandez', 'Mangez', 'Recommencez']),
@@ -347,7 +347,7 @@
       'daily.legal': 'Livraison à Salou et Vilafortuny. Commande minimum en livraison : 15 € à Salou, 40 € à Vilafortuny, Xalets et Mirador de Salou, et 50 € à Capellans et Cap Salou ; livraison 2,50 €, gratuite dès 25 €. Pas de minimum à emporter, avec des BOX de plats à prix fixe et 10 % de réduction en commandant en ligne. Aussi par téléphone : 613 261 135.',
       'ftr.legal': legal(['Mentions légales', 'Confidentialité', 'Conditions', 'Commandes en ligne']),
       pedir: 'Commander', 'hero.pedir': 'Livraison ou à emporter', 'pedir.online': 'Commander en ligne',
-      'aviso.k': 'Horaires · semaine du 7 déc', 'aviso.t': 'Lundi 7 <em>ouvert</em> · Mercredi 9 <em>fermé</em>',
+      'aviso.k': 'Horaires · semaine du 7 déc', 'aviso.t': 'Mardi 8 <em>non-stop</em> 12:30–23:30 · Mercredi 9 <em>fermé</em>',
       'nv.cartel': nvCartel(['Réveillon · 31 déc', 'Finissez l’année <em>chez Hanaki</em>', 'Menu spécial', 'Cotillons · raisins · coupe de cava', 'Voir le menu']),
       'prm.k': 'Promotions', 'prm.t': 'Anniversaire et groupes : <em>buffet offert</em>', ver: 'Voir',
       'fid.k': 'Carte de fidélité', 'fid.t': 'Tous les 10 €, <b>1 000 points</b>', 'fid.s': 'Échangez-les contre des repas offerts <b>et d’autres cadeaux</b>.', 'fid.crear': 'Créer ma carte', 'fid.ver': 'Voir ma carte',
@@ -357,7 +357,7 @@
       'promo.grid': grid(['Votre anniversaire', 'Offert', 'le buffet de la personne fêtée', ['Venez avec 2 amis ou plus (3 personnes minimum).', 'Uniquement le jour même de l’anniversaire.', 'Pièce d’identité physique obligatoire, pas sur le téléphone.', 'Boissons en supplément.']],
         ['Votre groupe', '1 offert', 'tous les 10 personnes', ['Même menu : 10 adultes = 1 buffet adulte. 10 enfants = 1 buffet enfant.', 'Et une bouteille de vin offerte tous les 10 personnes : à 20, deux bouteilles.', 'Cumulable avec l’anniversaire, mais une personne ne compte pas deux fois.', 'Exemple : 13 personnes avec un anniversaire = 2 buffets offerts.']]),
       'promo.foot': 'Prévenez-nous en réservant et on le note.', 'promo.cond': 'Voir les conditions',
-      status: { open: 'Ouvert · ferme à ', at: 'Ouverture à ', hoy: 'Fermé aujourd’hui', lun: 'Fermé le lundi', obrim: 'ouverture', a: ' à ', manana: 'demain', dias: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], el: '', pronto: 'bientôt', sub: 'Du mardi au dimanche · 12h30–16h30 · 19h30–23h30', abiertoEl: 'ouvert le ', cerradoEl: 'Fermé le ' }
+      status: { seguido: 'non-stop', open: 'Ouvert · ferme à ', at: 'Ouverture à ', hoy: 'Fermé aujourd’hui', lun: 'Fermé le lundi', obrim: 'ouverture', a: ' à ', manana: 'demain', dias: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], el: '', pronto: 'bientôt', sub: 'Du mardi au dimanche · 12h30–16h30 · 19h30–23h30', abiertoEl: 'ouvert le ', cerradoEl: 'Fermé le ' }
     })
   };
   Object.keys(NUEVO).forEach(function (l) { Object.assign(D[l], NUEVO[l]); });

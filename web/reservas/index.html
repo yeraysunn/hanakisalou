@@ -144,6 +144,8 @@
 <script>
 (function(){
   var HORAS = { mediodia: ['12:30','12:45','13:00','13:15','13:30','13:45','14:00','14:15','14:30','14:45','15:00','15:15','15:30','15:45'], noche: ['19:30','19:45','20:00','20:15','20:30','20:45','21:00','21:15','21:30','21:45','22:00','22:15','22:30','22:45'] };
+  // Martes 8-12: abierto sin descanso, se puede reservar también por la tarde
+  var EXTRA = { '2026-12-08': ['16:00', '16:15', '16:30', '16:45', '17:00', '17:15', '17:30', '17:45', '18:00', '18:15', '18:30', '18:45', '19:00', '19:15'] };
   var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var st = { hora: null, adultos: 2, ninos: 0, bebes: 0 };
   var $ = function(id){ return document.getElementById(id); };
@@ -167,7 +169,7 @@
   }
   // Aviso: reservas después de las 15:15 / 22:15 → la cocina cierra a las 16:00 / 23:00 (restaurante 16:30 / 23:30)
   function avisoCocina(){
-    var h = st.hora, a = $('aviso-cocina'), m = !!h && h > '15:15' && h < '17:00', n = !!h && h > '22:15';
+    var h = st.hora, a = $('aviso-cocina'), m = !!h && h > '15:15' && h < '17:00' && !EXTRA[fecha.value], n = !!h && h > '22:15';
     a.hidden = !(m || n);
     if (m || n) a.innerHTML = '<b>La cocina cierra a las ' + (m ? '16:00' : '23:00') + '</b> (el restaurante, a las ' + (m ? '16:30' : '23:30') + '). Reservando a las ' + h + ' tendrás poco tiempo para pedir.';
   }
@@ -177,7 +179,7 @@
     var cer = cerradas[fecha.value] || []; pedirCerradas(fecha.value);
     ['mediodia','noche'].forEach(function(t){
       var libres = 0;
-      $('h-' + t).innerHTML = HORAS[t].map(function(h){
+      $('h-' + t).innerHTML = (t === 'mediodia' ? HORAS[t].concat(EXTRA[fecha.value] || []) : HORAS[t]).map(function(h){
         var no = (esHoy && h <= ahora) || cer.indexOf(h) >= 0;
         if (no && st.hora === h) st.hora = null;
         if (!no) libres++;

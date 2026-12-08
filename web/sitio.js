@@ -26,13 +26,16 @@
   const T = { m: (+p.hour % 24) * 60 + +p.minute, d: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) };
   // Días que cambian (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
   const ABRE = ['2026-12-07'], CIERRA = ['2026-12-09'];
+  // Martes 8-12 (Yeray, 8-12-2026): abierto sin descanso de 12:30 a 23:30, también para reservar
+  const SEGUIDO = ['2026-12-08'];
   const DN = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
   const fMad = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(t);
   const abreDia = (k) => { const t = new Date(Date.now() + k * 864e5), f = fMad(t), d = (new Date(f + 'T12:00:00Z').getUTCDay() + 6) % 7; return { si: !CIERRA.includes(f) && (d !== 0 || ABRE.includes(f)), d }; };
   const hoyAbre = abreDia(0).si;
-  const open = hoyAbre && ((T.m >= 750 && T.m < 990) || (T.m >= 1170 && T.m < 1410));
+  const seg = SEGUIDO.includes(fMad(new Date()));
+  const open = hoyAbre && (seg ? (T.m >= 750 && T.m < 1410) : ((T.m >= 750 && T.m < 990) || (T.m >= 1170 && T.m < 1410)));
   const prox = () => { for (let k = 1; k < 8; k++) { const a = abreDia(k); if (a.si) return k === 1 ? 'mañana' : 'el ' + DN[a.d]; } return 'pronto'; };
-  const stTxt = open ? 'Abierto · cierra a las ' + (T.m < 990 ? '16:30' : '23:30') : !hoyAbre ? (T.d === 0 ? 'Lunes cerrado' : 'Hoy cerrado') + ' · abrimos ' + prox() + ' a las 12:30' : T.m < 750 ? 'Abrimos a las 12:30' : T.m < 1170 ? 'Abrimos a las 19:30' : 'Abrimos ' + prox() + ' a las 12:30';
+  const stTxt = open ? 'Abierto · cierra a las ' + (T.m < 990 && !seg ? '16:30' : '23:30') : !hoyAbre ? (T.d === 0 ? 'Lunes cerrado' : 'Hoy cerrado') + ' · abrimos ' + prox() + ' a las 12:30' : T.m < 750 ? 'Abrimos a las 12:30' : T.m < 1170 ? 'Abrimos a las 19:30' : 'Abrimos ' + prox() + ' a las 12:30';
   $$('[data-status]').forEach(s => { s.classList.toggle('is-open', open); s.querySelector('b').textContent = stTxt; });
   $$('#week li,[data-week] li').forEach(li => li.classList.toggle('is-today', [...li.parentNode.children].indexOf(li) === T.d));
   // Semana con cambios: el día que cambia lo dice en la lista de horarios
