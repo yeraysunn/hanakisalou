@@ -16,7 +16,7 @@
       nav: '<a href="#hero">Inici</a><a href="#precios">Preus</a><a href="#galeria">Galeria</a><a href="#reservar">Reserves</a><a href="/ubicacion">Ubicació</a><a href="#contacto">Contacte</a>',
       carta: 'Carta', reservar: 'Reservar',
       menu: '<a href="#hero"><em>01</em>Inici</a><a href="#precios"><em>02</em>Preus</a><a href="/carta"><em>03</em>La carta</a><a href="#galeria"><em>04</em>Galeria</a><a href="#reservar"><em>05</em>Reserves</a><a href="/ubicacion"><em>06</em>Ubicació</a><a href="#contacto"><em>07</em>Contacte</a>',
-      'menu.p': 'Carrer Major, 6 · Salou<br>De dimarts a diumenge · 12:30–16:30 · 19:30–23:30',
+      'menu.p': 'Carrer Major, 6 · Salou<br>De dimarts a diumenge · 12:30–23:30',
       'hero.eye': '<i></i>Bufet lliure japonès · Salou',
       'hero.t': '<span class="ln"><span>SUSHI</span></span><span class="ln ln--b"><span>SENSE</span></span><span class="ln"><span>LÍMITS<b>.</b></span></span>',
       'hero.ta': 'Sushi sense límits.',
@@ -79,7 +79,7 @@
       'faq.call': 'Truca’ns: 613 261 135',
       'faq.list': [
         ['Quant costa el bufet?', 'Al migdia, de dimarts a divendres (no festius): 16,95 € adults i 11,95 € nens de 3 a 8 anys. Nits, caps de setmana i festius: 22,95 € adults i 13,95 € nens. Menors de 3 anys, gratis. Begudes i postres a part.'],
-        ['Quins dies i a quina hora obriu?', 'De dimarts a diumenge, de 12:30 a 16:30 i de 19:30 a 23:30. Els dilluns tanquem.'],
+        ['Quins dies i a quina hora obriu?', 'De dimarts a diumenge, de 12:30 a 23:30. Els dilluns tanquem.'],
         ['Cal reservar?', 'T’ho recomanem, sobretot a la nit i els caps de setmana. Pots reservar en línia en un minut o trucar-nos al 613 261 135.'],
         ['Com funciona el bufet?', 'Demanes des de la tauleta de la teva taula tants cops com vulguis. Cada plat es cuina al moment i te’l porta el nostre robot. El menjar que sobra es cobra a part, així que demana amb cap.'],
         ['Teniu opcions vegetarianes i al·lèrgens?', 'Sí, hi ha plats veggie per a tothom a la taula. A la carta tens els al·lèrgens de cada plat; si tens alguna al·lèrgia, avisa’ns en arribar.'],
@@ -98,7 +98,7 @@
       captions: { 'El techo de helechos': 'El sostre de falgueres', 'La sala': 'La sala', 'Recién hecho': 'Acabat de fer', 'Nuestro robot': 'El nostre robot', 'La barra': 'La barra', 'Los ventanales': 'Els finestrals', 'Las láminas': 'Les làmines' },
       dishes: { 'Ramen de ternera': 'Ramen de vedella', 'Nigiri de salmón flambeado': 'Nigiri de salmó flamejat', 'Gyoza de pollo': 'Gyoza de pollastre', 'Tempura de langostino': 'Tempura de llagostí', 'Uramaki de aguacate': 'Uramaki d’alvocat', 'Brocheta de salmón': 'Broqueta de salmó', 'Yakisoba de verduras': 'Yakisoba de verdures', 'Takoyaki': 'Takoyaki',
         'Arroz y pasta': 'Arròs i pasta', 'Sushi': 'Sushi', 'Entrantes': 'Entrants', 'Fritos': 'Fregits', 'Plancha': 'Planxa', 'uds.': 'u.' },
-      status: { open: 'Obert · tanca a les ', mon: 'Dilluns tancat · obrim dimarts a les 12:30', at: 'Obrim a les ', tue: 'Obrim dimarts a les 12:30', tmw: 'Obrim demà a les 12:30', sub: 'De dimarts a diumenge · 12:30–16:30 · 19:30–23:30' }
+      status: { open: 'Obert · tanca a les ', mon: 'Dilluns tancat · obrim dimarts a les 12:30', at: 'Obrim a les ', tue: 'Obrim dimarts a les 12:30', tmw: 'Obrim demà a les 12:30', sub: 'De dimarts a diumenge · 12:30–23:30' }
     },
 
     en: {
@@ -106,7 +106,7 @@
       nav: '<a href="#hero">Home</a><a href="#precios">Prices</a><a href="#galeria">Gallery</a><a href="#reservar">Book</a><a href="/ubicacion">Location</a><a href="#contacto">Contact</a>',
       carta: 'Menu', reservar: 'Book',
       menu: '<a href="#hero"><em>01</em>Home</a><a href="#precios"><em>02</em>Prices</a><a href="/carta"><em>03</em>The menu</a><a href="#galeria"><em>04</em>Gallery</a><a href="#reservar"><em>05</em>Book a table</a><a href="/ubicacion"><em>06</em>Location</a><a href="#contacto"><em>07</em>Contact</a>',
-      'menu.p': 'Carrer Major, 6 · Salou<br>Tuesday to Sunday · 12:30–16:30 · 19:30–23:30',
+      'menu.p': 'Carrer Major, 6 · Salou<br>Tuesday to Sunday · 12:30–23:30',
       'hero.eye': '<i></i>All-you-can-eat Japanese · Salou',
       'hero.t': '<span class="ln"><span>SUSHI</span></span><span class="ln ln--b"><span>WITHOUT</span></span><span class="ln"><span>LIMITS<b>.</b></span></span>',
       'hero.ta': 'Sushi without limits.',
@@ -169,7 +169,7 @@
       'faq.call': 'Call us: 613 261 135',
       'faq.list': [
         ['How much is the buffet?', 'Lunch, Tuesday to Friday (not bank holidays): €16.95 adults and €11.95 kids aged 3 to 8. Dinner, weekends and bank holidays: €22.95 adults and €13.95 kids. Under 3s eat free. Drinks and desserts extra.'],
-        ['When are you open?', 'Tuesday to Sunday, 12:30–16:30 and 19:30–23:30. Closed on Mondays.'],
+        ['When are you open?', 'Tuesday to Sunday, 12:30–23:30. Closed on Mondays.'],
         ['Do I need to book?', 'We recommend it, especially for dinner and at weekends. Book online in a minute or call us on 613 261 135.'],
         ['How does the buffet work?', 'Order from the tablet at your table as many times as you like. Every dish is cooked to order and brought over by our robot. Leftover food is charged extra, so order sensibly.'],
         ['Do you have vegetarian options and allergen info?', 'Yes, there are veggie dishes for everyone at the table. The menu lists the allergens for every dish; if you have an allergy, please tell us when you arrive.'],
@@ -188,7 +188,7 @@
       captions: { 'El techo de helechos': 'The fern ceiling', 'La sala': 'The dining room', 'Recién hecho': 'Freshly made', 'Nuestro robot': 'Our robot', 'La barra': 'The bar', 'Los ventanales': 'The big windows', 'Las láminas': 'The prints' },
       dishes: { 'Ramen de ternera': 'Beef ramen', 'Nigiri de salmón flambeado': 'Seared salmon nigiri', 'Gyoza de pollo': 'Chicken gyoza', 'Tempura de langostino': 'Prawn tempura', 'Uramaki de aguacate': 'Avocado uramaki', 'Brocheta de salmón': 'Salmon skewer', 'Yakisoba de verduras': 'Vegetable yakisoba', 'Takoyaki': 'Takoyaki',
         'Arroz y pasta': 'Rice & noodles', 'Sushi': 'Sushi', 'Entrantes': 'Starters', 'Fritos': 'Fried', 'Plancha': 'Grill', 'uds.': 'pcs' },
-      status: { open: 'Open now · closes at ', mon: 'Closed on Mondays · open Tuesday from 12:30', at: 'We open at ', tue: 'Open Tuesday from 12:30', tmw: 'Open tomorrow from 12:30', sub: 'Tuesday to Sunday · 12:30–16:30 · 19:30–23:30' }
+      status: { open: 'Open now · closes at ', mon: 'Closed on Mondays · open Tuesday from 12:30', at: 'We open at ', tue: 'Open Tuesday from 12:30', tmw: 'Open tomorrow from 12:30', sub: 'Tuesday to Sunday · 12:30–23:30' }
     },
 
     fr: {
@@ -196,7 +196,7 @@
       nav: '<a href="#hero">Accueil</a><a href="#precios">Prix</a><a href="#galeria">Galerie</a><a href="#reservar">Réserver</a><a href="/ubicacion">Accès</a><a href="#contacto">Contact</a>',
       carta: 'Carte', reservar: 'Réserver',
       menu: '<a href="#hero"><em>01</em>Accueil</a><a href="#precios"><em>02</em>Prix</a><a href="/carta"><em>03</em>La carte</a><a href="#galeria"><em>04</em>Galerie</a><a href="#reservar"><em>05</em>Réserver</a><a href="/ubicacion"><em>06</em>Accès</a><a href="#contacto"><em>07</em>Contact</a>',
-      'menu.p': 'Carrer Major, 6 · Salou<br>Du mardi au dimanche · 12h30–16h30 · 19h30–23h30',
+      'menu.p': 'Carrer Major, 6 · Salou<br>Du mardi au dimanche · 12h30–23h30',
       'hero.eye': '<i></i>Buffet japonais à volonté · Salou',
       'hero.t': '<span class="ln"><span>SUSHIS</span></span><span class="ln ln--b"><span>À</span></span><span class="ln"><span>VOLONTÉ<b>.</b></span></span>',
       'hero.ta': 'Sushis à volonté.',
@@ -259,7 +259,7 @@
       'faq.call': 'Appelez-nous : 613 261 135',
       'faq.list': [
         ['Combien coûte le buffet ?', 'Le midi, du mardi au vendredi (hors jours fériés) : 16,95 € adultes et 11,95 € enfants de 3 à 8 ans. Soir, week-end et jours fériés : 22,95 € adultes et 13,95 € enfants. Gratuit pour les moins de 3 ans. Boissons et desserts en supplément.'],
-        ['Quels sont vos horaires ?', 'Du mardi au dimanche, de 12h30 à 16h30 et de 19h30 à 23h30. Fermé le lundi.'],
+        ['Quels sont vos horaires ?', 'Du mardi au dimanche, de 12h30 à 23h30. Fermé le lundi.'],
         ['Faut-il réserver ?', 'Nous vous le conseillons, surtout le soir et le week-end. Réservez en ligne en une minute ou appelez-nous au 613 261 135.'],
         ['Comment fonctionne le buffet ?', 'Vous commandez sur la tablette de votre table autant de fois que vous voulez. Chaque plat est cuisiné à la minute et apporté par notre robot. Les restes sont facturés en supplément : commandez raisonnablement.'],
         ['Avez-vous des options végétariennes et les allergènes ?', 'Oui, il y a des plats végé pour tout le monde. La carte indique les allergènes de chaque plat ; en cas d’allergie, prévenez-nous à votre arrivée.'],
@@ -278,7 +278,7 @@
       captions: { 'El techo de helechos': 'Le plafond de fougères', 'La sala': 'La salle', 'Recién hecho': 'Tout juste préparé', 'Nuestro robot': 'Notre robot', 'La barra': 'Le bar', 'Los ventanales': 'Les baies vitrées', 'Las láminas': 'Les estampes' },
       dishes: { 'Ramen de ternera': 'Ramen au bœuf', 'Nigiri de salmón flambeado': 'Nigiri de saumon flambé', 'Gyoza de pollo': 'Gyoza au poulet', 'Tempura de langostino': 'Tempura de crevette', 'Uramaki de aguacate': 'Uramaki à l’avocat', 'Brocheta de salmón': 'Brochette de saumon', 'Yakisoba de verduras': 'Yakisoba aux légumes', 'Takoyaki': 'Takoyaki',
         'Arroz y pasta': 'Riz et nouilles', 'Sushi': 'Sushis', 'Entrantes': 'Entrées', 'Fritos': 'Fritures', 'Plancha': 'Plancha', 'uds.': 'pcs' },
-      status: { open: 'Ouvert · ferme à ', mon: 'Fermé le lundi · ouverture mardi à 12h30', at: 'Ouverture à ', tue: 'Ouverture mardi à 12h30', tmw: 'Ouverture demain à 12h30', sub: 'Du mardi au dimanche · 12h30–16h30 · 19h30–23h30' }
+      status: { open: 'Ouvert · ferme à ', mon: 'Fermé le lundi · ouverture mardi à 12h30', at: 'Ouverture à ', tue: 'Ouverture mardi à 12h30', tmw: 'Ouverture demain à 12h30', sub: 'Du mardi au dimanche · 12h30–23h30' }
     }
   };
 
@@ -319,7 +319,7 @@
       'promo.grid': grid(['El teu aniversari', 'Gratis', 'el bufet de qui fa anys', ['Ve amb 2 amics o més (mínim 3 persones).', 'Només el mateix dia de l’aniversari.', 'Imprescindible DNI físic, no val al mòbil.', 'Begudes a part.']],
         ['El teu grup', '1 gratis', 'per cada 10 persones', ['Mateix menú: 10 adults = 1 bufet d’adult. 10 nens = 1 bufet infantil.', 'I una ampolla de vi de regal per cada 10 persones: amb 20, dues ampolles.', 'Es poden combinar amb l’aniversari, però una persona no compta dues vegades.', 'Exemple: 13 persones amb un aniversari = 2 bufets gratis.']]),
       'promo.foot': 'Avisa’ns en reservar i t’ho deixem apuntat.', 'promo.cond': 'Veure condicions',
-      status: { open: 'Obert · tanca a les ', at: 'Obrim a les ', hoy: 'Avui tancat', lun: 'Dilluns tancat', obrim: 'obrim', a: ' a les ', manana: 'demà', dias: ['dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte', 'diumenge'], el: 'el ', pronto: 'aviat', sub: 'De dimarts a diumenge · 12:30–16:30 · 19:30–23:30', abiertoEl: 'obert el ', cerradoEl: 'Tancat el ' }
+      status: { open: 'Obert · tanca a les ', at: 'Obrim a les ', hoy: 'Avui tancat', lun: 'Dilluns tancat', obrim: 'obrim', a: ' a les ', manana: 'demà', dias: ['dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte', 'diumenge'], el: 'el ', pronto: 'aviat', sub: 'De dimarts a diumenge · 12:30–23:30', abiertoEl: 'obert el ', cerradoEl: 'Tancat el ' }
     }),
     en: Object.assign(navs(['Home', 'Prices', 'Offers', 'Gallery', 'Bookings', 'Location', 'Contact', 'The menu', 'Order online']), {
       tape: tape(['Happy holidays', 'New Year’s Eve at Hanaki', 'One more round', 'Order', 'Eat', 'Repeat']),
@@ -338,7 +338,7 @@
       'promo.grid': grid(['Your birthday', 'Free', 'buffet for the birthday person', ['Comes with 2 or more friends (minimum 3 people).', 'Only on the actual birthday.', 'Physical ID required, not on your phone.', 'Drinks not included.']],
         ['Your group', '1 free', 'for every 10 people', ['Same menu: 10 adults = 1 adult buffet. 10 children = 1 children’s buffet.', 'Plus a free bottle of wine for every 10 people: with 20, two bottles.', 'Can be combined with a birthday, but nobody counts twice.', 'Example: 13 people with one birthday = 2 free buffets.']]),
       'promo.foot': 'Let us know when you book and we’ll note it down.', 'promo.cond': 'See conditions',
-      status: { open: 'Open · closes at ', at: 'Opening at ', hoy: 'Closed today', lun: 'Closed on Mondays', obrim: 'opening', a: ' at ', manana: 'tomorrow', dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], el: 'on ', pronto: 'soon', sub: 'Tuesday to Sunday · 12:30–16:30 · 19:30–23:30', abiertoEl: 'open on the ', cerradoEl: 'Closed on the ' }
+      status: { open: 'Open · closes at ', at: 'Opening at ', hoy: 'Closed today', lun: 'Closed on Mondays', obrim: 'opening', a: ' at ', manana: 'tomorrow', dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], el: 'on ', pronto: 'soon', sub: 'Tuesday to Sunday · 12:30–23:30', abiertoEl: 'open on the ', cerradoEl: 'Closed on the ' }
     }),
     fr: Object.assign(navs(['Accueil', 'Prix', 'Promotions', 'Galerie', 'Réservations', 'Adresse', 'Contact', 'La carte', 'Commander en ligne']), {
       tape: tape(['Joyeuses fêtes', 'Réveillon chez Hanaki', 'Encore une tournée', 'Commandez', 'Mangez', 'Recommencez']),
@@ -357,7 +357,7 @@
       'promo.grid': grid(['Votre anniversaire', 'Offert', 'le buffet de la personne fêtée', ['Venez avec 2 amis ou plus (3 personnes minimum).', 'Uniquement le jour même de l’anniversaire.', 'Pièce d’identité physique obligatoire, pas sur le téléphone.', 'Boissons en supplément.']],
         ['Votre groupe', '1 offert', 'tous les 10 personnes', ['Même menu : 10 adultes = 1 buffet adulte. 10 enfants = 1 buffet enfant.', 'Et une bouteille de vin offerte tous les 10 personnes : à 20, deux bouteilles.', 'Cumulable avec l’anniversaire, mais une personne ne compte pas deux fois.', 'Exemple : 13 personnes avec un anniversaire = 2 buffets offerts.']]),
       'promo.foot': 'Prévenez-nous en réservant et on le note.', 'promo.cond': 'Voir les conditions',
-      status: { open: 'Ouvert · ferme à ', at: 'Ouverture à ', hoy: 'Fermé aujourd’hui', lun: 'Fermé le lundi', obrim: 'ouverture', a: ' à ', manana: 'demain', dias: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], el: '', pronto: 'bientôt', sub: 'Du mardi au dimanche · 12h30–16h30 · 19h30–23h30', abiertoEl: 'ouvert le ', cerradoEl: 'Fermé le ' }
+      status: { open: 'Ouvert · ferme à ', at: 'Ouverture à ', hoy: 'Fermé aujourd’hui', lun: 'Fermé le lundi', obrim: 'ouverture', a: ' à ', manana: 'demain', dias: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], el: '', pronto: 'bientôt', sub: 'Du mardi au dimanche · 12h30–23h30', abiertoEl: 'ouvert le ', cerradoEl: 'Fermé le ' }
     })
   };
   Object.keys(NUEVO).forEach(function (l) { Object.assign(D[l], NUEVO[l]); });

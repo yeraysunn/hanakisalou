@@ -67,10 +67,10 @@ export const DIAS_CERRADOS = [1];    // lunes
 export const ABIERTO_EXTRA = ['2026-12-07'];
 export const CERRADO_EXTRA = ['2026-12-09'];
 // Ventanas de pedido: «lo antes posible» dentro de ellas; horas programadas cada 15 min
-// Yeray, 3-12-2026: los pedidos (de los dos tipos) se hacen ANTES de las 16:00 y de las 23:00 (TURNOS);
-// la hora de entrega/recogida puede llegar hasta el final de ENTREGA: a domicilio 16:00 y 23:00, para recoger 16:30 y 23:30.
-export const TURNOS = [['12:30', '16:00'], ['19:30', '23:00']];
-export const ENTREGA = { domicilio: [['12:30', '16:00'], ['19:30', '23:00']], recoger: [['12:30', '16:30'], ['19:30', '23:30']] };
+// Horario continuo: los pedidos (de los dos tipos) se hacen ANTES de las 23:00 (TURNOS);
+// la hora de entrega/recogida puede llegar hasta el final de ENTREGA: a domicilio 23:00, para recoger 23:30.
+export const TURNOS = [['12:30', '23:00']];
+export const ENTREGA = { domicilio: [['12:30', '23:00']], recoger: [['12:30', '23:30']] };
 export const TURNOS_POR_TIPO = ENTREGA;
 const txtTurnos = (t) => t.map(([a, b]) => `${a}–${b}`).join(' y ');
 export const MARGEN_MIN = 30;        // una hora programada tiene que estar al menos 30 min en el futuro
@@ -166,7 +166,7 @@ export function horario(aj, tipo = 'domicilio') {
   const extra = APERTURA_EXTRA[hoy];
   const asap = TURNOS.some(([a, b]) => mAhora >= aMin(a) && mAhora < aMin(b)) || !!(extra && mAhora >= aMin(extra[0]) && mAhora <= aMin(extra[1]));
   const horas = [];
-  // una hora de un turno solo se puede pedir mientras ese turno admite pedidos (antes de las 16:00 / 23:00)
+  // una hora de un turno solo se puede pedir mientras ese turno admite pedidos (antes de las 23:00)
   turnos.forEach(([a, b], i) => { if (mAhora >= aMin(TURNOS[i][1])) return; for (let m = aMin(a) + 15; m <= aMin(b); m += 15) if (m >= mAhora + MARGEN_MIN) horas.push(aHora(m)); });
   if (!asap && !horas.length) return { abierta: false, motivo: `Por hoy ya no aceptamos más pedidos. Se pide de martes a domingo de ${txtTurnos(TURNOS)}${tipo === 'recoger' ? ` (recogida hasta las ${turnos.map((t) => t[1]).join(' y ')})` : ''}.`, horas: [], asap: false };
   return { abierta: true, asap, horas, motivo: asap ? '' : 'Ahora estamos cerrados: puedes dejar tu pedido programado para más tarde.' };

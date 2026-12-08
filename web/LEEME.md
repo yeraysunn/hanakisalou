@@ -4,7 +4,7 @@ Ver en este Mac: doble clic en `ver-web-nueva.command` (carpeta de arriba) → h
 
 ## Qué hay
 - Inicio, carta (platos, fotos, alérgenos y bebidas de Salou), ubicación, legal (Hanakisalou S.L.), 404.
-- Reservas online visibles: /reservas/ (turnos 12:30–16:15 y 19:30–23:15, cada 15 min). Aviso por Telegram y email.
+- Reservas online visibles: /reservas/ (horario continuo 12:30–22:45 (última llegada), cada 15 min). Aviso por Telegram y email.
 - Tarjeta de puntos montada pero OCULTA: `FIDELIDAD_PRIVADA = true` en `functions/_privado.js`.
   Para abrirla: ponerlo a false, quitar los `<template id="fid-privado">` de index.html y carta.html y añadir /fidelidad/ a sitemap.xml.
 - Panel /admin/: reservas, fidelización, carta editable, estadísticas y promos.

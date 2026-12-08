@@ -30,15 +30,15 @@
   const fMad = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(t);
   const abreDia = (k) => { const t = new Date(Date.now() + k * 864e5), f = fMad(t), d = (new Date(f + 'T12:00:00Z').getUTCDay() + 6) % 7; return { si: !CIERRA.includes(f) && (d !== 0 || ABRE.includes(f)), d }; };
   const hoyAbre = abreDia(0).si;
-  const open = hoyAbre && ((T.m >= 750 && T.m < 990) || (T.m >= 1170 && T.m < 1410));
+  const open = hoyAbre && (T.m >= 750 && T.m < 1410);
   const prox = () => { for (let k = 1; k < 8; k++) { const a = abreDia(k); if (a.si) return k === 1 ? 'mañana' : 'el ' + DN[a.d]; } return 'pronto'; };
-  const stTxt = open ? 'Abierto · cierra a las ' + (T.m < 990 ? '16:30' : '23:30') : !hoyAbre ? (T.d === 0 ? 'Lunes cerrado' : 'Hoy cerrado') + ' · abrimos ' + prox() + ' a las 12:30' : T.m < 750 ? 'Abrimos a las 12:30' : T.m < 1170 ? 'Abrimos a las 19:30' : 'Abrimos ' + prox() + ' a las 12:30';
+  const stTxt = open ? 'Abierto · cierra a las ' + '23:30' : !hoyAbre ? (T.d === 0 ? 'Lunes cerrado' : 'Hoy cerrado') + ' · abrimos ' + prox() + ' a las 12:30' : T.m < 750 ? 'Abrimos a las 12:30' : 'Abrimos ' + prox() + ' a las 12:30';
   $$('[data-status]').forEach(s => { s.classList.toggle('is-open', open); s.querySelector('b').textContent = stTxt; });
   $$('#week li,[data-week] li').forEach(li => li.classList.toggle('is-today', [...li.parentNode.children].indexOf(li) === T.d));
   // Semana con cambios: el día que cambia lo dice en la lista de horarios
   $$('#week,[data-week]').forEach(ul => [...ul.children].forEach((li, i) => {
     const f = fMad(new Date(Date.now() + (i - T.d) * 864e5)), n = +f.slice(8), s = li.lastElementChild;
-    if (ABRE.includes(f)) s.textContent = '12:30–16:30 · 19:30–23:30 (abierto el ' + n + ')';
+    if (ABRE.includes(f)) s.textContent = '12:30–23:30 (abierto el ' + n + ')';
     else if (CIERRA.includes(f)) s.textContent = 'Cerrado el ' + n;
   }));
   // Aviso de la portada: se oculta solo cuando pasa el último día que cambia

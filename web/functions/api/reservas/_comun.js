@@ -2,11 +2,11 @@
 import { HttpError, escapar, nuevoToken } from '../fidelidad/_lib.js';
 export { json, db, handle, body, HttpError, normalizarTelefono, sesionValida, enviarEmail, escapar, nuevoToken } from '../fidelidad/_lib.js';
 
-// Turnos (hora de llegada). Se puede reservar cada 15 minutos; turnos 12:30–15:45 y 19:30–22:45.
-// El restaurante cierra a las 16:30 y 23:30; la cocina, media hora antes (16:00 y 23:00) para la última ronda.
+// Horario continuo (12:30–23:30). Hora de llegada cada 15 minutos hasta las 22:45; 'mediodia' y 'noche' solo agrupan las horas (corte a las 17:00).
+// El restaurante cierra a las 23:30; la cocina, media hora antes (23:00) para la última ronda.
 export const HORAS = {
-  mediodia: ['12:30', '12:45', '13:00', '13:15', '13:30', '13:45', '14:00', '14:15', '14:30', '14:45', '15:00', '15:15', '15:30', '15:45'],
-  noche: ['19:30', '19:45', '20:00', '20:15', '20:30', '20:45', '21:00', '21:15', '21:30', '21:45', '22:00', '22:15', '22:30', '22:45'],
+  mediodia: ['12:30', '12:45', '13:00', '13:15', '13:30', '13:45', '14:00', '14:15', '14:30', '14:45', '15:00', '15:15', '15:30', '15:45', '16:00', '16:15', '16:30', '16:45'],
+  noche: ['17:00', '17:15', '17:30', '17:45', '18:00', '18:15', '18:30', '18:45', '19:00', '19:15', '19:30', '19:45', '20:00', '20:15', '20:30', '20:45', '21:00', '21:15', '21:30', '21:45', '22:00', '22:15', '22:30', '22:45'],
 };
 export const TODAS_HORAS = [...HORAS.mediodia, ...HORAS.noche];
 export const MAX_PERSONAS = 20;

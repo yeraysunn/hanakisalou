@@ -91,7 +91,7 @@
       <h1>Mi<br>reserva<em>.</em></h1>
       <p class="lead">Cambia el día, la hora o las personas, o cancela si no puedes venir. Así liberamos la mesa para otros.</p>
       <ul class="rsv__datos">
-        <li><small>Horario</small><b>12:30–16:30 · 19:30–23:30</b><span>Martes a domingo · lunes cerrado</span></li>
+        <li><small>Horario</small><b>12:30–23:30</b><span>Martes a domingo · lunes cerrado</span></li>
         <li><small>Dónde</small><b>Carrer Major, 6</b><span>Centro · Salou</span></li>
         <li><small>Teléfono</small><b><a href="tel:+34613261135">613 261 135</a></b><span>Para cualquier duda</span></li>
       </ul>
@@ -187,9 +187,9 @@
       .then(function(j){ cerradas[fe] = (j && j.cerradas) || []; }).catch(function(){ cerradas[fe] = []; })
       .then(function(){ cargando[fe] = false; if (fecha.value === fe) pintarHoras(); });
   }
-  // Aviso: reservas después de las 15:15 / 22:15 → la cocina cierra a las 16:00 / 23:00 (restaurante 16:30 / 23:30)
+  // Aviso: reservas después de las 22:15 → la cocina cierra a las 23:00 (restaurante 23:30). Horario continuo
   function avisoCocina(){
-    var h = st.hora, a = $('aviso-cocina'), m = !!h && h > '15:15' && h < '17:00', n = !!h && h > '22:15';
+    var h = st.hora, a = $('aviso-cocina'), m = false, n = !!h && h > '22:15';
     a.hidden = !(m || n);
     if (m || n) a.innerHTML = '<b>La cocina cierra a las ' + (m ? '16:00' : '23:00') + '</b> (el restaurante, a las ' + (m ? '16:30' : '23:30') + '). Reservando a las ' + h + ' tendrás poco tiempo para pedir.';
   }
