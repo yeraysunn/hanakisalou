@@ -3,6 +3,10 @@
   Cache-Control: no-cache
 /admin/i18n.js
   Cache-Control: no-cache
+/admin/panel.css
+  Cache-Control: no-cache
+/admin/marco.js
+  Cache-Control: no-cache
 # Tarjeta de puntos: los compañeros siempre al día
 /fidelidad/companeros.js
   Cache-Control: no-cache
