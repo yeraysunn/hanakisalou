@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pedir a domicilio · Hanaki Salou</title>
+<title>Pedir a domicilio o recoger · Hanaki Salou</title>
 <meta name="description" content="Pide sushi, ramen y cocina japonesa de Hanaki Salou a domicilio o para recoger. Precio de carta, pago al recibir.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/png" href="/assets/logo.png">
@@ -12,43 +12,81 @@
 <link rel="stylesheet" href="/fidelidad/estilo.css">
 <style>
 body{padding-bottom:110px}
-.top{max-width:1180px;margin:0 auto;padding:22px 18px 0}
-.top .cab{margin-bottom:22px}
-.volver{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(243,239,232,.35);border-radius:99px;padding:11px 16px;text-decoration:none}
-.hero h1{font-size:clamp(54px,14vw,120px);margin:10px 0 14px}
-.hero .lead{max-width:560px;margin-bottom:18px}
-.reglas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
-.reglas li{border:1px solid var(--linea);border-radius:99px;padding:9px 14px;font-size:13.5px;color:var(--txt-hi)}
-.reglas b{color:var(--rojo);font-weight:600}
+.port{position:relative;height:clamp(190px,34vw,340px);background:#161514 url(/assets/recien-hecho.jpg) center 42%/cover}
+.port::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,0) 45%)}
+.port a{position:absolute;z-index:1;top:calc(16px + env(safe-area-inset-top));left:16px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(10,10,10,.72);color:var(--txt-hi);text-decoration:none;font-size:18px}
+.ficha{position:relative;max-width:1180px;margin:-26px auto 0;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 18px 4px}
+.loc{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center}
+.loc__logo{width:68px;height:68px;border-radius:50%;border:1px solid var(--linea);background:#0A0A0A;display:grid;place-items:center}.loc__logo img{width:46px;height:auto}
+.loc h1{font-size:clamp(38px,10vw,56px);line-height:.95;margin:0 0 5px}
+.loc p{margin:0;font-size:14px;line-height:1.45}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:420px;padding:4px;margin:20px 0 14px;background:var(--bg2);border:1px solid var(--linea);border-radius:18px}
+.modo button{display:grid;justify-items:center;gap:3px;min-height:62px;padding:8px 6px;border:0;border-radius:14px;background:none;color:var(--txt);font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.modo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.modo button[aria-pressed="true"]{background:var(--txt-hi);color:var(--tinta)}.modo button[aria-pressed="true"] .a{stroke:var(--rojo)}
+.hoja .modo{max-width:none;margin:16px 0 10px}
+.cond{border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.cond__2{display:grid;grid-template-columns:1fr 1fr}
+.cond__2 div{padding:14px 10px;text-align:center}.cond__2 div+div{border-left:1px solid var(--linea)}
+.cond__2 b{display:block;font-size:16.5px;font-weight:600;color:var(--txt-hi)}.cond__2 b.of{color:var(--rojo-hi)}
+.cond__2 small{display:block;font-size:13px;margin-top:2px;color:var(--oro2)}
+.cond .entrega{border:0;border-top:1px solid var(--linea);border-radius:0;background:none}
+.cond details{border-top:1px solid var(--linea)}
+.cond summary{padding:14px;font-size:14px;font-weight:600;color:var(--txt-hi);cursor:pointer}
+.cond ul{margin:0;padding:0 16px 16px 32px;font-size:14px;line-height:1.6}.cond li b{color:var(--txt-hi);font-weight:600}
+.tks{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:0 18px}.tks::-webkit-scrollbar{display:none}
+.tk{flex:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 20px 10px 14px;border-radius:14px;background:rgba(224,69,46,.13);border:1px solid rgba(224,69,46,.4);color:var(--txt-hi);font-size:14.5px;font-weight:600;line-height:1.25;text-decoration:none}
+.tk i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rojo);color:var(--tinta);font:700 19px/1 var(--num)}
+.tk--2{background:var(--bg2);border-color:var(--linea)}.tk--2 i{background:var(--txt-hi)}
 .aviso{background:var(--bg2);border-left:3px solid var(--rojo);border-radius:10px;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--txt-hi);margin:6px 0 10px}
-.cats{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
-.cats div{max-width:1180px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:12px 18px;scrollbar-width:none}
-.cats div::-webkit-scrollbar{display:none}
-.cats a{flex:none;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linea);border-radius:99px;padding:10px 14px;color:var(--txt)}
-.cats a.on{background:var(--txt-hi);color:var(--tinta);border-color:var(--txt-hi)}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--linea);padding-top:env(safe-area-inset-top)}
+.busca{max-width:1180px;margin:0 auto;padding:10px 18px 4px;position:relative}
+.busca input{width:100%;height:46px;border-radius:99px;border:1px solid transparent;background:#1F1E1C;color:var(--txt-hi);padding:0 18px 0 46px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--oro2)}
+.busca svg{position:absolute;left:34px;top:23px;width:19px;height:19px;fill:none;stroke:var(--txt);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.tabs{max-width:1180px;margin:0 auto;display:flex;padding:0 18px}
+.tabs button{flex:none;width:44px;height:48px;margin-left:-12px;border:0;background:none;color:var(--txt-hi);font-size:21px;cursor:pointer}
+#cats{display:flex;overflow-x:auto;scrollbar-width:none;position:relative}#cats::-webkit-scrollbar{display:none}
+#cats a{flex:none;display:flex;align-items:center;height:48px;padding:0 13px;font-size:15px;font-weight:500;color:var(--txt);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+#cats a.on{color:var(--txt-hi);border-color:var(--rojo)}
+#indice a{display:block;padding:15px 4px;border-bottom:1px solid var(--linea);font-size:17px;text-decoration:none}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,42vw,210px);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.fila::-webkit-scrollbar{display:none}.fila>*{scroll-snap-align:start}
+.boxes.fila{grid-auto-columns:clamp(200px,62vw,260px);gap:10px}
+.fila-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.fila-cab h2{margin-right:auto}
+.fila-cab span{font-size:12.5px;color:var(--oro2);margin:0 0 16px;white-space:nowrap}
+body.buscando #cdestSec,body.buscando #secBox{display:none}
 .carta{max-width:1180px;margin:0 auto;padding:8px 18px 30px}
-.cat h2{font:900 clamp(34px,7vw,52px)/1 var(--disp);text-transform:uppercase;color:var(--txt-hi);margin:34px 0 14px;scroll-margin-top:70px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.it{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--bg2);border-radius:18px;padding:10px;position:relative}
-.it.ago{opacity:.45}
-.it__img{width:96px;height:96px;border-radius:12px;overflow:hidden;background:#201f1d}
-.it__img img{width:100%;height:100%;object-fit:cover;display:block}
-.it__img.beb{box-sizing:border-box;padding:9px}.it__img.beb img{width:100%;height:100%;object-fit:contain;object-position:center}
-.it h3{margin:0;font-size:15.5px;font-weight:600;color:var(--txt-hi);line-height:1.25}
-.it h3 em{font-style:normal;color:var(--muted);font-weight:500;font-size:12.5px;margin-right:6px}
-.it p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.35}
+.cat h2{font:900 clamp(34px,7vw,52px)/1 var(--disp);text-transform:uppercase;color:var(--txt-hi);margin:34px 0 14px;scroll-margin-top:122px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 12px}
+.it{min-width:0}
+.it.ago .it__img>img{opacity:.35}
+.it__foto{position:relative;margin-bottom:9px}
+.it__img{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#1C1B1A;display:grid;place-items:center}
+.it__img img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.it__img.beb{padding:18px}.it__img.beb img{object-fit:contain}
+.it__img.sin img{width:42%;height:auto;opacity:.22}
+.it h3{margin:0;font-size:16px;font-weight:600;color:var(--txt-hi);line-height:1.25;overflow-wrap:anywhere}
+.it p{margin:3px 0 0;font-size:13.5px;color:var(--oro2);line-height:1.4}
 .it .al{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.it .al img{width:18px;height:18px}
-.it__pie{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
-.it__pie b{font:700 22px/1 var(--num);color:var(--txt-hi)}
+.pr-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-top:3px;font-size:15px;color:var(--txt-hi)}
+.pr-l b{font-weight:500}.pr-l.of b{color:var(--rojo-hi);font-weight:600}.pr-l s{color:var(--muted);font-size:13.5px}
+.pr-l em{font-style:normal;font-size:12px;font-weight:600;background:var(--rojo);color:var(--tinta);border-radius:5px;padding:2px 6px}
 .mas{display:flex;align-items:center;gap:8px}
-.mas button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(243,239,232,.35);background:none;color:var(--txt-hi);font-size:20px;line-height:1;cursor:pointer}
+.mas button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,239,232,.35);background:none;color:var(--txt-hi);font-size:20px;line-height:1;cursor:pointer}
 .mas button.add{background:var(--rojo);border-color:var(--rojo);color:var(--tinta)}
 .mas output{font:700 20px/1 var(--num);min-width:18px;text-align:center;color:var(--txt-hi)}
+.it .mas{position:absolute;right:8px;bottom:8px;gap:2px;background:var(--txt-hi);border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.it .mas button,.it .mas button.add{width:42px;height:42px;border:0;background:none;color:var(--tinta);font-size:23px}
+.it .mas output{color:var(--tinta)}
+.it .chip-ago{position:absolute;left:8px;top:8px;background:var(--bg);border-radius:99px;padding:6px 10px}
 .chip-ago{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rojo)}
 /* barra del carrito */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 60%,rgba(10,10,10,0))}
 .barra button{max-width:620px;margin:0 auto;display:flex;justify-content:space-between}
 .barra small{font-size:11px;letter-spacing:.08em;opacity:.8;text-transform:none;font-weight:500}
+.barra p{max-width:620px;margin:0 auto 8px;text-align:center;font-size:13.5px;font-weight:500;color:var(--txt-hi)}
+.tst{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;width:max-content;max-width:calc(100vw - 36px);background:var(--txt-hi);color:var(--tinta);border-radius:14px;padding:12px 18px;font-size:14.5px;font-weight:500;text-align:center}
 /* hoja del pedido */
 .hoja{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:flex-end}
 .hoja__in{background:var(--bg);width:100%;max-width:620px;max-height:94dvh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(30px + env(safe-area-inset-bottom));border:1px solid var(--linea)}
@@ -102,7 +140,7 @@ body{padding-bottom:110px}
 .entrega-wrap{max-width:1180px;margin:0 auto;padding:0 18px 12px}
 .entrega{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border:1px solid var(--linea);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--txt-hi)}
 .entrega small{display:block;color:var(--muted);font-size:12px}
-.entrega button{flex:none;background:none;border:1px solid rgba(243,239,232,.35);color:var(--txt-hi);border-radius:99px;padding:9px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;cursor:pointer}
+.entrega button,.entrega .llegar{text-decoration:none;flex:none;background:none;border:1px solid rgba(243,239,232,.35);color:var(--txt-hi);border-radius:99px;padding:9px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;cursor:pointer}
 .entrega--hoja{margin:16px 0}
 /* BOX para recoger */
 .boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
@@ -130,36 +168,27 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
 <script src="/antibots.js" defer></script>
 </head>
 <body>
-<div class="top">
-  <header class="cab"><a href="/"><img src="/assets/logo.png" alt="花木"><span>HANAKI</span></a><a class="volver" href="/">← Inicio</a></header>
-  <section class="hero">
-    <div class="etq">A domicilio · para recoger</div>
-    <h1>Pide a<br>casa<em>.</em></h1>
-    <p class="lead">La carta de Hanaki a precio de restaurante, sin comisiones de apps. Pagas al recibir: en efectivo o con tarjeta.</p>
-    <ul class="reglas" id="reglas">
-      <li>Mínimo <b>15 €</b> a domicilio en Salou</li>
-      <li>Vilafortuny · Xalets y Mirador de Salou: mínimo <b>40 €</b></li>
-      <li>Capellans y Cap Salou: mínimo <b>50 €</b></li>
-      <li>Recoger: <b>sin mínimo</b></li>
-      <li>Si lo recoges: <b>−10 %</b></li>
-      <li>Envío <b>2,50 €</b> · <b>gratis</b> desde 25 €</li>
-      <li><b>BOX</b> solo para recoger</li>
-      <li>Reparto en <b>todo Salou</b> (con Capellans, Cap Salou, Xalets y Mirador) y en <b>Vilafortuny</b></li>
-    </ul>
-    <div class="aviso" id="aviso" hidden></div>
-  </section>
-</div>
-<div class="entrega-wrap"><div class="entrega" data-entrega></div></div>
-<nav class="cats" aria-label="Categorías"><div id="cats"></div></nav>
+<div class="port"><a href="/" aria-label="Volver al inicio">✕</a></div>
+<header class="ficha">
+  <div class="loc"><span class="loc__logo"><img src="/assets/logo.png" alt=""></span><div><h1>Hanaki Salou</h1><p>Carrer Major, 6 · Precios de carta, sin comisiones</p></div></div>
+  <div class="modo" role="group" aria-label="¿Cómo quieres tu pedido?"><button type="button" data-tipo="domicilio"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect class="a" x="5.5" y="11" width="14" height="10.5" rx="2"/><path class="a" d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg>Entrega</button><button type="button" data-tipo="recoger"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.5 17h27l-3.4 23.3a2 2 0 0 1-2 1.7H15.9a2 2 0 0 1-2-1.7z"/><path d="M10.5 17l4.5-7.5h18l4.5 7.5"/><path class="a" d="M19 9.5c0-5.5 10-5.5 10 0"/><circle class="a" cx="24" cy="29" r="4.5"/></svg>Para recoger</button></div>
+  <div class="cond" aria-live="polite"><div class="cond__2" id="cond"></div><div class="entrega" data-entrega></div><details><summary id="condTit"></summary><ul id="condLista"></ul></details></div>
+  <div class="aviso" id="aviso" hidden></div>
+  <div class="tks" id="tks"></div>
+</header>
+<nav class="nav" aria-label="Carta">
+  <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><input id="busca" type="search" placeholder="Buscar en Hanaki" aria-label="Buscar en la carta" autocomplete="off" enterkeyhint="search"></div>
+  <div class="tabs"><button type="button" id="verIndice" aria-label="Ver todas las categorías">☰</button><div id="cats"></div></div>
+</nav>
 <main class="carta" id="carta"><p class="nota">Cargando la carta…</p></main>
 
-<div class="barra" id="barra" hidden><button class="btn" id="verPedido" type="button"><span>VER MI PEDIDO · <span id="bUds">0</span></span><span id="bTot">0,00 €</span></button></div>
+<div class="barra" id="barra" hidden><p id="bMsg" hidden></p><button class="btn" id="verPedido" type="button"><span>VER MI PEDIDO · <span id="bUds">0</span></span><span id="bTot">0,00 €</span></button></div>
 
 <div class="hoja" id="hoja" hidden role="dialog" aria-modal="true" aria-labelledby="hTit">
   <div class="hoja__in">
     <div class="hoja__cab"><h2 id="hTit">Tu pedido</h2><button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">✕</button></div>
     <div id="lineas"></div>
-    <div class="entrega entrega--hoja" data-entrega></div>
+    <div class="modo" role="group" aria-label="¿Cómo quieres tu pedido?"><button type="button" data-tipo="domicilio"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect class="a" x="5.5" y="11" width="14" height="10.5" rx="2"/><path class="a" d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg>Entrega</button><button type="button" data-tipo="recoger"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.5 17h27l-3.4 23.3a2 2 0 0 1-2 1.7H15.9a2 2 0 0 1-2-1.7z"/><path d="M10.5 17l4.5-7.5h18l4.5 7.5"/><path class="a" d="M19 9.5c0-5.5 10-5.5 10 0"/><circle class="a" cx="24" cy="29" r="4.5"/></svg>Para recoger</button></div><div class="entrega" data-entrega></div>
     <div class="tot" id="tot"></div>
     <p class="falta" id="falta" hidden></p>
 
@@ -194,6 +223,9 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   </div>
 </div>
 
+<div class="hoja" id="indice" hidden role="dialog" aria-modal="true" aria-label="Categorías"><div class="hoja__in"><div class="hoja__cab"><h2>La carta</h2><button class="cerrar" type="button" aria-label="Cerrar">✕</button></div><div id="indiceL"></div></div></div>
+<div class="tst" id="tst" role="status" hidden></div>
+
 <div class="hoja" id="boxHoja" hidden role="dialog" aria-modal="true" aria-labelledby="bxTit" style="z-index:55">
   <div class="hoja__in">
     <div class="hoja__cab"><h2 id="bxTit">Box</h2><button class="cerrar" type="button" id="bxCerrar" aria-label="Cerrar">✕</button></div>
@@ -216,21 +248,10 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
 </div>
 <div class="ent" id="entrada" hidden role="dialog" aria-modal="true" aria-labelledby="entTit">
   <div class="ent__in">
-    <header class="cab"><a href="/"><img src="/assets/logo.png" alt="花木"><span>HANAKI</span></a><button class="cerrar" type="button" id="entCerrar" aria-label="Cerrar" hidden>✕</button></header>
-    <section id="entPaso1">
-      <div class="etq">Pedir online</div>
-      <h2 class="ent__h" id="entTit">¿Cómo quieres<br>tu pedido<em>?</em></h2>
-      <div class="ent__opc">
-        <button type="button" data-modo="domicilio"><span class="ent__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><rect class="a" x="5.5" y="11" width="14" height="10.5" rx="2"/><path class="a" d="M5.5 16.25h14"/><path d="M5 33.5c0-5.5 3.8-9 9.5-9h9.5l1 8.5H31"/><path d="M31 33c1.8-6.5 2.4-13 1.6-19.5"/><path d="M29 13.5h7"/><path d="M34 21.5l4 14.5"/></svg></span><b>A domicilio</b><small>Te lo llevamos a casa en Salou y Vilafortuny · mínimo desde 15 € según la zona · envío 2,50 €, gratis desde 25 €</small></button>
-        <button type="button" data-modo="recoger"><span class="ent__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.5 17h27l-3.4 23.3a2 2 0 0 1-2 1.7H15.9a2 2 0 0 1-2-1.7z"/><path d="M10.5 17l4.5-7.5h18l4.5 7.5"/><path class="a" d="M19 9.5c0-5.5 10-5.5 10 0"/><circle class="a" cx="24" cy="29" r="4.5"/></svg></span><b>Recoger en el local</b><small>Carrer Major, 6 · Salou · 10 % de descuento · BOX de platos a precio cerrado · sin pedido mínimo</small></button>
-      </div>
-      <p class="nota">A domicilio, pedido mínimo de 15 € en Salou, 40 € en Vilafortuny, Xalets y Mirador de Salou, y 50 € en Capellans y Cap Salou. El envío cuesta 2,50 € y es gratis desde 25 €. Para recoger no hay mínimo, tienes un 10 % de descuento y puedes pedir los BOX. Pagas al recibir: en efectivo o con tarjeta.</p>
-    </section>
-
-    <section id="entDom" hidden>
-      <button type="button" class="ent__atras" data-atras>← Volver</button>
-      <div class="etq">A domicilio</div>
-      <h2 class="ent__h">¿Dónde te<br>lo llevamos<em>?</em></h2>
+    <header class="cab"><a href="/"><img src="/assets/logo.png" alt="花木"><span>HANAKI</span></a><button class="cerrar" type="button" id="entCerrar" aria-label="Cerrar">✕</button></header>
+    <section id="entDom">
+      <div class="etq">Entrega a domicilio</div>
+      <h2 class="ent__h" id="entTit">¿Dónde te<br>lo llevamos<em>?</em></h2>
         <div class="campo dir"><label for="direccion">DIRECCIÓN EN SALOU O VILAFORTUNY (CALLE Y NÚMERO)</label>
           <input id="direccion" autocomplete="off" maxlength="160" placeholder="Ej.: Via Roma 10" role="combobox" aria-autocomplete="list" aria-controls="dirLista" aria-expanded="false">
           <ul id="dirLista" class="dir__lista" role="listbox" hidden></ul>
@@ -239,18 +260,10 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       <div class="ent__mapa" id="mapaBox" hidden><iframe id="mapa" title="Mapa de la dirección" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
         <div class="campo"><label for="notas">PISO, PUERTA, URBANIZACIÓN…</label><input id="notas" maxlength="160" placeholder="3º 2ª, timbre…"></div>
       <label class="check" id="confirmaBox" hidden><input type="checkbox" id="confirmaDir"><span>Confirmo que la <b style="color:var(--txt-hi)">dirección y el punto del mapa son correctos</b> y que estaré en ella para recibir el pedido.</span></label>
-      <button class="btn" type="button" id="entOkDom" disabled>VER LA CARTA <span aria-hidden="true">→</span></button>
-      <p class="nota" style="margin-top:12px">¿No encuentras tu dirección? Llámanos al <a href="tel:+34613261135">613 261 135</a> o elige <a href="#" data-modo="recoger">recoger en el local</a>.</p>
+      <button class="btn" type="button" id="entOkDom" disabled>GUARDAR DIRECCIÓN</button>
+      <p class="nota" style="margin-top:12px">¿No encuentras tu dirección? Llámanos al <a href="tel:+34613261135">613 261 135</a> o elige <a href="#" data-tipo="recoger">recoger en el local</a>.</p>
     </section>
 
-    <section id="entRec" hidden>
-      <button type="button" class="ent__atras" data-atras>← Volver</button>
-      <div class="etq">Recoger en el local</div>
-      <h2 class="ent__h">Te esperamos<br>en Hanaki<em>.</em></h2>
-      <div class="ent__local"><b>Carrer Major, 6 · 43840 Salou</b><span>Pedidos de martes a domingo hasta las 16:00 y las 23:00 · recogida hasta las 16:30 y las 23:30 · lunes cerrado</span></div>
-      <div class="ent__mapa"><iframe id="mapaLocal" title="Mapa del restaurante" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
-      <button class="btn" type="button" id="entOkRec">VER LA CARTA <span aria-hidden="true">→</span></button>
-    </section>
   </div>
 </div>
 
@@ -269,33 +282,41 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   try { var dd = JSON.parse(localStorage.getItem('hk-pedido-datos') || '{}'); ['nombre','telefono','email'].forEach(function(k){ if (dd[k]) $(k).value = dd[k]; }); } catch (e) {}
   // Entrega elegida en la pantalla de entrada (domicilio con dirección confirmada, o recoger)
   st.ent = null;
-  try { var ee = JSON.parse(localStorage.getItem('hk-entrega') || 'null'); if (ee && (ee.tipo === 'recoger' || (ee.tipo === 'domicilio' && ee.dir))) { st.ent = ee; st.tipo = ee.tipo; } } catch (e) {}
+  try { var ee = JSON.parse(localStorage.getItem('hk-entrega') || 'null'); if (ee && (ee.tipo === 'recoger' || ee.tipo === 'domicilio')) st.ent = ee; } catch (e) {}
+  // Se entra directo a la carta: «Entrega» por defecto. La dirección se guarda aunque se cambie a recoger. /pedir/?modo=domicilio | recoger manda.
+  st.ent = st.ent || { tipo: 'domicilio' };
+  var modoQ = new URLSearchParams(location.search).get('modo'); if (modoQ === 'domicilio' || modoQ === 'recoger') st.ent.tipo = modoQ;
+  st.tipo = st.ent.tipo;
 
   fetch('/api/pedidos/info', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
     info = j; j.carta.forEach(function(x){ porId[x.id] = x; });
     Object.keys(st.cart).forEach(function(id){ if (!porId[id] || porId[id].agotado) delete st.cart[id]; });
     (j.boxes || []).forEach(function(b){ boxPorId[b.id] = b; });
     st.boxes = st.boxes.filter(function(b){ var B = boxPorId[b && b.box]; return B && Array.isArray(b.platos) && b.platos.length === B.platos && (b.bebidas || []).length <= B.bebidas && b.platos.concat(b.bebidas || []).every(function(id){ return porId[id] && !porId[id].agotado; }) && (b.bebidas || []).every(function(id){ return !porId[id].sinBox; }); });
-    pintarCarta(); pintar();
+    pintarCarta(); pintar(); marcar();
   }).catch(function(){ $('carta').innerHTML = '<p class="aviso">No se pudo cargar la carta. Recarga la página o llámanos al 613 261 135.</p>'; });
 
+  // Platos de la primera sección (ids del catálogo): se cambian aquí
+  var DESTACADOS = ['p86', 'p7', 'p3', 'p76', 'p17', 'p25'];
   function pintarCarta(){
     var cats = info.categorias.filter(function(c){ return info.carta.some(function(x){ return x.cat === c; }); });
     var hayBox = (info.boxes || []).length;
-    $('cats').innerHTML = (hayBox ? '<a href="#cbox" id="catBox">Box para recoger</a>' : '') + cats.map(function(c, i){ return '<a href="#c' + i + '">' + esc(c) + '</a>'; }).join('');
-    $('carta').innerHTML = (hayBox ? '<section class="cat" id="secBox"><h2 id="cbox">Box para recoger</h2><p class="nota" style="margin:-4px 0 14px">Elige los platos que quieras de toda la carta (y las bebidas, si el box las lleva) a precio cerrado. <b style="color:var(--txt-hi)">Solo para recoger en el local.</b></p><div class="boxes" id="boxes"></div></section>' : '') + cats.map(function(c, i){
+    $('cats').innerHTML = '<a href="#cdest">Destacados</a>' + (hayBox ? '<a href="#cbox" id="catBox">Box</a>' : '') + cats.map(function(c, i){ return '<a href="#c' + i + '">' + esc(c) + '</a>'; }).join('');
+    var dest = DESTACADOS.map(function(id){ return porId[id]; }).filter(function(x){ return x && !x.agotado; });
+    $('carta').innerHTML = '<section class="cat" id="cdestSec"><div class="fila-cab"><h2 id="cdest">Destacados</h2><span aria-hidden="true">Desliza →</span></div><div class="grid fila">' + dest.map(tarjeta).join('') + '</div></section>' + (hayBox ? '<section class="cat" id="secBox"><h2 id="cbox">Box para recoger</h2><p class="nota" style="margin:-4px 0 14px">Elige los platos que quieras de toda la carta (y las bebidas, si el box las lleva) a precio cerrado. <b style="color:var(--txt-hi)">Solo para recoger en el local.</b></p><div class="boxes fila" id="boxes"></div></section>' : '') + cats.map(function(c, i){
       var nota = info.carta.some(function(x){ return x.cat === c && x.alcohol; }) ? '<p class="aviso" style="margin:-4px 0 14px">🔞 Solo mayores de 18 años: te pediremos el DNI al entregar. Bebidas con alcohol solo para entregas antes de las ' + esc(info.alcoholHasta) + '.</p>' : '';
-      return '<section class="cat"><h2 id="c' + i + '">' + esc(c) + '</h2>' + nota + '<div class="grid">' + info.carta.filter(function(x){ return x.cat === c; }).map(tarjeta).join('') + '</div></section>';
-    }).join('') + '<p class="nota" style="margin-top:30px">Precios con IVA incluido. Iconos: alérgenos según el Reglamento (UE) 1169/2011. Si tienes una alergia, indícalo en comentarios o llámanos antes de pedir.</p>';
+      return '<section class="cat" data-sec><h2 id="c' + i + '">' + esc(c) + '</h2>' + nota + '<div class="grid">' + info.carta.filter(function(x){ return x.cat === c; }).map(tarjeta).join('') + '</div></section>';
+    }).join('') + '<p class="nota" style="margin-top:30px"><span id="nadaBusca" hidden style="display:block;font-size:16px;color:var(--txt-hi);margin-bottom:14px">No hay ningún plato con ese nombre.</span>Precios con IVA incluido. Iconos: alérgenos según el Reglamento (UE) 1169/2011. Si tienes una alergia, indícalo en comentarios o llámanos antes de pedir.</p>';
   }
   function tarjeta(x){
     var img = x.foto ? '<div class="it__img"><img src="/assets/pedir/' + esc(x.foto) + '.jpg" alt="" loading="lazy"></div>'
-      : '<div class="it__img beb">' + (x.bebida ? '<img src="/assets/bebidas/' + esc(x.bebida) + '.png" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>';
+      : x.bebida ? '<div class="it__img beb"><img src="/assets/bebidas/' + esc(x.bebida) + '.png" alt="" loading="lazy" onerror="this.remove()"></div>'
+      : '<div class="it__img sin"><img src="/assets/logo.png" alt=""></div>';
     var al = (x.al || '').split(' ').filter(function(k){ return ALC[k]; }).map(function(k){ return '<img src="/assets/alergenos/' + ALC[k] + '.png" alt="' + ALK[k] + '" title="' + ALK[k] + '" loading="lazy">'; }).join('');
-    return '<article class="it' + (x.agotado ? ' ago' : '') + '">' + img + '<div><h3>' + (x.num ? '<em>Nº ' + esc(x.num) + '</em>' : '') + esc(x.nombre) + '</h3>'
-      + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + (al ? '<div class="al">' + al + '</div>' : '')
-      + '<div class="it__pie"><b>' + eur(x.precio) + '</b>' + (x.agotado ? '<span class="chip-ago">Agotado hoy</span>' : '<div class="mas" data-id="' + esc(x.id) + '"></div>') + '</div></div></article>';
+    return '<article class="it' + (x.agotado ? ' ago' : '') + '" data-q="' + esc(llano((x.num || '') + ' ' + x.nombre + ' ' + (x.desc || '') + ' ' + x.cat)) + '"><div class="it__foto">' + img + (x.agotado ? '<span class="chip-ago">Agotado hoy</span>' : '<div class="mas" data-id="' + esc(x.id) + '"></div>') + '</div><h3>' + (x.num ? esc(x.num) + '. ' : '') + esc(x.nombre) + '</h3>'
+      + '<div class="pr-l" data-p="' + x.precio + '"></div>' + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + (al ? '<div class="al">' + al + '</div>' : '') + '</article>';
   }
+  function llano(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function uds(){ return Object.keys(st.cart).reduce(function(s, k){ return s + st.cart[k]; }, 0) + st.boxes.length; }
   function sueltos(){ return Object.keys(st.cart).reduce(function(s, k){ return s + (porId[k] ? porId[k].precio * st.cart[k] : 0); }, 0); }
   function totBoxes(){ return st.boxes.reduce(function(s, b){ return s + (boxPorId[b.box] ? boxPorId[b.box].precio : 0); }, 0); }
@@ -315,15 +336,26 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     return orden.map(function(id){ var x = porId[id]; return m[id] + ' × ' + (x && x.num ? x.num + '. ' : '') + (x ? x.nombre : id); });
   }
   function nombreBox(b){ var B = boxPorId[b.box], nb = (b.bebidas || []).length; return B.nombre + ' · ' + B.platos + ' platos' + (B.bebidas ? ' + ' + nb + ' bebida' + (nb === 1 ? '' : 's') : ''); }
-  // Requisitos de arriba: todos hasta que se elige la entrega; luego solo los que le tocan al cliente
-  var reglasTodas = null;
+  // Condiciones de cada modo (entrega / recoger): salen de las reglas del servidor
   function pintarReglas(zz){
-    var ul = $('reglas'); if (reglasTodas == null) reglasTodas = ul.innerHTML;
-    if (!st.ent) { ul.innerHTML = reglasTodas; return; }
+    var dom = st.tipo === 'domicilio', dir = st.ent.dir, min = minimoDom(), gratis = dir && min >= info.envioGratis, c0 = function(c){ return c % 100 ? eur(c) : c / 100 + ' €'; };
+    document.querySelectorAll('[data-tipo]').forEach(function(b){ if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.tipo === st.tipo); });
+    var celda = function(a, b, of){ return '<div><b' + (of ? ' class="of"' : '') + '>' + a + '</b><small>' + b + '</small></div>'; };
+    $('cond').innerHTML = dom
+      ? celda(gratis ? 'Envío gratis' : 'Envío ' + eur(info.envio), gratis ? 'en tu zona' : 'Gratis desde ' + c0(info.envioGratis), gratis) + celda((dir ? 'Mínimo ' : 'Desde ') + c0(dir ? min : info.minimo), dir ? 'en ' + esc(zz ? zz.nombre : 'Salou') : 'mínimo según tu zona')
+      : celda(info.descRecoger > 0 ? '−' + info.descRecoger + ' %' : 'Precio de carta', info.descRecoger > 0 ? 'en toda la carta' : 'sin recargos', info.descRecoger > 0) + celda('Sin mínimo', 'ni gastos de envío');
+    $('condTit').textContent = dom ? 'Condiciones de entrega' : 'Condiciones para recoger';
     var li = function(t){ return '<li>' + t + '</li>'; };
-    ul.innerHTML = st.ent.tipo === 'domicilio'
-      ? li('Tu zona: <b>' + esc(zz ? zz.nombre : 'Salou') + '</b>') + li('Pedido mínimo <b>' + eur(minimoDom()) + '</b>') + li(minimoDom() >= info.envioGratis ? 'Envío <b>gratis</b>' : 'Envío <b>' + eur(info.envio) + '</b> · <b>gratis</b> desde ' + eur(info.envioGratis)) + li('Pago al recibir: <b>efectivo o tarjeta</b>')
-      : li('Recoger en <b>Carrer Major, 6</b>') + li('<b>Sin</b> pedido mínimo') + (info.descRecoger > 0 ? li('<b>−' + info.descRecoger + ' %</b> en la carta') : '') + ((info.boxes || []).length ? li('<b>BOX</b> de platos desde ' + eur(info.boxes[0].precio)) : '') + li('Pago al recoger: <b>efectivo o tarjeta</b>');
+    $('condLista').innerHTML = (dom
+      ? li('Pedido mínimo: <b>' + c0(info.minimo) + '</b> en Salou' + (info.zonas || []).map(function(z){ return ' · <b>' + c0(z.minimo) + '</b> en ' + esc(z.nombre); }).join(''))
+        + li('Envío <b>' + eur(info.envio) + '</b>, <b>gratis</b> desde ' + c0(info.envioGratis)) + li('Pedidos antes de las <b>16:00</b> y de las <b>23:00</b>') + li('Pagas al recibir, en <b>efectivo o con tarjeta</b>') + ((info.boxes || []).length ? li('Los BOX son solo para recoger') : '')
+      : (info.descRecoger > 0 ? li('<b>−' + info.descRecoger + ' %</b> en la carta' + (!info.boxDescuento && (info.boxes || []).length ? ' (los BOX ya tienen precio cerrado)' : '')) : '') + li('<b>Sin</b> pedido mínimo ni gastos de envío') + li('Pides antes de las <b>16:00</b> y de las <b>23:00</b>; recoges hasta las <b>16:30</b> y las <b>23:30</b>') + li('Pagas al recoger, en <b>efectivo o con tarjeta</b>'))
+      + li('Alcohol: solo mayores de 18 y antes de las ' + esc(info.alcoholHasta)) + li('De martes a domingo. <a href="/pedir/condiciones">Condiciones de venta</a>');
+    var tk = function(i, t, href, dos){ return '<' + (href ? 'a href="' + href + '"' : 'div') + ' class="tk' + (dos ? ' tk--2' : '') + '"><i>' + i + '</i><span>' + t + '</span></' + (href ? 'a' : 'div') + '>'; };
+    $('tks').innerHTML = dom ? tk('0 €', 'Envío gratis<br>desde ' + c0(info.envioGratis)) + tk('€', 'Pagas al recibir,<br>efectivo o tarjeta', '', 1)
+      : (info.descRecoger > 0 ? tk('%', info.descRecoger + ' % de descuento<br>por recogerlo') : '') + ((info.boxes || []).length ? tk('花', 'BOX desde ' + eur(info.boxes[0].precio) + '<br>solo para recoger', '#cbox', 1) : '');
+    var d = !dom && info.descRecoger > 0 ? info.descRecoger : 0;
+    document.querySelectorAll('.pr-l').forEach(function(e){ var p = +e.dataset.p; e.className = 'pr-l' + (d ? ' of' : ''); e.innerHTML = d ? '<b>' + eur(p - Math.round(p * d / 100)) + '</b><s>' + eur(p) + '</s><em>−' + d + ' %</em>' : '<b>' + eur(p) + '</b>'; });
   }
   function pintarBoxes(){
     if (!$('boxes')) return;
@@ -401,14 +433,17 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     pintarBoxes(); pintarReglas(zz);
     $('tot').innerHTML = '<span>Subtotal</span><b>' + eur(sub) + '</b>' + (desc ? '<span>Descuento por recoger (' + info.descRecoger + ' %' + (st.boxes.length && !info.boxDescuento ? ', no incluye los box' : '') + ')</span><b>−' + eur(desc) + '</b>' : '') + (st.tipo === 'domicilio' ? '<span>Envío</span><b>' + (env ? eur(env) : 'Gratis') + '</b>' : '') + '<span>Total</span><b class="gran">' + eur(sub - desc + env) + '</b>';
     var minimo = st.tipo === 'domicilio' ? minimoDom() : 0;
-    var msg = st.boxes.length && st.tipo !== 'recoger' ? 'Los BOX son solo para recoger en el local. Cambia a «Recoger en el local» o quítalos.' : sub < minimo ? 'Te faltan ' + eur(minimo - sub) + ' para el pedido mínimo ' + (zz ? 'en ' + zz.nombre : 'a domicilio') + ' (' + eur(minimo) + '). Para recoger no hay mínimo.'
+    var msg = st.boxes.length && st.tipo !== 'recoger' ? 'Los BOX son solo para recoger en el local. Cambia a «Para recoger» o quítalos.' : sub < minimo ? 'Te faltan ' + eur(minimo - sub) + ' para el pedido mínimo ' + (zz ? 'en ' + zz.nombre : 'a domicilio') + ' (' + eur(minimo) + '). Para recoger no hay mínimo.'
       : (st.tipo === 'domicilio' && env ? 'Añade ' + eur(info.envioGratis - sub) + ' más y el envío es gratis.' : '');
     $('falta').textContent = msg; $('falta').hidden = !msg; $('falta').style.color = sub < minimo || (st.boxes.length && st.tipo !== 'recoger') ? 'var(--rojo)' : 'var(--muted)';
     document.querySelectorAll('[data-pago]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.pago === st.pago); });
-    var resumen = !st.ent ? '<span>Elige cómo quieres tu pedido</span>'
-      : st.ent.tipo === 'domicilio' ? '<span class="entrega__t">' + ICO_MOTO + '<span><b>A domicilio</b> · ' + esc(st.ent.dir) + (st.ent.notas ? ', ' + esc(st.ent.notas) : '') + '<small>' + esc(lugarDe()) + ' · mínimo ' + eur(minimoDom()) + (minimoDom() >= info.envioGratis ? ' · envío gratis' : ' · envío ' + eur(info.envio) + ', gratis desde ' + eur(info.envioGratis)) + '</small></span></span>'
-      : '<span class="entrega__t">' + ICO_CAJA + '<span><b>Recoger en el local</b> · Carrer Major, 6<small>Salou' + (info.descRecoger > 0 ? ' · ' + info.descRecoger + ' % de descuento' : '') + ' · sin pedido mínimo ni gastos de envío</small></span></span>';
-    document.querySelectorAll('[data-entrega]').forEach(function(e){ e.innerHTML = resumen + '<button type="button" data-cambiar>' + (st.ent ? 'CAMBIAR' : 'ELEGIR') + '</button>'; });
+    var dom = st.tipo === 'domicilio', resumen = dom
+      ? '<span class="entrega__t">' + ICO_MOTO + '<span>' + (st.ent.dir ? '<b>' + esc(st.ent.dir) + '</b>' + (st.ent.notas ? ', ' + esc(st.ent.notas) : '') + '<small>' + esc(lugarDe()) + '</small>' : '<b>¿Dónde te lo llevamos?</b><small>Repartimos en Salou y Vilafortuny</small>') + '</span></span><button type="button" data-cambiar>' + (st.ent.dir ? 'CAMBIAR' : 'PONER DIRECCIÓN') + '</button>'
+      : '<span class="entrega__t">' + ICO_CAJA + '<span><b>Carrer Major, 6</b><small>Salou</small></span></span><a class="llegar" href="https://www.google.com/maps/dir/?api=1&destination=Hanaki+Carrer+Major+6+Salou" target="_blank" rel="noopener">CÓMO LLEGAR</a>';
+    document.querySelectorAll('[data-entrega]').forEach(function(e){ e.innerHTML = resumen; });
+    var bm = dom ? (sub < minimo ? 'Te faltan ' + eur(minimo - sub) + ' para el pedido mínimo' : env ? 'Añade ' + eur(info.envioGratis - sub) + ' y el envío es gratis' : 'Tienes el envío gratis') : desc ? 'Ahorras ' + eur(desc) + ' por recogerlo' : '';
+    if (!st.boxes.length) $('tst').hidden = true;
+    $('bMsg').textContent = bm; $('bMsg').hidden = !bm;
     $('cambioBox').hidden = st.pago !== 'efectivo'; $('tarjetaTxt').hidden = st.pago !== 'tarjeta';
     $('tarjetaTxt').textContent = st.tipo === 'domicilio' ? 'El repartidor lleva datáfono.' : 'Pagas con tarjeta al recoger.';
     var sel = $('hora'), prev = sel.value;
@@ -472,45 +507,73 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   $('direccion').addEventListener('blur', function(){ setTimeout(dirCerrar, 150); });
 
   // ---------- pantalla de entrada: domicilio o recoger ----------
-  var LOCAL = [41.07615774423118, 1.1331345239404276]; // Carrer Major, 6
   function verMapa(id, lat, lng){
     var d = 0.0022, f = $(id), u = 'https://www.openstreetmap.org/export/embed.html?bbox=' + (lng - d) + ',' + (lat - d * .7) + ',' + (lng + d) + ',' + (lat + d * .7) + '&layer=mapnik&marker=' + lat + ',' + lng;
     if (f.src !== u) f.src = u;
   }
   function okDom(){ $('entOkDom').disabled = !(st.dir && $('confirmaDir').checked); }
-  function paso(n){ ['entPaso1', 'entDom', 'entRec'].forEach(function(id){ $(id).hidden = id !== n; }); $('entrada').scrollTop = 0; if (n === 'entRec') verMapa('mapaLocal', LOCAL[0], LOCAL[1]); if (n === 'entDom') setTimeout(function(){ $('direccion').focus(); }, 50); }
-  function abrirEntrada(n){
-    $('hoja').hidden = true; $('entrada').hidden = false; document.body.style.overflow = 'hidden'; $('entCerrar').hidden = !st.ent;
-    if (st.ent && st.ent.tipo === 'domicilio') { $('direccion').value = st.ent.dir; st.dir = st.ent.dir; st.lat = st.ent.lat; st.lng = st.ent.lng; $('notas').value = st.ent.notas || ''; if (st.lat) { verMapa('mapa', st.lat, st.lng); $('mapaBox').hidden = false; } $('confirmaBox').hidden = false; $('confirmaDir').checked = true; dirMsg('✓ ' + st.ent.dir + ' · ' + lugarDe(), 'ok'); okDom(); }
-    paso(n || 'entPaso1');
+  var volverHoja = false, tstT;
+  function aviso(t){ $('tst').textContent = t; $('tst').hidden = false; clearTimeout(tstT); tstT = setTimeout(function(){ $('tst').hidden = true; }, 4000); }
+  function abrirEntrada(){
+    volverHoja = !$('hoja').hidden;
+    $('hoja').hidden = true; $('entrada').hidden = false; document.body.style.overflow = 'hidden'; $('entrada').scrollTop = 0;
+    if (st.ent.dir) { $('direccion').value = st.ent.dir; st.dir = st.ent.dir; st.lat = st.ent.lat; st.lng = st.ent.lng; $('notas').value = st.ent.notas || ''; if (st.lat) { verMapa('mapa', st.lat, st.lng); $('mapaBox').hidden = false; } $('confirmaBox').hidden = false; $('confirmaDir').checked = true; dirMsg('✓ ' + st.ent.dir + ' · ' + lugarDe(), 'ok'); okDom(); }
+    else setTimeout(function(){ $('direccion').focus(); }, 50);
   }
-  function cerrarEntrada(){ $('entrada').hidden = true; document.body.style.overflow = ''; }
+  function cerrarEntrada(){ $('entrada').hidden = true; document.body.style.overflow = ''; if (volverHoja) { $('hoja').hidden = false; document.body.style.overflow = 'hidden'; } }
   function guardarEntrega(ent){ st.ent = ent; st.tipo = ent.tipo; try { localStorage.setItem('hk-entrega', JSON.stringify(ent)); } catch (e) {} cerrarEntrada(); pintar(); }
+  // Entrega ⇄ recoger: cambia al momento las condiciones, los precios, el horario y los box; la dirección no se pierde
+  function ponerTipo(t){
+    if (t === st.tipo) return;
+    st.ent.tipo = st.tipo = t; err.hidden = true;
+    try { localStorage.setItem('hk-entrega', JSON.stringify(st.ent)); } catch (e) {}
+    pintar();
+    if (t === 'domicilio' && st.boxes.length) aviso('Los BOX son solo para recoger: quítalos del pedido para que te lo llevemos a casa.');
+  }
   document.addEventListener('click', function(e){
-    var m = e.target.closest('[data-modo]'); if (m) { e.preventDefault(); paso(m.dataset.modo === 'domicilio' ? 'entDom' : 'entRec'); return; }
-    if (e.target.closest('[data-atras]')) { paso('entPaso1'); return; }
+    var m = e.target.closest('[data-tipo]'); if (m) { e.preventDefault(); ponerTipo(m.dataset.tipo); if (m.tagName === 'A') cerrarEntrada(); return; }
+    if (e.target.closest('.bx [data-cambiar]')) return ponerTipo('recoger');
     if (e.target.closest('[data-cambiar]')) abrirEntrada();
   });
+
+  // ---------- buscador, índice y pestaña activa ----------
+  $('busca').addEventListener('input', function(){
+    var ps = llano(this.value.trim()).split(/\s+/).filter(Boolean), hay = 0;
+    document.body.classList.toggle('buscando', !!ps.length);
+    document.querySelectorAll('[data-sec]').forEach(function(sec){
+      var v = 0; sec.querySelectorAll('.it').forEach(function(a){ var si = ps.every(function(p){ return a.dataset.q.indexOf(p) >= 0; }); a.hidden = !si; if (si) v++; });
+      sec.hidden = !v; hay += v;
+    });
+    $('nadaBusca').hidden = hay > 0;
+    if (ps.length) { var y = $('carta').getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight; scrollTo(0, y); }
+    marcar();
+  });
+  function limpiarBusca(){ if ($('busca').value) { $('busca').value = ''; $('busca').dispatchEvent(new Event('input')); } }
+  $('cats').addEventListener('click', limpiarBusca);
+  $('verIndice').onclick = function(){ $('indiceL').innerHTML = [].map.call(document.querySelectorAll('#cats a:not([hidden])'), function(a){ return '<a href="' + a.getAttribute('href') + '">' + a.innerHTML + '</a>'; }).join(''); $('indice').hidden = false; };
+  $('indice').addEventListener('click', function(e){ var a = e.target.closest('a'); if (a) limpiarBusca(); if (a || e.target === $('indice') || e.target.closest('.cerrar')) $('indice').hidden = true; });
+  var mk = 0;
+  function marcar(){
+    mk = 0; var act = null;
+    document.querySelectorAll('#cats a').forEach(function(a){ var h = document.querySelector(a.getAttribute('href')); if (h && h.offsetParent && (!act || h.getBoundingClientRect().top < 150)) act = a; });
+    if (!act || act.classList.contains('on')) return;
+    document.querySelectorAll('#cats a').forEach(function(a){ a.classList.toggle('on', a === act); });
+    $('cats').scrollTo({ left: act.offsetLeft - 20, behavior: 'smooth' });
+  }
+  addEventListener('scroll', function(){ if (!mk) mk = requestAnimationFrame(marcar); }, { passive: true });
   $('confirmaDir').addEventListener('change', okDom);
   $('entOkDom').onclick = function(){ if (!st.dir || !$('confirmaDir').checked) return; guardarEntrega({ tipo: 'domicilio', dir: st.dir, lat: st.lat, lng: st.lng, notas: $('notas').value.trim() }); };
-  $('entOkRec').onclick = function(){ guardarEntrega({ tipo: 'recoger' }); };
-  $('entCerrar').onclick = cerrarEntrada;
-  // Desde la ventana de la portada: /pedir/?modo=domicilio | recoger
-  var modoQ = new URLSearchParams(location.search).get('modo');
-  if (modoQ === 'domicilio' && !(st.ent && st.ent.tipo === 'domicilio')) abrirEntrada('entDom');
-  else if (modoQ === 'recoger' && !(st.ent && st.ent.tipo === 'recoger')) abrirEntrada('entRec');
-  else if (!st.ent) abrirEntrada();
-
+    $('entCerrar').onclick = cerrarEntrada;
   $('f').addEventListener('submit', async function(e){
     e.preventDefault(); err.hidden = true;
     if (!subtotal()) return fallo('Tu pedido está vacío.');
-    if (st.boxes.length && st.tipo !== 'recoger') return fallo('Los BOX son solo para recoger en el local. Cambia a «Recoger en el local» o quítalos del pedido.');
+    if (st.boxes.length && st.tipo !== 'recoger') return fallo('Los BOX son solo para recoger en el local. Cambia a «Para recoger» o quítalos del pedido.');
     if (st.tipo === 'domicilio' && subtotal() < minimoDom()) return fallo('El pedido mínimo ' + (zonaDe() ? 'en ' + zonaDe().nombre : 'a domicilio') + ' es de ' + eur(minimoDom()) + '. Para recoger en el local no hay mínimo.');
     if ($('nombre').value.trim().length < 2) return fallo('Escribe tu nombre.');
     if ($('telefono').value.replace(/\D/g, '').length < 9) return fallo('Escribe tu móvil.');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) return fallo('Escribe un email válido.');
     if (st.tipo === 'domicilio') {
-      if (!st.ent || !st.ent.dir) { abrirEntrada('entDom'); return; }
+      if (!st.ent.dir) { abrirEntrada(); return; }
     }
     if (!$('mayorBox').hidden && !$('mayor18').checked) return fallo('Tu pedido lleva alcohol: confirma que eres mayor de 18 años.');
     if (!$('privacidad').checked) return fallo('Tienes que aceptar las condiciones de venta y la política de privacidad.');
