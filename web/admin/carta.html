@@ -40,6 +40,7 @@
 .fila{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .nom{flex:1 1 200px;min-width:0}
 .nom b{color:var(--txt-hi);font-size:16.5px;font-weight:600}
+.nom .num{display:inline-block;min-width:30px;margin-right:6px;font:700 18px/1 var(--num);font-style:normal;color:var(--rojo)}
 .nom small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .nom .pr{color:var(--txt-hi);font:900 21px/1 var(--disp);letter-spacing:.01em;margin-left:10px}
 .chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border:0;margin-left:8px;vertical-align:2px;white-space:nowrap}
@@ -74,7 +75,7 @@
   <section id="panel" hidden>
     <p class="intro">Los cambios salen en <a href="/carta" target="_blank" rel="noopener">hanakisalou.com/carta</a> en menos de un minuto. «Agotado hoy» se quita solo mañana.</p>
     <div class="seg"><button type="button" data-sec="p" aria-pressed="true">PLATOS</button><button type="button" data-sec="b" aria-pressed="false">BEBIDAS</button></div>
-    <input type="search" id="q" class="buscar" placeholder="Buscar plato o bebida" aria-label="Buscar plato o bebida">
+    <input type="search" id="q" class="buscar" placeholder="Buscar por número o nombre: 12, gyoza…" aria-label="Buscar plato o bebida por número o nombre">
     <div class="chips" id="chips"></div>
     <div class="resumen" id="resumen"></div>
     <div id="lista"></div>
@@ -103,7 +104,8 @@
   async function cargarBase(){
     var html = await (await fetch('/carta', { cache: 'no-store' })).text();
     var leer = function(k){ var m = html.match(new RegExp('static ' + k + ' = (.*);\\n')); return m ? JSON.parse(m[1]) : []; };
-    base.p = leer('CATS').map(function(c){ return { grupo: c.name, items: c.items.map(function(i){ return { clave: 'p|' + i[0], n: i[0], u: i[1] || '', pr: i[3] || '' }; }) }; });
+    var NUMS = leer('NUMS'), NUMN = leer('NUMN'); // número de cada plato (por posición en su sección o por nombre), como en /carta
+    base.p = leer('CATS').map(function(c, k){ return { grupo: c.name, items: c.items.map(function(i, j){ return { clave: 'p|' + i[0], n: i[0], u: i[1] || '', pr: i[3] || '', num: (NUMS[k] || [])[j] || NUMN[i[0]] || '' }; }) }; });
     base.b = leer('SHOW').map(function(g){ return { grupo: g[0], items: g[1].map(function(i){ return { clave: 'b|' + g[0] + '|' + i[0], n: i[0], u: null, pr: i[1] || '' }; }) }; });
   }
 
@@ -126,14 +128,20 @@
     $('chips').innerHTML = ['<button type="button" data-g="" aria-pressed="' + (!st.grupo) + '">' + T('Todo') + '</button>',
       '<button type="button" data-g="*" aria-pressed="' + (st.grupo === '*') + '">' + T('Con cambios') + '</button>']
       .concat(grupos.map(function(g){ return '<button type="button" data-g="' + esc(g.grupo) + '" aria-pressed="' + (st.grupo === g.grupo) + '">' + esc(g.grupo) + '</button>'; })).join('');
-    var q = st.q.trim().toLowerCase(), total = 0, nAgo = 0, nOcu = 0;
+    // un número busca el plato con ese número (y los que empiezan igual); las palabras, en el nombre sin importar tildes
+    var norm = function(x){ return String(x == null ? '' : x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    var q = norm(st.q).trim().replace(/^(n\s*[º°o.]?|#)\s*(?=\d)/, ''), qn = /^\d+[a-z]?$/.test(q), qw = q.split(/\s+/), total = 0, nAgo = 0, nOcu = 0;
     grupos.forEach(function(g){ g.items.forEach(function(it){ var v = ver(it); if (v.ago) nAgo++; if (v.ocu) nOcu++; }); });
     var html = grupos.filter(function(g){ return !st.grupo || st.grupo === '*' || st.grupo === g.grupo; }).map(function(g){
       var its = g.items.filter(function(it){
         var v = ver(it);
         if (st.grupo === '*' && !(v.ago || v.ocu || v.mod)) return false;
-        return !q || (it.n + ' ' + v.n + ' ' + (v.u || '')).toLowerCase().indexOf(q) >= 0;
+        if (!q) return true;
+        if (qn) return norm(it.num).indexOf(q) === 0;
+        var t = norm(it.num + ' ' + it.n + ' ' + v.n + ' ' + (v.u || ''));
+        return qw.every(function(w){ return t.indexOf(w) >= 0; });
       });
+      if (qn) its.sort(function(a, b){ return (norm(b.num) === q) - (norm(a.num) === q); });
       total += its.length;
       return its.length ? '<div class="grupo">' + esc(g.grupo).toUpperCase() + '<span>' + its.length + '</span></div>' + its.map(fila).join('') : '';
     }).join('');
@@ -143,7 +151,7 @@
 
   function fila(it){
     var v = ver(it), ab = st.abierto === it.clave, k = esc(it.clave);
-    var h = '<div class="it' + (v.ocu ? ' oculto' : '') + (v.ago ? ' ago' : '') + '" data-k="' + k + '"><div class="fila"><div class="nom"><b>' + esc(v.n) + '</b>' +
+    var h = '<div class="it' + (v.ocu ? ' oculto' : '') + (v.ago ? ' ago' : '') + '" data-k="' + k + '"><div class="fila"><div class="nom">' + (it.num ? '<i class="num">' + esc(it.num) + '</i>' : '') + '<b>' + esc(v.n) + '</b>' +
       (v.pr ? '<span class="pr">' + esc(v.pr) + ' €</span>' : '') +
       (v.ago ? '<span class="chip c-ago">' + T('AGOTADO HOY') + '</span>' : '') + (v.ocu ? '<span class="chip c-ocu">' + T('OCULTO') + '</span>' : '') + (v.mod ? '<span class="chip c-mod">' + T('EDITADO') + '</span>' : '') +
       (v.u ? '<small>' + esc(v.u) + '</small>' : '') + '</div>' +

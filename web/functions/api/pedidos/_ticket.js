@@ -31,6 +31,7 @@ export function ticketLineas(p, ancho = 48) {
   texto('HANAKI SALOU', { c: 1, n: 1 });
   texto(dom ? 'A DOMICILIO' : 'PARA RECOGER', { c: 1, g: 1, n: 1 });
   texto(`PEDIDO #${p.id}`, { c: 1, g: 1, n: 1 });
+  if (p.origen === 'telefono') texto('POR TELEFONO', { c: 1, n: 1 });
   L.push('-');
   texto((dom ? 'ENTREGA ' : 'RECOGIDA ') + (p.hora || 'YA'), { g: 1, n: 1 });
   if (!p.hora) texto('Lo antes posible', { n: 1 });

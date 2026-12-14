@@ -26,6 +26,23 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://hanakisalou.com/"},{"@type":"ListItem","position":2,"name":"Carta","item":"https://hanakisalou.com/carta"}]}</script>
 <script src="/site.js"></script>
 <script src="/estadisticas.js" defer></script>
+<style>
+/* buscador de la carta: por número (Nº 14) o por palabras */
+.cbus{position:relative;margin-top:clamp(24px,3vw,40px);scroll-margin-top:calc(var(--hdr) + 70px)}
+.cbus input{width:100%;height:58px;padding:0 52px 0 54px;border:1px solid var(--line);border-radius:99px;background:var(--ink2);color:var(--cream);font:500 17px var(--body);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .25s}
+.cbus input::placeholder{color:var(--mute)}
+.cbus input:focus{border-color:var(--cream)}
+.cbus input::-webkit-search-cancel-button{display:none}
+.cbus svg{position:absolute;left:21px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--mute);pointer-events:none}
+.cbus button{position:absolute;right:9px;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:var(--line);color:var(--cream);font-size:18px;line-height:1;cursor:pointer}
+.cbus button[hidden]{display:none}
+.cbus__r{margin:12px 4px 0;font:500 12px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cbus__r:empty{display:none}
+.cbus__r b{color:var(--cream);font-weight:600}
+.cbus__nada{padding:40px 0;color:var(--mute);font-size:17px;line-height:1.5}
+.catbar__bus{flex:none;display:inline-grid;place-items:center;width:38px;height:34px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--cream);cursor:pointer}
+.catbar__bus svg{width:16px;height:16px}
+</style>
 </head>
 <body class="pg pg--carta" data-cab-fija>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -132,6 +149,8 @@
     <a class="link" href="/reservas/">Reservar mesa <svg><use href="#arrow"/></svg></a>
   </aside>
   <div class="carta__cuerpo">
+    <div class="cbus" id="cbus" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cq" type="search" placeholder="Busca por número o nombre: 12, gyoza, salmón…" aria-label="Buscar en la carta por número o nombre" autocomplete="off" enterkeyhint="search"><button type="button" id="cqX" aria-label="Borrar búsqueda" hidden>✕</button></div>
+    <p class="cbus__r" id="cqR" aria-live="polite"></p>
     <details class="alg" id="alg">
       <summary><span class="alg__t">Alérgenos</span><span class="alg__s">Consulta a nuestro personal ante cualquier alergia o intolerancia.</span><i aria-hidden="true"></i></summary>
       <ul class="alg__l" id="algL"></ul>
@@ -217,6 +236,10 @@ class Carta {
   const C = Carta, $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const st = { menu: false, ov: {}, tab: 0 }; // Salou: sin menú del día
+  // Buscador: «14», «nº 14» o «#14» = plato número 14; palabras = nombre o descripción (sin importar tildes)
+  const norm = (x) => String(x == null ? '' : x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const busq = () => { const q = norm(st.q || '').trim().replace(/^(n\s*[º°o.]?|#)\s*(?=\d)/, ''); return !q ? null : /^\d+[a-z]?$/.test(q) ? { num: q } : { w: q.split(/\s+/) }; };
+  const casa = (b, num, texto) => !b || (b.num ? norm(num) === b.num : b.w.every((p) => norm(texto).includes(p)));
   const ic = (k) => `<img src="/assets/alergenos/${C.ALC[k]}.png" alt="${esc(C.ALK[k])}" title="${esc(C.ALK[k])}" loading="lazy" width="24" height="24">`;
 
   $('algL').innerHTML = Object.keys(C.ALK).map((k, i) => `<li>${ic(k)}<span>${i + 1}. ${esc(C.ALK[k])}</span></li>`).join('');
@@ -227,6 +250,7 @@ class Carta {
     if (o.oculto) return '';
     const nv = o.nombre || n; if (o.desc != null) u = o.desc; if (o.precio != null) pr = o.precio;
     const no = (C.NUMS[i] || [])[j], num = no || C.NUMN[n] || '';
+    if (!casa(st.b, num, nv + ' ' + n + ' ' + (u || '') + ' ' + c.name)) return '';
     const ak = no ? C.AL[no] : C.ALN[n];
     const pk = it[4] || C.PH[no];
     const ph = pk ? '/assets/platos/' + pk + (/postres/.test(pk) ? '.png' : '.jpg') : '';
@@ -247,9 +271,11 @@ class Carta {
 
   let secs = [];
   function pintar() {
+    st.b = busq(); let tot = 0;
     const cats = C.CATS.map((c, i) => ({ c, i })).filter((x) => !st.menu || C.MENU_STEPS[x.c.name]);
     let html = cats.map(({ c, i }, k) => {
       const its = c.items.map(plato(c, i)).filter(Boolean);
+      tot += its.length; if (st.b && !its.length) return '';
       return `<section class="cat" id="cat-${i}">
         ${st.menu ? `<p class="cat__paso">${esc(C.MENU_STEPS[c.name])}</p>` : ''}
         <header class="cat__h"><em>${String(k + 1).padStart(2, '0')}</em><h2>${esc(c.name)}</h2><span>${its.length} platos</span></header>
@@ -263,18 +289,27 @@ class Carta {
         ${C.SHOW.map(([t, its]) => {
           const b = its.map(([n, p, f]) => {
             const o = st.ov['b|' + t + '|' + n] || {}; if (o.oculto) return '';
+            if (st.b && (st.b.num || !casa(st.b, '', (o.nombre || n) + ' ' + n + ' ' + t))) return '';
             const pp = o.precio || p;
             return `<li class="${o.agotado ? 'is-ago' : ''}"><div class="beb__img"><img src="/assets/bebidas/${esc(f)}${/\.\w+$/.test(f) ? '' : '.png'}" alt="" loading="lazy" onerror="this.parentNode.classList.add('sin')"></div><span>${esc(o.nombre || n)}</span><b>${o.agotado ? 'Agotado hoy' : esc(pp) + ' €'}</b></li>`;
           }).join('');
+          if (b) tot += (b.match(/<li/g) || []).length;
           return b ? `<div class="beb"><h3>${esc(t)}</h3><ul>${b}</ul></div>` : '';
         }).join('')}
       </section>`;
+      if (st.b && !/<li/.test(html.slice(html.lastIndexOf('<section class="cat" id="bebidas">')))) html = html.slice(0, html.lastIndexOf('<section class="cat" id="bebidas">'));
       nav.push(['#bebidas', 'Bebidas', '']);
     }
+    if (st.b && !tot) html = `<p class="cbus__nada">${st.b.num ? `No hay ningún plato con el Nº ${esc(st.b.num)}.` : `No hay nada con «${esc(st.q.trim())}». Prueba con otra palabra o con el número del plato.`}</p>`;
+    $('cqR').innerHTML = st.b ? (tot ? `<b>${tot}</b> ${tot === 1 ? 'resultado' : 'resultados'} para «${esc(st.q.trim())}»` : '') : '';
+    $('cqX').hidden = !st.q;
+    $('alg').hidden = !!st.b; // al buscar, los resultados justo debajo del buscador
     $('secciones').innerHTML = html;
+    for (let k = nav.length - 1; k >= 0; k--) if (!html.includes(`id="${nav[k][0].slice(1)}"`)) nav.splice(k, 1);
     const enlaces = (cls) => nav.map(([h, t, n], k) => `<a href="${h}" data-k="${k}">${esc(t)}${n !== '' ? `<sup>${n}</sup>` : ''}</a>`).join('');
     $('catbarIn').innerHTML = enlaces(); $('catlado').innerHTML = enlaces();
     secs = nav.map(([h]) => document.querySelector(h));
+    $('catbarIn').insertAdjacentHTML('afterbegin', '<button type="button" class="catbar__bus" id="cqIr" aria-label="Buscar en la carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>');
     $('menubox').hidden = !st.menu;
     document.querySelectorAll('#menu-del-dia button').forEach((b) => { const on = (b.dataset.modo === 'menu') === st.menu; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     $('menu-del-dia').dataset.on = st.menu ? 'menu' : 'carta';
@@ -288,6 +323,11 @@ class Carta {
     if (a) box.scrollTo({ left: a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
   }
   addEventListener('scroll', espia, { passive: true });
+  let cqT;
+  $('cq').addEventListener('input', () => { clearTimeout(cqT); cqT = setTimeout(() => { st.q = $('cq').value; pintar(); }, 120); });
+  $('cq').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('cq').blur(); } if (e.key === 'Escape') { $('cq').value = ''; st.q = ''; pintar(); } });
+  $('cqX').addEventListener('click', () => { $('cq').value = ''; st.q = ''; pintar(); $('cq').focus(); });
+  $('catbarIn').addEventListener('click', (e) => { if (!e.target.closest('#cqIr')) return; $('cbus').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('cq').focus({ preventScroll: true }), 350); });
   $('menu-del-dia').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     st.menu = b.dataset.modo === 'menu';

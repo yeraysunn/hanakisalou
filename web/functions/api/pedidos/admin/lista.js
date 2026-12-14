@@ -1,6 +1,6 @@
 // GET /api/pedidos/admin/lista?fecha=YYYY-MM-DD — pedidos del día + ajustes (el panel lo consulta cada pocos segundos)
 import { cookieSesion } from '../../fidelidad/_lib.js';
-import { json, db, handle, tablas, ajustes, horario, hoyMadrid, itemsDe, CATALOGO } from '../_pedidos.js';
+import { json, db, handle, tablas, ajustes, horario, hoyMadrid, itemsDe, CATALOGO, CATEGORIAS, MINIMO, ENVIO, ENVIO_GRATIS, DESCUENTO_RECOGER } from '../_pedidos.js';
 
 export const onRequestGet = handle(async ({ request, env }) => {
   const DB = db(env); await tablas(DB);
@@ -15,6 +15,7 @@ export const onRequestGet = handle(async ({ request, env }) => {
     fecha, ajustes: aj, horario: horario(aj, 'recoger'),
     impresora: { configurada: String(env.IMPRESORA_KEY || '').trim().length >= 12, segundos: visto ? visto.seg : null },
     pedidos: results.map(({ tg, ip, token, ...p }) => ({ ...p, items: itemsDe(p) })),
-    carta: CATALOGO.map(({ id, num, nombre, cat }) => ({ id, num, nombre, cat })),
+    carta: CATALOGO.map(({ id, num, nombre, cat, precio, alcohol }) => ({ id, num, nombre, cat, precio, ...(alcohol ? { alcohol: 1 } : {}) })),
+    categorias: CATEGORIAS, reglas: { minimo: MINIMO, envio: ENVIO, envioGratis: ENVIO_GRATIS, descuento: DESCUENTO_RECOGER }, // para «Pedido por teléfono»
   }, 200, { 'set-cookie': await cookieSesion(env) });
 });

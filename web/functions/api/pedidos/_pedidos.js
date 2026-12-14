@@ -43,7 +43,7 @@ export function zonaDe(muniCode, lat, lng) {
 }
 // «Salou» · «Vilafortuny (Cambrils)» · «Capellans y Cap Salou (Salou)»: para Telegram, el ticket, el email y el panel
 export const lugarDe = (z) => (!z || z.id === 'salou' ? 'Salou' : `${z.nombre} (${z.ciudad})`);
-// BOX para recoger (folleto de Salou, 3-12-2026): X platos cualquiera de la carta + hasta Y bebidas a precio cerrado. Solo para recoger.
+// BOX para recoger (folleto de Salou, 3-12-2026): X platos cualquiera de la carta + Y bebidas (obligatorias: hay que elegirlas todas) a precio cerrado. Solo para recoger.
 // Los platos son cualquier producto que no sea bebida; las bebidas, las de «Bebidas» (sin alcohol).
 export const BOXES = [
   { id: 'box1', nombre: 'Box 1', platos: 3, bebidas: 0, precio: 1495 },
@@ -120,7 +120,7 @@ export async function tablas(DB) {
   ]);
   // columnas añadidas después de crear la tabla
   const cols = new Set((await DB.prepare('PRAGMA table_info(pedidos)').all()).results.map((c) => c.name));
-  for (const [c, t] of [['email', 'TEXT'], ['previos', 'INTEGER'], ['prueba', 'INTEGER NOT NULL DEFAULT 0'], ['lat', 'REAL'], ['lng', 'REAL'], ['ticket', 'TEXT'], ['descuento', 'INTEGER NOT NULL DEFAULT 0'], ['lugar', 'TEXT']]) {
+  for (const [c, t] of [['email', 'TEXT'], ['previos', 'INTEGER'], ['prueba', 'INTEGER NOT NULL DEFAULT 0'], ['lat', 'REAL'], ['lng', 'REAL'], ['ticket', 'TEXT'], ['descuento', 'INTEGER NOT NULL DEFAULT 0'], ['lugar', 'TEXT'], ['origen', 'TEXT']]) {
     if (cols.has(c)) continue;
     try {
       await DB.prepare(`ALTER TABLE pedidos ADD COLUMN ${c} ${t}`).run();
@@ -304,7 +304,7 @@ export function calcular(lineas, tipo, aj, zona, boxes) {
     if (!B) throw new HttpError(400, 'Ese box no existe. Recarga la página.');
     const platos = Array.isArray(b.platos) ? b.platos.slice(0, 40) : [], bebidas = Array.isArray(b.bebidas) ? b.bebidas.slice(0, 10) : [];
     if (platos.length !== B.platos) throw new HttpError(400, `${B.nombre}: elige ${B.platos} platos (llevas ${platos.length}).`);
-    if (bebidas.length > B.bebidas) throw new HttpError(400, `${B.nombre}: como máximo ${B.bebidas} bebida${B.bebidas === 1 ? '' : 's'}.`);
+    if (bebidas.length !== B.bebidas) throw new HttpError(400, `${B.nombre}: elige ${B.bebidas} bebida${B.bebidas === 1 ? '' : 's'} (llevas ${bebidas.length}).`);
     const detalle = juntar(platos, esPlatoBox);
     if (bebidas.length) detalle.push(...juntar(bebidas, esBebidaBox));
     items.push({ id: B.id, num: '', nombre: `${B.nombre.toUpperCase()} · ${B.platos} platos${B.bebidas ? ` + ${bebidas.length} bebida${bebidas.length === 1 ? '' : 's'}` : ''}`, precio: B.precio, uds: 1, box: 1, detalle });
@@ -338,7 +338,7 @@ const TITULO = { domicilio: '🛵 <b>PEDIDO A DOMICILIO</b>', recoger: '🥡 <b>
 const PIE = { aceptado: '✅ <b>ACEPTADO</b>', en_camino: '🛵 <b>EN CAMINO</b>', entregado: '✔️ <b>ENTREGADO</b>', rechazado: '❌ <b>RECHAZADO</b>', cancelado: '🚫 <b>CANCELADO</b>' };
 
 export function textoTelegram(p) {
-  let t = `${p.prueba ? '🧪 <b>PRUEBA · NO PREPARAR</b>\n' : ''}${TITULO[p.tipo]} · Nº ${p.id}\n\n`;
+  let t = `${p.prueba ? '🧪 <b>PRUEBA · NO PREPARAR</b>\n' : ''}${p.origen === 'telefono' ? '📞 <b>POR TELÉFONO</b> · lo apuntó el local\n' : ''}${TITULO[p.tipo]} · Nº ${p.id}\n\n`;
   t += `🕐 <b>${esc(p.hora ? 'Para las ' + p.hora : 'Lo antes posible')}</b>\n`;
   t += `👤 ${esc(p.nombre)} · 📞 ${esc(telBonito(p.telefono))}\n`;
   if (p.email) t += `📧 ${esc(p.email)}\n`;
