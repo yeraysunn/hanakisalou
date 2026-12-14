@@ -159,6 +159,7 @@ body.buscando #cdestSec,body.buscando #secBox{display:none}
 .bxr .mas button[disabled]{opacity:.3;cursor:default}
 .bxc{position:sticky;top:-20px;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;font-size:13.5px;color:var(--txt-hi)}
 .bxc b{color:var(--rojo)}.bxc b.ok{color:#5FB37A}
+.bxbeb{margin:2px 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--rojo);color:var(--txt-hi);font-size:14px;line-height:1.4}
 .bxfalta{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--rojo);color:#fff;font-weight:600;font-size:14.5px}
 .bxfalta.sacude{animation:bxsacude .45s}
 @keyframes bxsacude{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -378,13 +379,13 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     var B = boxPorId[id]; if (!B) return;
     bx = { B: B, platos: {}, bebidas: {} };
     $('bxTit').textContent = B.nombre;
-    $('bxSub').textContent = 'Elige ' + B.platos + ' platos de la carta' + (B.bebidas ? ' y ' + B.bebidas + ' bebida' + (B.bebidas === 1 ? '' : 's') : '') + ' · ' + eur(B.precio) + ' · solo para recoger. Puedes repetir platos.';
+    $('bxSub').textContent = 'Elige ' + B.platos + ' platos de la carta' + (B.bebidas ? ' y ' + B.bebidas + ' bebida' + (B.bebidas === 1 ? '' : 's') + ' (obligatoria' + (B.bebidas === 1 ? '' : 's') + ')' : '') + ' · ' + eur(B.precio) + ' · solo para recoger. Puedes repetir platos.';
     var fila = function(x, t){ return '<div class="bxr"><span>' + (x.num ? '<em>Nº ' + esc(x.num) + '</em>' : '') + esc(x.nombre) + (x.desc ? ' <em>' + esc(x.desc) + '</em>' : '') + '</span><div class="mas" data-bx="' + t + '" data-bid="' + esc(x.id) + '"></div></div>'; };
     var html = info.categorias.filter(function(c){ return c !== 'Bebidas'; }).map(function(c){
       var xs = info.carta.filter(function(x){ return x.cat === c && !x.alcohol && !x.agotado; });
       return xs.length ? '<h5>' + esc(c) + '</h5>' + xs.map(function(x){ return fila(x, 'p'); }).join('') : '';
     }).join('');
-    if (B.bebidas) html += '<h5 id="bxBeb">Bebidas · elige ' + B.bebidas + '</h5><p class="bxfalta" id="bxFalta" role="alert" hidden></p>' + info.carta.filter(function(x){ return x.cat === 'Bebidas' && !x.alcohol && !x.sinBox && !x.agotado; }).map(function(x){ return fila(x, 'b'); }).join('');
+    if (B.bebidas) html += '<h5 id="bxBeb">Bebidas · elige ' + B.bebidas + '</h5><p class="bxbeb">' + (B.bebidas === 1 ? 'La bebida va incluida en el box y es obligatoria: elige 1 para poder añadirlo.' : 'Las bebidas van incluidas en el box y son obligatorias: elige ' + B.bebidas + ' para poder añadirlo.') + '</p><p class="bxfalta" id="bxFalta" role="alert" hidden></p>' + info.carta.filter(function(x){ return x.cat === 'Bebidas' && !x.alcohol && !x.sinBox && !x.agotado; }).map(function(x){ return fila(x, 'b'); }).join('');
     $('bxLista').innerHTML = html;
     pintarBox(); $('boxHoja').hidden = false; $('boxHoja').querySelector('.hoja__in').scrollTop = 0; document.body.style.overflow = 'hidden';
   }
