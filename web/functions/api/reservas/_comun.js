@@ -173,7 +173,7 @@ export function emailReserva(r, tipo, base) {
     <div style="font-family:Georgia,serif;font-size:22px;letter-spacing:.3em;color:#F2EEE8">HANAKI</div>
     <div style="font-size:11px;letter-spacing:.26em;color:#C9A45C;margin-top:4px">RESERVAS</div>
     <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#F2EEE8;margin:28px 0 10px">${titulo}</h1>
-    <p style="font-size:15px;line-height:1.6;margin:0 0 20px">Hola ${escapar(r.nombre)}, ${introFinal}</p>
+    <p style="font-size:15px;line-height:1.6;margin:0 0 20px">Hola ${escapar(r.nombre)}, ${introFinal.replace(/^([¡¿]?)(\p{Lu})/u, (_, a, b) => a + b.toLowerCase())}</p>
     <table style="width:100%;border-collapse:collapse;font-size:15px;color:#F2EEE8;background:#141414;border:1px solid #6b5a3a">
       <tr><td style="padding:12px 16px;color:#C9A45C;width:90px">Día</td><td style="padding:12px 16px">${fechaLarga(r.fecha)}</td></tr>
       <tr><td style="padding:12px 16px;color:#C9A45C;border-top:1px solid #2a2a2a">Hora</td><td style="padding:12px 16px;border-top:1px solid #2a2a2a">${r.hora}</td></tr>
