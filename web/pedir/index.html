@@ -159,6 +159,9 @@ body.buscando #cdestSec,body.buscando #secBox{display:none}
 .bxr .mas button[disabled]{opacity:.3;cursor:default}
 .bxc{position:sticky;top:-20px;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--linea);display:flex;gap:14px;font-size:13.5px;color:var(--txt-hi)}
 .bxc b{color:var(--rojo)}.bxc b.ok{color:#5FB37A}
+.bxfalta{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--rojo);color:#fff;font-weight:600;font-size:14.5px}
+.bxfalta.sacude{animation:bxsacude .45s}
+@keyframes bxsacude{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .bxc button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.bxc button span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--linea)}
 .bxpie{position:sticky;bottom:calc(-30px - env(safe-area-inset-bottom));background:var(--bg);padding:12px 0 4px}
 .lin small.det{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:3px}
@@ -381,7 +384,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       var xs = info.carta.filter(function(x){ return x.cat === c && !x.alcohol && !x.agotado; });
       return xs.length ? '<h5>' + esc(c) + '</h5>' + xs.map(function(x){ return fila(x, 'p'); }).join('') : '';
     }).join('');
-    if (B.bebidas) html += '<h5 id="bxBeb">Bebidas · elige ' + B.bebidas + '</h5>' + info.carta.filter(function(x){ return x.cat === 'Bebidas' && !x.alcohol && !x.sinBox && !x.agotado; }).map(function(x){ return fila(x, 'b'); }).join('');
+    if (B.bebidas) html += '<h5 id="bxBeb">Bebidas · elige ' + B.bebidas + '</h5><p class="bxfalta" id="bxFalta" role="alert" hidden></p>' + info.carta.filter(function(x){ return x.cat === 'Bebidas' && !x.alcohol && !x.sinBox && !x.agotado; }).map(function(x){ return fila(x, 'b'); }).join('');
     $('bxLista').innerHTML = html;
     pintarBox(); $('boxHoja').hidden = false; $('boxHoja').querySelector('.hoja__in').scrollTop = 0; document.body.style.overflow = 'hidden';
   }
@@ -395,9 +398,10 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     });
     // las bebidas del box son obligatorias: no se puede añadir sin elegirlas todas
     var fb = B.bebidas - nb;
+    if (fb <= 0 && $('bxFalta')) $('bxFalta').hidden = true;
     // con los platos completos y bebidas pendientes, el botón lleva a las bebidas
     $('bxOk').disabled = np !== B.platos;
-    $('bxOk').textContent = np !== B.platos ? 'TE FALTAN ' + (B.platos - np) + ' PLATO' + (B.platos - np === 1 ? '' : 'S') : fb ? 'ELIGE ' + (fb === 1 ? '1 BEBIDA' : fb + ' BEBIDAS') + ' ↓' : 'AÑADIR ' + B.nombre.toUpperCase() + ' · ' + eur(B.precio);
+    $('bxOk').textContent = np !== B.platos ? 'TE FALTAN ' + (B.platos - np) + ' PLATO' + (B.platos - np === 1 ? '' : 'S') : fb ? (fb === 1 ? 'FALTA PEDIR LA BEBIDA ↓' : 'FALTAN ' + fb + ' BEBIDAS ↓') : 'AÑADIR ' + B.nombre.toUpperCase() + ' · ' + eur(B.precio);
   }
   // Baja (o sube) dentro de la hoja del box hasta las bebidas o los platos, sin quedar tapado por el contador
   function irBox(donde){
@@ -418,7 +422,13 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
     if (m.dataset.bx === 'p' && +b.dataset.d > 0 && suma(bx.platos) === bx.B.platos && suma(bx.bebidas) < bx.B.bebidas) irBox('b');
   });
   $('bxOk').onclick = function(){
-    if (bx && suma(bx.platos) === bx.B.platos && suma(bx.bebidas) < bx.B.bebidas) return irBox('b');
+    if (bx && suma(bx.platos) === bx.B.platos && suma(bx.bebidas) < bx.B.bebidas) {
+      // Al darle a añadir sin bebida: aviso «Falta pedir la bebida» y baja a las bebidas
+      var n = bx.B.bebidas - suma(bx.bebidas), a = $('bxFalta');
+      a.textContent = n === 1 ? '⚠ Falta pedir la bebida: elige 1 de la lista.' : '⚠ Faltan ' + n + ' bebidas por pedir: elígelas de la lista.';
+      a.hidden = false; a.classList.remove('sacude'); void a.offsetWidth; a.classList.add('sacude');
+      return irBox('b');
+    }
     if (!bx || suma(bx.platos) !== bx.B.platos || suma(bx.bebidas) !== bx.B.bebidas) return;
     var lista = function(o){ var r = []; Object.keys(o).forEach(function(k){ for (var i = 0; i < o[k]; i++) r.push(k); }); return r; };
     st.boxes.push({ box: bx.B.id, platos: lista(bx.platos), bebidas: lista(bx.bebidas) }); guardar(); cerrarBox(); pintar();
