@@ -120,6 +120,24 @@ export function fechaLarga(f) {
   const dt = new Date(Date.UTC(y, m - 1, d));
   return `${DIAS[dt.getUTCDay()]} ${d} de ${MESES[m - 1]}`;
 }
+// Días que el restaurante no abre (lunes y cierres puntuales): nadie revisa las reservas hasta el siguiente día abierto.
+// Yeray, 14-12-2026: si alguien reserva un día que estamos cerrados, decirle que le responderemos el siguiente día que abrimos.
+export function siguienteDiaAbierto(f) {
+  const [y, m, d] = f.split('-').map(Number);
+  for (let i = 1; i <= 14; i++) {
+    const s = new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10);
+    if (!diaCerrado(s)) return s;
+  }
+  return null;
+}
+// Texto del aviso si HOY estamos cerrados; si hoy abrimos, null
+export function avisoCerradoHoy() {
+  const hoy = hoyMadrid();
+  if (!diaCerrado(hoy)) return null;
+  const sig = siguienteDiaAbierto(hoy);
+  const dia = fechaLarga(hoy).split(' ')[0];
+  return `Hoy ${dia} el restaurante está cerrado, así que te responderemos el ${sig ? fechaLarga(sig) : 'próximo día que abramos'}.`;
+}
 export function personasTexto(r) {
   const p = [`${r.adultos} adulto${r.adultos === 1 ? '' : 's'}`];
   if (r.ninos) p.push(`${r.ninos} niño${r.ninos === 1 ? '' : 's'}`);
@@ -142,6 +160,9 @@ export function emailReserva(r, tipo, base) {
     cancelada_cliente: 'Tu reserva ha quedado cancelada. Gracias por avisarnos: así liberamos la mesa. ¡Esperamos verte pronto!',
     modificada: 'Estos son los nuevos datos. Te avisaremos por email en cuanto el restaurante confirme el cambio.',
   }[tipo];
+  // Hoy cerrado: el cliente sabe que la confirmación llegará el siguiente día que abrimos
+  const cerrado = ['recibida', 'modificada'].includes(tipo) ? avisoCerradoHoy() : null;
+  const introFinal = cerrado ? intro + ' ' + cerrado : intro;
   const conEnlace = base && r.token && ['recibida', 'confirmada', 'modificada'].includes(tipo);
   const enlace = conEnlace ? `${base}/reservas/mi-reserva?t=${r.token}` : '';
   const boton = conEnlace ? `
@@ -152,7 +173,7 @@ export function emailReserva(r, tipo, base) {
     <div style="font-family:Georgia,serif;font-size:22px;letter-spacing:.3em;color:#F2EEE8">HANAKI</div>
     <div style="font-size:11px;letter-spacing:.26em;color:#C9A45C;margin-top:4px">RESERVAS</div>
     <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#F2EEE8;margin:28px 0 10px">${titulo}</h1>
-    <p style="font-size:15px;line-height:1.6;margin:0 0 20px">Hola ${escapar(r.nombre)}, ${intro}</p>
+    <p style="font-size:15px;line-height:1.6;margin:0 0 20px">Hola ${escapar(r.nombre)}, ${introFinal}</p>
     <table style="width:100%;border-collapse:collapse;font-size:15px;color:#F2EEE8;background:#141414;border:1px solid #6b5a3a">
       <tr><td style="padding:12px 16px;color:#C9A45C;width:90px">Día</td><td style="padding:12px 16px">${fechaLarga(r.fecha)}</td></tr>
       <tr><td style="padding:12px 16px;color:#C9A45C;border-top:1px solid #2a2a2a">Hora</td><td style="padding:12px 16px;border-top:1px solid #2a2a2a">${r.hora}</td></tr>
@@ -160,7 +181,7 @@ export function emailReserva(r, tipo, base) {
     </table>${boton}
     <p style="font-size:13px;line-height:1.6;margin:22px 0 0">Hanaki Salou · Carrer Major, 6 · 43840 Salou<br>Teléfono: 613 261 135</p>
   </div></body></html>`;
-  const texto = `${titulo}. ${fechaLarga(r.fecha)} a las ${r.hora}, ${personasTexto(r)}.${enlace ? ' Cambiar o cancelar: ' + enlace : ''} Hanaki Salou, Carrer Major 6. Tel. 613 261 135`;
+  const texto = `${titulo}. ${cerrado ? cerrado + ' ' : ''}${fechaLarga(r.fecha)} a las ${r.hora}, ${personasTexto(r)}.${enlace ? ' Cambiar o cancelar: ' + enlace : ''} Hanaki Salou, Carrer Major 6. Tel. 613 261 135`;
   return { asunto: `${titulo} · ${fechaLarga(r.fecha)}, ${r.hora}`, html, texto };
 }
 

@@ -1,5 +1,5 @@
 // POST /api/reservas/crear — reserva desde la web
-import { json, db, handle, body, HttpError, normalizarTelefono, enviarEmail, tabla, hoyMadrid, emailReserva, validarDatos, nuevoToken } from './_comun.js';
+import { json, db, handle, body, HttpError, normalizarTelefono, enviarEmail, tabla, hoyMadrid, emailReserva, validarDatos, nuevoToken, avisoCerradoHoy } from './_comun.js';
 import { notificarTelegram } from './_telegram.js';
 import { limitar, comprobarTurnstile } from '../_seguridad.js';
 
@@ -37,5 +37,5 @@ export const onRequestPost = handle(async (ctx) => {
       await enviarEmail(env, { para: email, asunto: m.asunto, html: m.html, texto: m.texto, de: 'Hanaki Salou <reservas@hanakisalou.com>', idem: `hanaki-reserva-${r.id}-recibida` });
     } catch (e) { console.error('email reserva', e); } // la reserva queda guardada aunque falle el email
   }
-  return json({ ok: true, reserva: { id: r.id, fecha: r.fecha, hora: r.hora, estado: r.estado, token: r.token } }, 201);
+  return json({ ok: true, aviso: avisoCerradoHoy(), reserva: { id: r.id, fecha: r.fecha, hora: r.hora, estado: r.estado, token: r.token } }, 201);
 });
