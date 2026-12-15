@@ -70,7 +70,7 @@ export async function validarDatos(DB, d, antes = null) {
   if (!TODAS_HORAS.includes(hora) && !(HORAS_EXTRA[fecha] || []).includes(hora) && !misma) throw new HttpError(400, 'Elige una hora.');
   if (fecha === hoy && hora <= horaMadrid()) throw new HttpError(400, 'Esa hora ya ha pasado. Elige otra.');
   if (diaCerrado(fecha)) throw new HttpError(400, CERRADO_EXTRA.includes(fecha) ? 'Ese día estamos cerrados. Elige otro día.' : 'Los lunes estamos cerrados. Elige otro día.');
-  if (COMPLETO.includes(fecha) && !misma) throw new HttpError(409, 'Por falta de disponibilidad, ese día no se puede reservar online. Llámanos al 613 261 135 para saber si hay sitio.');
+  if (COMPLETO.includes(fecha) && HORAS.noche.includes(hora) && !misma) throw new HttpError(409, 'Por falta de disponibilidad, esa noche no se puede reservar online. Llámanos al 613 261 135 para saber si hay sitio.');
   if (!misma && (await horasCerradas(DB, fecha)).includes(hora)) throw new HttpError(409, 'Esa hora ya no está disponible. Elige otra o llámanos al 613 261 135.');
   if (adultos + ninos < 1) throw new HttpError(400, 'Indica cuántas personas venís.');
   if (adultos + ninos + bebes > MAX_PERSONAS) throw new HttpError(400, `Para más de ${MAX_PERSONAS} personas llámanos al 613 261 135.`);
@@ -99,13 +99,15 @@ export const DIAS_CERRADOS = [1]; // 0 = domingo, 1 = lunes …
 // Cambios puntuales de horario (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
 export const ABIERTO_EXTRA = ['2026-12-07'];
 export const CERRADO_EXTRA = ['2026-12-09'];
-// Días completos (Yeray, 15-12-2026): el 31-12 ya está lleno; la web no deja reservar y pide que llamen al local
+// Noches sin disponibilidad (Yeray, 15-12-2026): el 31-12 por la noche no se reserva online; el mediodía sigue abierto
 export const COMPLETO = ['2026-12-31'];
 export const diaCerrado = (fecha) => CERRADO_EXTRA.includes(fecha) || (!ABIERTO_EXTRA.includes(fecha) && DIAS_CERRADOS.includes(new Date(fecha + 'T12:00:00Z').getUTCDay()));
 export async function horasCerradas(DB, fecha) {
-  if (diaCerrado(fecha) || COMPLETO.includes(fecha)) return [...TODAS_HORAS, ...(HORAS_EXTRA[fecha] || [])];
+  if (diaCerrado(fecha)) return [...TODAS_HORAS, ...(HORAS_EXTRA[fecha] || [])];
   const r = await DB.prepare('SELECT hora FROM reservas_cierres WHERE fecha = ? ORDER BY hora').bind(fecha).all();
-  return r.results.map((x) => x.hora);
+  const lista = r.results.map((x) => x.hora);
+  if (COMPLETO.includes(fecha)) return [...new Set([...lista, ...HORAS.noche])].sort();
+  return lista;
 }
 
 // Fecha de hoy en España (YYYY-MM-DD)
