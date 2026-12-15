@@ -70,7 +70,7 @@ export async function validarDatos(DB, d, antes = null) {
   if (!TODAS_HORAS.includes(hora) && !(HORAS_EXTRA[fecha] || []).includes(hora) && !misma) throw new HttpError(400, 'Elige una hora.');
   if (fecha === hoy && hora <= horaMadrid()) throw new HttpError(400, 'Esa hora ya ha pasado. Elige otra.');
   if (diaCerrado(fecha)) throw new HttpError(400, CERRADO_EXTRA.includes(fecha) ? 'Ese día estamos cerrados. Elige otro día.' : 'Los lunes estamos cerrados. Elige otro día.');
-  if (COMPLETO.includes(fecha) && !misma) throw new HttpError(409, 'Ese día ya no nos queda disponibilidad para reservar online. Llámanos al 613 261 135.');
+  if (COMPLETO.includes(fecha) && !misma) throw new HttpError(409, 'Por falta de disponibilidad, ese día no se puede reservar online. Llámanos al 613 261 135 para saber si hay sitio.');
   if (!misma && (await horasCerradas(DB, fecha)).includes(hora)) throw new HttpError(409, 'Esa hora ya no está disponible. Elige otra o llámanos al 613 261 135.');
   if (adultos + ninos < 1) throw new HttpError(400, 'Indica cuántas personas venís.');
   if (adultos + ninos + bebes > MAX_PERSONAS) throw new HttpError(400, `Para más de ${MAX_PERSONAS} personas llámanos al 613 261 135.`);

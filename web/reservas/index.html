@@ -182,7 +182,7 @@
     var cer = cerradas[fecha.value] || []; pedirCerradas(fecha.value);
     if (COMPLETO.indexOf(fecha.value) >= 0) {
       st.hora = null;
-      $('h-mediodia').innerHTML = '<div class="completo"><b>Llámanos para saber si hay sitio</b><p>Las reservas online de este día están completas, pero mucha gente no se queda a las campanadas y se van liberando mesas. Llama al local y te decimos la disponibilidad.</p><a href="tel:+34613261135">Llamar al 613 261 135</a></div>';
+      $('h-mediodia').innerHTML = '<div class="completo"><b>Llámanos para saber si hay sitio</b><p>Por falta de disponibilidad, este día no se puede reservar online. Mucha gente no se queda a las campanadas y se van liberando mesas, así que llama al local y te decimos si hay sitio.</p><a href="tel:+34613261135">Llamar al 613 261 135</a></div>';
       $('h-noche').innerHTML = '';
       $('h-noche').previousElementSibling.hidden = true; $('h-mediodia').previousElementSibling.hidden = true;
       avisoCocina(); return;
