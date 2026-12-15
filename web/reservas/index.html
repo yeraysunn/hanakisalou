@@ -185,7 +185,7 @@
       var libres = 0;
       if (t === 'noche' && nocheLlena) {
         if (st.hora && HORAS.noche.indexOf(st.hora) >= 0) st.hora = null;
-        $('h-noche').innerHTML = '<div class="completo"><b>Llámanos para saber si hay sitio</b><p>Por falta de disponibilidad, esta noche no se puede reservar online. Mucha gente no se queda a las campanadas y se van liberando mesas, así que llama al local y te decimos si hay sitio.</p><a href="tel:+34613261135">Llamar al 613 261 135</a></div>';
+        $('h-noche').innerHTML = '<div class="completo"><b>Llámanos para saber si hay sitio</b><p>Por falta de disponibilidad, esta noche no se puede reservar online. Llama al local y te decimos si hay sitio.</p><a href="tel:+34613261135">Llamar al 613 261 135</a></div>';
         return;
       }
       $('h-' + t).innerHTML = (t === 'mediodia' ? HORAS[t].concat(EXTRA[fecha.value] || []) : HORAS[t]).map(function(h){
