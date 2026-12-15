@@ -15,6 +15,7 @@
 .horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .horas button{background:var(--bg2);border:1px solid var(--linea);color:var(--txt-hi);padding:12px 0;cursor:pointer;font-size:15px}
 .horas button[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo)}
+.completo{grid-column:1/-1;border:1px solid var(--red,#e5432d);border-radius:14px;padding:18px;background:rgba(229,67,45,.08)}.completo b{display:block;font-size:20px;line-height:1.25;color:var(--txt-hi,#fff);margin-bottom:8px}.completo p{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--txt-hi,#fff);opacity:.85}.completo a{display:block;text-align:center;padding:14px;border-radius:999px;background:var(--red,#e5432d);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .sinhoras{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted);line-height:1.5}.sinhoras a{color:var(--txt-hi)}
 .horas button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
 .turno{font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--oro2);margin:12px 0 8px}
@@ -181,7 +182,7 @@
     var cer = cerradas[fecha.value] || []; pedirCerradas(fecha.value);
     if (COMPLETO.indexOf(fecha.value) >= 0) {
       st.hora = null;
-      $('h-mediodia').innerHTML = '<p class="sinhoras"><b>Este día ya está completo</b> y no quedan horas para reservar online por falta de disponibilidad. Llama al local al <a href="tel:+34613261135">613 261 135</a> y te atendemos.</p>';
+      $('h-mediodia').innerHTML = '<div class="completo"><b>Llámanos para saber si hay sitio</b><p>Las reservas online de este día están completas, pero mucha gente no se queda a las campanadas y se van liberando mesas. Llama al local y te decimos la disponibilidad.</p><a href="tel:+34613261135">Llamar al 613 261 135</a></div>';
       $('h-noche').innerHTML = '';
       $('h-noche').previousElementSibling.hidden = true; $('h-mediodia').previousElementSibling.hidden = true;
       avisoCocina(); return;
