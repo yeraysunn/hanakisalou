@@ -1,4 +1,4 @@
-/* Nochevieja 2026: Hanaki está completo por la noche → nota que manda a reservar en Hokusai (a 5 min a pie).
+/* Nochevieja 2026: Hanaki está completo por la noche → nota que manda a reservar en Hokusai (a unos 11 min a pie).
    Se usa en la portada (bloque #nochevieja) y en /reservas/ (noche del 31). Quitar después del 31-12-2026. */
 .hk31{grid-column:1/-1;margin-top:28px;border:1px solid rgba(243,239,232,.16);background:#121212;color:#F3EFE8;overflow:hidden;border-radius:16px}
 .hk31__top{padding:20px 20px 4px}
