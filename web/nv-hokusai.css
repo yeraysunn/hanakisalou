@@ -1,0 +1,22 @@
+/* Nochevieja 2026: Hanaki está completo por la noche → nota que manda a reservar en Hokusai (a 5 min a pie).
+   Se usa en la portada (bloque #nochevieja) y en /reservas/ (noche del 31). Quitar después del 31-12-2026. */
+.hk31{grid-column:1/-1;margin-top:28px;border:1px solid rgba(243,239,232,.16);background:#121212;color:#F3EFE8;overflow:hidden;border-radius:16px}
+.hk31__top{padding:20px 20px 4px}
+.hk31__k{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 Barlow,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e5432d}
+.hk31__k::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5432d;box-shadow:0 0 0 4px rgba(229,67,45,.2)}
+.hk31__t{margin:12px 0 8px;font:900 clamp(26px,6vw,34px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.hk31__t span{color:#FFE600}
+.hk31__p{margin:0;font:400 16px/1.5 Barlow,system-ui,sans-serif;color:rgba(243,239,232,.8)}
+.hk31__map{position:relative;display:block;margin:16px 20px 0;border-radius:12px;overflow:hidden;background:#1a1a1a;text-decoration:none}
+.hk31__map svg{display:block;width:100%;height:auto}
+.hk31__ruta{stroke-dasharray:2 12;animation:hk31-andar 1.4s linear infinite}
+@keyframes hk31-andar{to{stroke-dashoffset:-14}}
+.hk31__pulso{transform-box:fill-box;transform-origin:center;animation:hk31-pulso 2s ease-out infinite}
+@keyframes hk31-pulso{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hk31__ruta,.hk31__pulso{animation:none}}
+.hk31__ver{position:absolute;right:10px;top:10px;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3EFE8;background:rgba(10,10,10,.75);border:1px solid rgba(243,239,232,.25);border-radius:99px;padding:8px 12px}
+.hk31__btns{display:grid;gap:10px;padding:16px 20px 20px}
+.hk31__btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;border-radius:999px;background:#FFE600;color:#141414;font:700 16px/1 Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.hk31__btn:hover{background:#fff}
+.hk31__tel{text-align:center;font:400 14px/1.4 Barlow,system-ui,sans-serif;color:rgba(243,239,232,.6)}
+.hk31__tel a{color:#F3EFE8}

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Extra+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../fidelidad/estilo.css">
+<link rel="stylesheet" href="/nv-hokusai.css?v=20261217">
 <style>
 .horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .horas button{background:var(--bg2);border:1px solid var(--linea);color:var(--txt-hi);padding:12px 0;cursor:pointer;font-size:15px}
@@ -71,6 +72,7 @@
 </style>
 <script src="/estadisticas.js" defer></script>
 <script src="/antibots.js" defer></script>
+<script src="/nv-hokusai.js?v=20261217"></script>
 </head>
 <body>
 <main class="rsv">
@@ -185,7 +187,9 @@
       var libres = 0;
       if (t === 'noche' && nocheLlena) {
         if (st.hora && HORAS.noche.indexOf(st.hora) >= 0) st.hora = null;
-        $('h-noche').innerHTML = '<div class="completo"><b>Llámanos para saber si hay sitio</b><p>Por falta de disponibilidad, esta noche no se puede reservar online. Llama al local y te decimos si hay sitio.</p><a href="tel:+34613261135">Llamar al 613 261 135</a></div>';
+        // Nochevieja: Hanaki lleno → nota con mapa para reservar en Hokusai (solo enlaza, no reserva nada)
+        $('h-noche').innerHTML = '<div data-hk31 style="margin-top:0"></div>';
+        if (window.HK31) HK31.pintar();
         return;
       }
       $('h-' + t).innerHTML = (t === 'mediodia' ? HORAS[t].concat(EXTRA[fecha.value] || []) : HORAS[t]).map(function(h){
