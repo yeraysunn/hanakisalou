@@ -70,7 +70,7 @@ export async function validarDatos(DB, d, antes = null) {
   if (!TODAS_HORAS.includes(hora) && !(HORAS_EXTRA[fecha] || []).includes(hora) && !misma) throw new HttpError(400, 'Elige una hora.');
   if (fecha === hoy && hora <= horaMadrid()) throw new HttpError(400, 'Esa hora ya ha pasado. Elige otra.');
   if (diaCerrado(fecha)) throw new HttpError(400, CERRADO_EXTRA.includes(fecha) ? 'Ese día estamos cerrados. Elige otro día.' : 'Los lunes estamos cerrados. Elige otro día.');
-  if (COMPLETO.includes(fecha) && HORAS.noche.includes(hora) && !misma) throw new HttpError(409, 'La noche del 31 Hanaki está completo. Puedes reservar en Hokusai, a 5 minutos a pie: hokusaisalou.com/reservar');
+  if (COMPLETO.includes(fecha) && HORAS.noche.includes(hora) && !misma) throw new HttpError(409, 'La noche del 31 Hanaki está completo. Puedes reservar en Hokusai, a 5 minutos a pie (hokusaisalou.com/reservar), o, si vas a cenar pronto y no te quedas a las campanadas, llámanos al 613 261 135.');
   if (!misma && (await horasCerradas(DB, fecha)).includes(hora)) throw new HttpError(409, 'Esa hora ya no está disponible. Elige otra o llámanos al 613 261 135.');
   if (adultos + ninos < 1) throw new HttpError(400, 'Indica cuántas personas venís.');
   if (adultos + ninos + bebes > MAX_PERSONAS) throw new HttpError(400, `Para más de ${MAX_PERSONAS} personas llámanos al 613 261 135.`);

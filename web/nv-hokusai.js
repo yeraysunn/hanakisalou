@@ -7,10 +7,10 @@
   var RESERVAR = 'https://hokusaisalou.com/reservar?fecha=2026-12-31';
   var RUTA = 'https://www.google.com/maps/dir/?api=1&origin=Carrer+Major+6,+43840+Salou&destination=Carrer+del+Carrilet+9,+43840+Salou&travelmode=walking';
   var T = {
-    es: ['Nochevieja · completo', 'Hanaki está lleno.<br><span>Ven a Hokusai.</span>', 'La noche del 31 ya no nos quedan mesas. Puedes reservar en <b>Hokusai</b>, nuestro buffet hermano a solo <b>5 minutos a pie</b>, con el mismo menú de Nochevieja.', 'Reservar el 31 en Hokusai', 'Ver ruta', '5 min a pie', '¿Dudas? Llámanos al <a href="tel:+34613261135">613 261 135</a>'],
-    ca: ['Cap d’any · complet', 'Hanaki és ple.<br><span>Vine a Hokusai.</span>', 'La nit del 31 ja no ens queden taules. Pots reservar a <b>Hokusai</b>, el nostre bufet germà a només <b>5 minuts a peu</b>, amb el mateix menú de Cap d’any.', 'Reservar el 31 a Hokusai', 'Veure ruta', '5 min a peu', 'Dubtes? Truca’ns al <a href="tel:+34613261135">613 261 135</a>'],
-    en: ['New Year’s Eve · fully booked', 'Hanaki is full.<br><span>Come to Hokusai.</span>', 'We have no tables left on the night of the 31st. You can book at <b>Hokusai</b>, our sister buffet just a <b>5-minute walk</b> away, with the same New Year’s Eve menu.', 'Book the 31st at Hokusai', 'See route', '5 min walk', 'Questions? Call us on <a href="tel:+34613261135">613 261 135</a>'],
-    fr: ['Réveillon · complet', 'Hanaki est complet.<br><span>Venez chez Hokusai.</span>', 'Il ne nous reste plus de tables le soir du 31. Vous pouvez réserver chez <b>Hokusai</b>, notre buffet jumeau à seulement <b>5 minutes à pied</b>, avec le même menu du réveillon.', 'Réserver le 31 chez Hokusai', 'Voir l’itinéraire', '5 min à pied', 'Des questions ? Appelez le <a href="tel:+34613261135">613 261 135</a>']
+    es: ['Nochevieja · completo', 'Hanaki está lleno.<br><span>Ven a Hokusai.</span>', 'La noche del 31 ya no nos quedan mesas. Puedes reservar en <b>Hokusai</b>, de nuestra misma cadena, a solo <b>5 minutos a pie</b>, con el mismo menú de Nochevieja.', 'Reservar el 31 en Hokusai', 'Ver ruta', '5 min a pie', '<b>¿Vas a cenar pronto y no te quedas a las campanadas?</b> Llámanos y te buscamos mesa en Hanaki.', 'Llamar al 613 261 135'],
+    ca: ['Cap d’any · complet', 'Hanaki és ple.<br><span>Vine a Hokusai.</span>', 'La nit del 31 ja no ens queden taules. Pots reservar a <b>Hokusai</b>, de la nostra mateixa cadena, a només <b>5 minuts a peu</b>, amb el mateix menú de Cap d’any.', 'Reservar el 31 a Hokusai', 'Veure ruta', '5 min a peu', '<b>Sopareu d’hora i no us quedeu a les campanades?</b> Truca’ns i et busquem taula a Hanaki.', 'Trucar al 613 261 135'],
+    en: ['New Year’s Eve · fully booked', 'Hanaki is full.<br><span>Come to Hokusai.</span>', 'We have no tables left on the night of the 31st. You can book at <b>Hokusai</b>, part of our same group, just a <b>5-minute walk</b> away, with the same New Year’s Eve menu.', 'Book the 31st at Hokusai', 'See route', '5 min walk', '<b>Having an early dinner and leaving before midnight?</b> Call us and we’ll find you a table at Hanaki.', 'Call 613 261 135'],
+    fr: ['Réveillon · complet', 'Hanaki est complet.<br><span>Venez chez Hokusai.</span>', 'Il ne nous reste plus de tables le soir du 31. Vous pouvez réserver chez <b>Hokusai</b>, de notre même chaîne, à seulement <b>5 minutes à pied</b>, avec le même menu du réveillon.', 'Réserver le 31 chez Hokusai', 'Voir l’itinéraire', '5 min à pied', '<b>Vous dînez tôt et ne restez pas pour minuit ?</b> Appelez-nous, on vous trouve une table chez Hanaki.', 'Appeler le 613 261 135']
   };
 
   function mapa(t) {
@@ -50,7 +50,7 @@
       el.innerHTML = '<div class="hk31__top"><div class="hk31__k">' + t[0] + '</div><div class="hk31__t">' + t[1] + '</div><p class="hk31__p">' + t[2] + '</p></div>' +
         '<a class="hk31__map" href="' + RUTA + '" target="_blank" rel="noopener">' + mapa(t) + '<span class="hk31__ver">' + t[4] + ' ↗</span></a>' +
         '<div class="hk31__btns"><a class="hk31__btn" href="' + RESERVAR + '" target="_blank" rel="noopener">' + t[3] + ' <span aria-hidden="true">→</span></a>' +
-        '<p class="hk31__tel">' + t[6] + '</p></div>';
+        '</div><div class="hk31__pronto"><p>' + t[6] + '</p><a class="hk31__llamar" href="tel:+34613261135">' + t[7] + '</a></div>';
     });
   }
   window.HK31 = { pintar: pintar };

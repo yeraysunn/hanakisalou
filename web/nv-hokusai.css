@@ -14,9 +14,11 @@
 .hk31__pulso{transform-box:fill-box;transform-origin:center;animation:hk31-pulso 2s ease-out infinite}
 @keyframes hk31-pulso{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hk31__ruta,.hk31__pulso{animation:none}}
-.hk31__ver{position:absolute;right:10px;top:10px;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3EFE8;background:rgba(10,10,10,.75);border:1px solid rgba(243,239,232,.25);border-radius:99px;padding:8px 12px}
+.hk31__ver{position:absolute;right:10px;bottom:10px;font:600 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3EFE8;background:rgba(10,10,10,.75);border:1px solid rgba(243,239,232,.25);border-radius:99px;padding:8px 12px}
 .hk31__btns{display:grid;gap:10px;padding:16px 20px 20px}
 .hk31__btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;border-radius:999px;background:#FFE600;color:#141414;font:700 16px/1 Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 .hk31__btn:hover{background:#fff}
-.hk31__tel{text-align:center;font:400 14px/1.4 Barlow,system-ui,sans-serif;color:rgba(243,239,232,.6)}
-.hk31__tel a{color:#F3EFE8}
+.hk31__pronto{margin:0 20px 20px;padding:16px;border:1px solid rgba(229,67,45,.6);border-radius:12px;background:rgba(229,67,45,.08)}
+.hk31__pronto p{margin:0 0 12px;font:400 15px/1.5 Barlow,system-ui,sans-serif;color:rgba(243,239,232,.8)}
+.hk31__pronto b{color:#F3EFE8;font-weight:600}
+.hk31__llamar{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#e5432d;color:#fff;font:700 16px/1 Barlow,system-ui,sans-serif;text-decoration:none}
