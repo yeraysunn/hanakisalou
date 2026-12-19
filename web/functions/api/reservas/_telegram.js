@@ -2,7 +2,8 @@
 // tipo: 'nueva' | 'modificada' | 'cancelada' (por el cliente desde «Mi reserva»). antes: reserva previa, para enseñar el cambio.
 // Lee TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID (uno o varios separados por coma) de las variables de entorno.
 // Las reservas pendientes llevan botones ✅ Aceptar / ❌ Rechazar (los recibe /api/telegram/webhook).
-import { fechaLarga, personasTexto } from './_comun.js';
+import { fechaLarga, personasTexto, db } from './_comun.js';
+import { guardarMensaje, pistaResponder, asegurarMensajes } from '../telegram/_respuestas.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -25,7 +26,7 @@ export function textoReserva(r, tipo = 'nueva', antes = null) {
   msg += `🕐 <b>Hora:</b> ${esc(r.hora)}\n`;
   msg += `👥 <b>Personas:</b> ${esc(personasTexto(r))}\n`;
   if (extras.length) msg += `➕ <b>Extras:</b> ${esc(extras.join(', '))}\n`;
-  if (r.comentarios) msg += `💬 <b>Comentarios:</b> ${esc(r.comentarios)}\n`;
+  if (r.comentarios) msg += `💬 <b>Comentarios:</b> ${esc(r.comentarios)}\n` + pistaResponder(r);
   if (antes && tipo === 'modificada') msg += `\n↩️ <b>Antes:</b> ${esc(fechaLarga(antes.fecha))}, ${esc(antes.hora)} · ${esc(personasTexto(antes))}\n`;
   if (tipo === 'modificada') msg += '\n⚠️ Vuelve a estar pendiente: confírmala aquí o en el panel.\n';
   return msg;
@@ -49,10 +50,15 @@ export async function notificarTelegram(env, r, tipo = 'nueva', antes = null) {
         body: JSON.stringify({ chat_id, text: msg, parse_mode: 'HTML', ...(conBotones ? { reply_markup: botones(r) } : {}) }),
       });
       if (!res.ok) console.error('telegram: respuesta', res.status); // sin datos del cliente ni token
+      else {
+        const j = await res.json().catch(() => ({}));
+        if (j.ok) await guardarMensaje(db(env), chat_id, j.result.message_id, 'reserva', r.id); // para poder responderle desde Telegram
+      }
     } catch (e) {
       console.error('telegram: fallo de red'); // la reserva no debe fallar por esto
     }
   }
+  await asegurarMensajes(env, tg, await secretoWebhook(env));
 }
 
 // Llamada a la API de Telegram para el webhook y la configuración. Lanza Error si falla (sin enseñar la clave).
