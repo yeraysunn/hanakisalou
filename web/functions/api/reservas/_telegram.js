@@ -7,7 +7,7 @@ import { guardarMensaje, pistaResponder, asegurarMensajes } from '../telegram/_r
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const TITULOS = { nueva: '🍣 <b>Nueva reserva</b>', modificada: '✏️ <b>Reserva cambiada por el cliente</b>', cancelada: '❌ <b>Reserva cancelada por el cliente</b>' };
+const TITULOS = { nueva: '🍣 <b>Nueva reserva</b>', modificada: '✏️ <b>Reserva cambiada por el cliente</b>', cancelada: '❌ <b>Reserva cancelada por el cliente</b>', telefono: '📞 <b>Reserva por teléfono</b> · confirmada' };
 
 // Texto del aviso (también se usa al editarlo tras pulsar un botón)
 // Días con evento especial: la reserva de ese día llega marcada en Telegram (añadir aquí los próximos eventos)
