@@ -8,7 +8,7 @@ export const onRequestPost = handle(async ({ request, env }) => {
 
   if (d.web) return json({ ok: true }); // campo trampa anti-bots
   await comprobarTurnstile(env, request, d.ts);
-  await limitar(env, DB, request, 'registro', 5, 3600);
+  await limitar(env, DB, request, 'registro', 20, 3600);
 
   const nombre = String(d.nombre || '').trim().replace(/\s+/g, ' ').slice(0, 60);
   const telefono = normalizarTelefono(d.telefono);
