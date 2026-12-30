@@ -96,9 +96,9 @@ export async function asegurarToken(DB, r) {
 // Horas cerradas de un día (array de 'HH:MM')
 // Lunes cerrado: ese día no se puede reservar a ninguna hora
 export const DIAS_CERRADOS = [1]; // 0 = domingo, 1 = lunes …
-// Cambios puntuales de horario (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
-export const ABIERTO_EXTRA = ['2026-12-07'];
-export const CERRADO_EXTRA = ['2026-12-09'];
+// Cambios puntuales de horario (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos; el lunes 4-1-2027 abrimos y el jueves 7-1-2027 cerramos (Yeray, 25-12-2026)
+export const ABIERTO_EXTRA = ['2026-12-07', '2027-01-04'];
+export const CERRADO_EXTRA = ['2026-12-09', '2027-01-07'];
 // Noches sin disponibilidad (Yeray, 15-12-2026): el 31-12 por la noche no se reserva online; el mediodía sigue abierto
 export const COMPLETO = ['2026-12-31'];
 export const diaCerrado = (fecha) => CERRADO_EXTRA.includes(fecha) || (!ABIERTO_EXTRA.includes(fecha) && DIAS_CERRADOS.includes(new Date(fecha + 'T12:00:00Z').getUTCDay()));

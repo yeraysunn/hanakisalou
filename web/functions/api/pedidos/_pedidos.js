@@ -65,9 +65,9 @@ export const BEBIDAS_FUERA_BOX = /^(b-(ramune|tes-y-refrescos-japoneses)-|a-cerv
 export const esBebidaBox = (p) => p && !p.alcohol && p.cat === 'Bebidas' && !BEBIDAS_FUERA_BOX.test(p.id);
 export const descuentoDe = (tipo, subtotal) => (tipo === 'recoger' && DESCUENTO_RECOGER > 0 ? Math.round(subtotal * DESCUENTO_RECOGER / 100) : 0);
 export const DIAS_CERRADOS = [1];    // lunes
-// Cambios puntuales (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
-export const ABIERTO_EXTRA = ['2026-12-07'];
-export const CERRADO_EXTRA = ['2026-12-09'];
+// Cambios puntuales (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos; el lunes 4-1-2027 abrimos y el jueves 7-1-2027 cerramos (Yeray, 25-12-2026)
+export const ABIERTO_EXTRA = ['2026-12-07', '2027-01-04'];
+export const CERRADO_EXTRA = ['2026-12-09', '2027-01-07'];
 // Ventanas de pedido: «lo antes posible» dentro de ellas; horas programadas cada 15 min
 // Yeray, 3-12-2026: los pedidos (de los dos tipos) se hacen ANTES de las 16:00 y de las 23:00 (TURNOS);
 // la hora de entrega/recogida puede llegar hasta el final de ENTREGA: a domicilio 16:00 y 23:00, para recoger 16:30 y 23:30.

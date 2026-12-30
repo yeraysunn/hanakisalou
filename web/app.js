@@ -57,8 +57,8 @@
     return { m: (+p.hour % 24) * 60 + +p.minute, d: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) };
   };
   const T = now();
-  // Días que cambian (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos
-  const ABRE = ['2026-12-07'], CIERRA = ['2026-12-09'];
+  // Días que cambian (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos; el lunes 4-1-2027 abrimos y el jueves 7-1-2027 cerramos (Yeray, 25-12-2026)
+  const ABRE = ['2026-12-07', '2027-01-04'], CIERRA = ['2026-12-09', '2027-01-07'];
   // Martes 8-12 (Yeray, 8-12-2026): abierto sin descanso de 12:30 a 23:30, también para reservar
   const SEGUIDO = ['2026-12-08'];
   // Textos según el idioma elegido (idioma.js → HK_T.status); español por defecto
