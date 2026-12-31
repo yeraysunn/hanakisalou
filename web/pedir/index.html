@@ -441,7 +441,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
   function pintar(){
     if (!info) return;
     var H = hor();
-    $('aviso').textContent = H.motivo ? H.motivo + (H.abierta ? '' : ' Puedes llamarnos al 613 261 135.') : ''; $('aviso').hidden = !H.motivo;
+    $('aviso').textContent = H.motivo ? H.motivo + (H.abierta || H.sinReparto ? '' : ' Puedes llamarnos al 613 261 135.') : ''; $('aviso').hidden = !H.motivo;
     document.querySelectorAll('.mas[data-id]').forEach(function(m){
       var n = st.cart[m.dataset.id] || 0;
       m.innerHTML = n ? '<button type="button" data-d="-1" aria-label="Quitar uno">−</button><output>' + n + '</output><button type="button" data-d="1" aria-label="Añadir otro">+</button>'
@@ -481,7 +481,7 @@ h4{font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--txt-hi);mar
       if (hEnt >= info.alcoholHasta) { $('falta').textContent = 'Las bebidas con alcohol solo se entregan antes de las ' + info.alcoholHasta + '. Quítalas o elige una hora anterior.'; $('falta').hidden = false; $('falta').style.color = 'var(--rojo)'; }
     }
     $('enviar').disabled = !H.abierta;
-    $('enviar').textContent = H.abierta ? 'REVISAR Y CONFIRMAR · ' + eur(sub - desc + env) : 'PEDIDOS CERRADOS AHORA';
+    $('enviar').textContent = H.abierta ? 'REVISAR Y CONFIRMAR · ' + eur(sub - desc + env) : H.sinReparto ? 'HOY SOLO PARA RECOGER' : 'PEDIDOS CERRADOS AHORA';
   }
 
   document.addEventListener('click', function(e){

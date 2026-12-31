@@ -68,6 +68,8 @@ export const DIAS_CERRADOS = [1];    // lunes
 // Cambios puntuales (Yeray, 4-12-2026): el lunes 7-12 abrimos y el miércoles 9-12 cerramos; el lunes 4-1-2027 abrimos y el jueves 7-1-2027 cerramos (Yeray, 25-12-2026)
 export const ABIERTO_EXTRA = ['2026-12-07', '2027-01-04'];
 export const CERRADO_EXTRA = ['2026-12-09', '2027-01-07'];
+// Días sin reparto a domicilio (solo se puede recoger). Caduca solo al cambiar de día. Yeray, 31-12-2026: esta noche no se reparte.
+export const SIN_REPARTO = ['2026-12-31'];
 // Ventanas de pedido: «lo antes posible» dentro de ellas; horas programadas cada 15 min
 // Yeray, 3-12-2026: los pedidos (de los dos tipos) se hacen ANTES de las 16:00 y de las 23:00 (TURNOS);
 // la hora de entrega/recogida puede llegar hasta el final de ENTREGA: a domicilio 16:00 y 23:00, para recoger 16:30 y 23:30.
@@ -164,6 +166,7 @@ export function horario(aj, tipo = 'domicilio') {
   if (CERRADO_EXTRA.includes(hoy)) return { abierta: false, motivo: 'Hoy estamos cerrados. ¡Te esperamos mañana!', horas: [], asap: false };
   if (DIAS_CERRADOS.includes(dia) && !ABIERTO_EXTRA.includes(hoy)) return { abierta: false, motivo: 'Hoy lunes estamos cerrados. ¡Te esperamos mañana!', horas: [], asap: false };
   if (aj.pausa && aj.pausa > `${hoy} ${ahora}`) return { abierta: false, motivo: `Tenemos mucho trabajo: volvemos a aceptar pedidos a las ${aj.pausa.slice(11)}.`, horas: [], asap: false };
+  if (tipo !== 'recoger' && SIN_REPARTO.includes(hoy)) return { abierta: false, sinReparto: true, motivo: 'Hoy no repartimos a domicilio, pero puedes hacer tu pedido para recoger en el local.', horas: [], asap: false };
   // Apertura puntual fuera de horario, solo ese día (pruebas de Yeray): { 'AAAA-MM-DD': ['HH:MM', 'HH:MM'] }. Caduca sola.
   const extra = APERTURA_EXTRA[hoy];
   const asap = TURNOS.some(([a, b]) => mAhora >= aMin(a) && mAhora < aMin(b)) || !!(extra && mAhora >= aMin(extra[0]) && mAhora <= aMin(extra[1]));
