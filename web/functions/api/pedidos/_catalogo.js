@@ -4,7 +4,7 @@
 export const CATEGORIAS = ["Entrantes","Arroz y pasta","Fritos","Plancha","Salteados","Sushi","Especiales","Bebidas","Cervezas, sake y vino"];
 export const CATALOGO = [
   {"id":"p1","num":"1","cat":"Entrantes","nombre":"Sopa de miso","desc":"","precio":400,"al":"G S V","foto":"1"},
-  {"id":"p24A","num":"24A","cat":"Entrantes","nombre":"Yakisoba en caldo","desc":"","precio":400,"al":"G S Se","foto":"24A"},
+  {"id":"p24A","num":"2A","cat":"Entrantes","nombre":"Yakisoba en caldo","desc":"","precio":400,"al":"G S Se","foto":"24A"},
   {"id":"p4","num":"4","cat":"Entrantes","nombre":"Ensalada wakame","desc":"","precio":400,"al":"Se V","foto":"4"},
   {"id":"p6","num":"6","cat":"Entrantes","nombre":"Edamame","desc":"","precio":400,"al":"V","foto":"6"},
   {"id":"p7","num":"7","cat":"Entrantes","nombre":"Gyoza de pollo","desc":"4 uds.","precio":500,"al":"G Se","foto":"7"},
